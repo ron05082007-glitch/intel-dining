@@ -929,6 +929,14 @@ html.jr-land .jr-st.idle .jr-ctl{opacity:0;pointer-events:none}
 .sm [hidden]{display:none!important}
 @media(max-width:820px){.smg,.smc{grid-template-columns:minmax(0,1fr)}.sm{padding:12px}.smm b{font-size:18px}.smm b.he{font-size:16px}}
 </style>
+<style id="srcs-css">
+.srcs{display:grid;grid-template-columns:1fr 1fr;gap:18px 48px;margin:20px 0 28px}
+.srcs h3{margin:0 0 6px}.srcs dl{margin:0}
+.srcs dt{margin-top:0;padding-top:12px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;line-height:1.4}
+.srcs dd{margin:2px 0 12px;font-size:17px;line-height:1.5}
+.srcs a{color:var(--S);white-space:nowrap}
+@media(max-width:760px){.srcs{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div id="zv" role="dialog" aria-label="הגדלת שרטוט"><div class="zb"><button id="zc" aria-label="סגור">✕</button><button id="zi" aria-label="הגדל">+</button><button id="zo" aria-label="הקטן">−</button><button id="zr" aria-label="התאם למסך">⤢</button></div><img loading="lazy" decoding="async" id="zimg" alt=""><p class="zh">גלגלת או צביטה להגדלה · גרירה להזזה · לחיצה כפולה להגדלה מהירה · Esc לסגירה</p></div>
@@ -1061,6 +1069,24 @@ body.chbg #fxBg{visibility:hidden}
   <p>המערכת מקבלת הזנה במתח גבוה של 22 ק״ו דרך שנאי יבש תלת־מופעי בהספק נקוב של 1,250 קו״א, שמוריד את המתח ל־400 וולט. מהלוח הראשי ההזנה מתחלקת ללוחות ולמעגלים של אזורי המטבח, ההגשה והישיבה, ושל ציוד הקירור וההדחה.</p>
   <p>לוחות A ו־B מרכזים צרכנים באזורי ההגשה, הישיבה והמטבח, ולוח C כולל גם צרכנים ישירים באזורי הישיבה וההכנה. בנוסף יש לוחות ייעודיים לחדר הקירור ולמדיח הכלים. גנרטור החירום נזכר בדרישות הפרויקט למערכות קירור חיוניות.</p>
   <figure><img loading="lazy" decoding="async" src="img/scheme.jpg" alt="סכמה עקרונית של מערכת אספקת החשמל"><figcaption>איור 5. סכמה עקרונית של מערכת אספקת החשמל לחדר האוכל</figcaption></figure>
+  <h2 id="i-4">תקנים ומקורות</h2>
+  <p>הפרויקט תוכנן לפי חוק החשמל, תקנותיו והתקנים הישראליים, והתאורה לפי התקן האירופי EN&nbsp;12464. ציוד ההגנה, המיתוג ושיפור מקדם ההספק ייבחר לפי הקטלוגים של Schneider&nbsp;Electric, השנאי לפי נתוני ארדן ומערכות המיזוג הגדולות לפי נתוני תדיראן.</p>
+  <div class="srcs">
+   <div><h3>תקנים ותקנות</h3><dl>
+    <dt>הגנות וכבלים</dt><dd>חוק החשמל, ותקנות העמסה והגנה על מוליכים מבודדים וכבלים במתח נמוך</dd>
+    <dt>מפל מתח</dt><dd>תקנות החשמל, התקנת מעגל סופי, סעיף 2(ה)</dd>
+    <dt>תאורה</dt><dd>התקן האירופי EN&nbsp;12464</dd>
+    <dt>שנאי</dt><dd>ת״י 60076</dd>
+    <dt>מקדם הספק</dt><dd>לוח 5.7־1 של רשות החשמל</dd>
+   </dl></div>
+   <div><h3>קטלוגים ונתוני יצרן</h3><dl>
+    <dt>מפסקים, מגענים וקבלים</dt><dd><bdi>Schneider&nbsp;Electric</bdi> · <a href="https://www.se.com/il/en/download/document/CATIL2023/" target="_blank" rel="noopener">קטלוג המוצרים 2023</a></dd>
+    <dt>שנאי</dt><dd><bdi>Nisko Ardan</bdi></dd>
+    <dt>גופי תאורה</dt><dd><bdi>Glamox</bdi>, <bdi>3F Filippi</bdi></dd>
+    <dt>מיזוג אוויר</dt><dd>תדיראן, ובאזור ההכנות טורנדו</dd>
+   </dl></div>
+  </div>
+
   <div class="pager" data-prev="home" data-next="lighting"></div>
  </div>
 </section>
