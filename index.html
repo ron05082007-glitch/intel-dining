@@ -760,6 +760,15 @@ footer::before{content:"";position:absolute;inset:-1px 0 auto 0;height:1px;backg
  .jr.hasv .jr-rot{bottom:70px}
 }
 /* phone turned sideways while the film is on screen: full-screen viewing mode, the whole frame with nothing cut off */
+/* full-screen button of the two films; phones only, and only where the browser has a full screen */
+.fsb,.jr-ctl .fsb:not(.can){display:none}.fsb.can{display:flex}.fsb svg{flex:none}.fsb.can.now{display:none}
+#intro .fsb.can{position:absolute;z-index:8;align-items:center;gap:9px;min-height:48px;padding:10px 20px;border-radius:999px;border:0;background:#ffc247;color:#0b1622;font:800 16px Heebo,sans-serif;cursor:pointer;direction:rtl;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .4s}
+#intro.hudon:not(.titled):not(.diving) .fsb.can{opacity:1;pointer-events:auto}
+#intro.band .fsb{left:50%;bottom:142px;transform:translateX(-50%)}#intro.side .fsb{right:14px;bottom:14px;min-height:44px;padding:8px 16px;font-size:15px}#intro:not(.fit) .fsb.can{display:none}
+.jr-ctl .fsb span{display:none}
+html.jr-land .jr-ctl .fsb.can{width:auto;height:44px;padding:0 16px;gap:8px;align-items:center;border-radius:999px;background:#ffc247;border-color:#ffc247;color:#0b1622;font:800 15px Heebo,sans-serif;direction:rtl}html.jr-land .jr-ctl .fsb span{display:inline}
+.jr-ctl .fsb.can{justify-content:center}
+@media(max-height:620px){#intro.band .fsb{bottom:84px}}
 html.jr-land,html.jr-land body{overflow:hidden}
 html.jr-land .jr-st{position:fixed;inset:0;width:100%;height:100%;z-index:9000;background:#000;overscroll-behavior:contain}
 html.jr-land .jr-vid{object-fit:contain;background:#000}
@@ -970,7 +979,7 @@ body.chbg #fxBg{visibility:hidden}
   <div class="jr-t dk" data-a=".735" data-b=".855"><span class="k">06 · התמונה המלאה</span><h2>חדר אוכל אחד.<br>600 סועדים ביום.</h2><div class="jr-n3"><div><b>812.4</b><i>kW מחובר</i></div><div><b>100</b><i>שקעים</i></div><div><b>238</b><i>גופי תאורה</i></div></div></div>
   <div class="jr-t dk" data-a=".875" data-b=".955"><span class="k">07 · לילה</span><h2>גם בלילה</h2><p>כשרק הקירור עובד, מקדם ההספק יורד ל־0.846. בקר הקבלים מחבר שלוש דרגות ומחזיר אותו מעל 0.92.</p></div>
   <div class="jr-t dk end" data-a=".962" data-b="1.2"><span class="k">המערכת מוכנה</span><h2>מהרשת ועד השקע.</h2><div class="jr-cta"><a href="#loads">עומסים</a><a href="#pf">מקדם הספק</a><a href="#transformer">שנאי</a><a href="#protection">הגנות</a></div></div>
-  <div class="jr-rot" aria-hidden="true"><b>📱</b>סובבו את הטלפון לצפייה במסך מלא</div><div class="jr-ctl"><button type="button" class="jr-pp" aria-label="השהה">❚❚</button><div class="jr-sk" role="slider" tabindex="0" aria-label="מיקום בסרט" aria-valuemin="0" aria-valuemax="100"><i></i></div><span class="jr-tm">0:00 / 0:44</span></div>
+  <div class="jr-rot" aria-hidden="true"><b>📱</b>סובבו את הטלפון לצפייה במסך מלא</div><div class="jr-ctl"><button type="button" class="jr-pp" aria-label="השהה">❚❚</button><div class="jr-sk" role="slider" tabindex="0" aria-label="מיקום בסרט" aria-valuemin="0" aria-valuemax="100"><i></i></div><span class="jr-tm">0:00 / 0:44</span><button type="button" class="fsb" aria-label="מסך מלא"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg><span>מסך מלא</span></button></div>
  </div>
 </section>
 
@@ -1648,6 +1657,18 @@ body.chbg #fxBg{visibility:hidden}
    <p class="d3say" id="d3say" aria-live="polite"></p>
   </div></div>
   <p class="note">המודל סכמטי: הוא מייצג מדיח מסוע טיפוסי ולא שרטוט של דגם מסוים. ההספקים, המעגלים וההגנות לקוחים מטבלאות לוח המדיח בפרקים 3 ו־6, והלוגיקה היא דיאגרמת הסולם של הפרק הזה.</p>
+<script>
+/* Full screen for a film. Where the page itself may fill the screen it does, with its buttons and end screen.
+   An iPhone allows that only to its own video player: it opens on a tap, and closes by itself when the film ends. */
+function filmFS(v,box,btn){if(!v||!btn||!matchMedia('(pointer:coarse)').matches||Math.min(screen.width,screen.height)>=700)return; // phones only
+ const page=()=>document.fullscreenEnabled&&box.requestFullscreen,own=()=>v.webkitSupportsFullscreen&&v.webkitEnterFullscreen;
+ const show=()=>{btn.classList.toggle('can',!!(page()||own()));btn.classList.toggle('now',document.fullscreenElement===box)};
+ const player=()=>{try{v.webkitEnterFullscreen()}catch(e){}};
+ btn.addEventListener('click',e=>{e.stopPropagation();if(!page()){player();return}
+  box.requestFullscreen({navigationUI:'hide'}).then(()=>{try{const p=screen.orientation.lock('landscape');p&&p.catch(()=>{})}catch(e){}}).catch(()=>{if(own())player()})});
+ v.addEventListener('ended',()=>{if(v.webkitDisplayingFullscreen)try{v.webkitExitFullscreen()}catch(e){}});
+ v.addEventListener('loadedmetadata',show);document.addEventListener('fullscreenchange',show);show()}
+</script>
 <script>
 (()=>{const v=document.getElementById('d3v');if(!v)return;const $=id=>document.getElementById(id),msgEl=$('d3msg');
 const L=()=>window.__ld;
@@ -3584,8 +3605,8 @@ droneCam=function(t){const c=droneCamRaw(t);let d=yawAt(t+.12)-yawAt(t-.12);d=Ma
    <div class="h-bl">Alt<br><span class="alt" id="iAlt">1.7 m</span></div><div class="h-br">22 kV → 400 V<br>1,250 kVA<br><span id="iPw">Grid: standby</span></div></div>
    <div class="cap3" id="iCap"><i></i><b></b><span></span></div>
    <div class="ttl hub"><small>Electrical Design Project · 2026</small><h2>חדר האוכל · אינטל ירושלים</h2></div><div class="hubbar"><p>בחר נקודה בתוכנית והרחפן יצלול לפרק</p><button id="iGo">כניסה לעמוד הבית ←</button></div>
-   <div class="rotq" aria-hidden="true"><b>📱</b>סובבו את הטלפון לצפייה במסך מלא</div><div class="hubs" id="iHubs"></div><div class="loading" id="iLd">טוען צילומים…</div>
-   <button class="skip" id="iSkip">דלג לרנטגן ⏭</button><div class="flash"></div>`;
+   <div class="rotq" aria-hidden="true"><b>📱</b>אפשר גם לסובב את הטלפון לתמונה גדולה</div><div class="hubs" id="iHubs"></div><div class="loading" id="iLd">טוען צילומים…</div>
+   <button class="skip" id="iSkip">דלג לרנטגן ⏭</button><button type="button" class="fsb"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg>מסך מלא</button><div class="flash"></div>`;
   document.body.appendChild(el);document.body.style.overflow='hidden';
   const hcv=el.querySelector('.hcv'),pcv=el.querySelector('.pcv'),rcv=el.querySelector('.rcv'),px=pcv.getContext('2d'),H3=makeHolo(hcv),amb=el.querySelector('.amb').getContext('2d');
   // the film is pre-rendered offline (motion blur, supersampling, lens) and plays as a video; the realtime engine is the fallback
@@ -3669,7 +3690,7 @@ droneCam=function(t){const c=droneCamRaw(t);let d=yawAt(t+.12)-yawAt(t-.12);d=Ma
    else hubs.forEach(h=>{const p=spot(h.p[0],h.y||.05,h.p[1]);if(!p)return;const r=clamp(900/p[2],10,60)*(1+.25*h.hover)*(1+.08*Math.sin(t*3));px.strokeStyle=`rgba(${HCOL[h.id]},${(.55+.4*h.hover)*a})`;px.lineWidth=2;px.beginPath();px.ellipse(p[0],p[1],r,r*.6,0,0,7);px.stroke()});px.restore()}
   function frame(now){raf=requestAnimationFrame(frame);if(!ready){return}if(!started){started=true;$i('#iLd').classList.add('off');last=now}
    const dt=Math.min(.05,(now-(last||now))/1000);last=now;t+=dt;
-   if(VM&&!vDone){if(!vSt)vSt=now;if(rv.ended){vDone=true;t=Math.max(t,T_HUB)}else{if(rv.paused){const pp=rv.play();if(pp&&pp.catch)pp.catch(()=>{})}t=rv.currentTime;
+   if(VM&&!vDone){if(!vSt)vSt=now;if(rv.ended){vDone=true;t=Math.max(t,T_HUB)}else{if(rv.paused&&!rv.webkitDisplayingFullscreen){const pp=rv.play();if(pp&&pp.catch)pp.catch(()=>{})}t=rv.currentTime;
      if(now-vSt>9000&&rv.currentTime<.05){VM=false;rv.remove();mk3d();size();t=0}}}
    photoFrame(t);ambient(now);
    let[e,l,fov]=holoCam(t);
@@ -3692,7 +3713,7 @@ droneCam=function(t){const c=droneCamRaw(t);let d=yawAt(t+.12)-yawAt(t-.12);d=Ma
   function skip(){if(VM){if(t<T_SCAN-.3)rv.currentTime=T_SCAN-.2;else if(t<T_HUB&&rv.duration)rv.currentTime=rv.duration-.02;return}if(t<T_SCAN){if(VM&&!vDone){vDone=true;rv.pause();t=T_SCAN_END}else t=T_SCAN-.3}else if(t<T_HUB){t=T_HUB;if(VM){vDone=true;rv.pause()}}}
   // upright phone: the numbers on the picture can be tapped too
   pcv.addEventListener('click',ev=>{if(!(BAND||SIDE)||t<=T_HUB||leaving)return;let b=null,m=26;hubs.forEach(h=>{const p=spot(h.p[0],h.y||.05,h.p[1]);if(!p)return;const d=Math.hypot(p[0]-ev.clientX,p[1]-ev.clientY);if(d<m){m=d;b=h}});if(b)dive(b)});
-  $i('#iGo').onclick=()=>dive(null);$i('#iSkip').onclick=skip;
+  $i('#iGo').onclick=()=>dive(null);$i('#iSkip').onclick=skip;filmFS(rv,el,$i('.fsb'));
   el.addEventListener('keydown',e=>{if(e.key==='Escape')dive(null);else if(e.key===' '){e.preventDefault();skip()}});
   addEventListener('resize',size);
   // iPhones report the new size only some time after the turn: follow the real size of the screen, and look again after it
@@ -4093,13 +4114,14 @@ droneCam=function(t){const c=droneCamRaw(t);let d=yawAt(t+.12)-yawAt(t-.12);d=Ma
   // text panels
   txtUI(p);
   if(bar)bar.style.transform=`scaleY(${p})`}
+ filmFS(V,sec.querySelector('.jr-st'),sec.querySelector('.fsb'));
  // plays on its own as one continuous film (no scroll scrubbing)
  const DUR=43.5;let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,ended=false,lastT=0,stall=0,giveUp=false;
  const pb=sec.querySelector('.jr-pp'),sk=sec.querySelector('.jr-sk'),ski=sk&&sk.querySelector('i'),tmEl=sec.querySelector('.jr-tm');
  const fmt=s=>{s=Math.max(0,Math.round(s));return(s/60|0)+':'+String(s%60).padStart(2,'0')};
  function ui(){if(ski)ski.style.transform=`scaleX(${P})`;if(sk)sk.setAttribute('aria-valuenow',Math.round(P*100));if(tmEl)tmEl.textContent=fmt(P*DUR)+' / '+fmt(DUR);if(pb){pb.textContent=ended?'↻':playing?'❚❚':'▶';pb.setAttribute('aria-label',ended?'הפעל שוב':playing?'השהה':'הפעל')}}
  function loop(now){raf=0;now=now||performance.now();const dt=lastT?Math.min(.1,(now-lastT)/1000):0;lastT=now;
-  if(useV){if(playing&&!document.hidden){if(V.paused&&!V.ended){const pr=V.play();if(pr&&pr.catch)pr.catch(()=>{})}}else if(!V.paused)V.pause();if(!V.ended)P=cl(V.currentTime/DUR)}
+  if(useV){if(playing&&!document.hidden){if(V.paused&&!V.ended&&!V.webkitDisplayingFullscreen){const pr=V.play();if(pr&&pr.catch)pr.catch(()=>{})}}else if(!V.paused)V.pause();if(!V.ended)P=cl(V.currentTime/DUR)}
   else if(playing&&!document.hidden){const fi=Math.min(NF-1,Math.round(cl(P/VEND)*(NF-1)));if(!giveUp&&P<VEND&&!SHOK[fi>>2]){stall+=dt;if(stall>6)giveUp=true}else{stall=0;P=Math.min(1,P+dt/DUR);if(P>=1){playing=false;ended=true}}}
   Pt=P;render();ui();if(vis)raf=requestAnimationFrame(loop)}
  const kick=()=>{lastT=0;if(vis&&!raf)raf=requestAnimationFrame(loop);ui()};
