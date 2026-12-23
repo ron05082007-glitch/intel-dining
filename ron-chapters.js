@@ -1,8 +1,9 @@
 /* רון at the opening of every chapter, in real colours: speaks once, then folds into a small button.
    Loaded by index.html. Clips: img/ch1.mp4 ... ch8.mp4, real footage, colour in the top half and its cut-out (alpha) in the bottom half.
    A clip is loaded only when its chapter opens, and nothing is drawn while the figure is folded or off screen.
-   Built by hologram-demo/site/gen_chapters.py in the project files. */
+   Sound is on unless the visitor muted it: see RonSound in index.html. */
 (()=>{
+ const RS=window.RonSound||{on:false,take:()=>document.createElement('video'),set(){},later(){},forget(){}};
  const GLOW=0,G_IN=1.1,G_OUT=1.4;
  // the spoken text of each chapter, by clip seconds
  const SAY={
@@ -15,7 +16,7 @@
   vdrop:[[0,'ככל שהכבל ארוך יותר, מגיע פחות מתח.'],[4.4,'כאן בודקים שלא עברנו שלושה אחוזים.']],
   control:[[0,'זה המוח של המדיח.'],[2.35,'הפעילו את הסולם ותראו את המכונה מגיבה.']]};
  const IDS=Object.keys(SAY),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=x=>x*x*(3-2*x),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const test=document.createElement('canvas').getContext('webgl2');if(!test)return;test.getExtension('WEBGL_lose_context')?.loseContext();   // no WebGL2: the chapters stay as they were
+ if(!window.WebGL2RenderingContext)return;   // no WebGL2: the chapters stay as they were
 
  /* ---------- shaders ---------- */
  const HEAD=`#version 300 es
@@ -155,11 +156,11 @@ video.hgv{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointe
  for(const id of IDS){const hd=document.querySelector('#v-'+id+' .chead');if(!hd)continue;hd.classList.add('hc');
   const r=document.createElement('div');r.className='hgr';r.innerHTML=`<p class="hgs"></p><button type="button" class="hga" aria-pressed="false">${SPK}<span>הפעל קול</span></button><button type="button" class="hgp">${ME}<span>הפעל את ההסבר של רון</span></button>`;hd.append(r);
   box[id]={hd,say:r.querySelector('.hgs'),snd:r.querySelector('.hga')};
-  box[id].snd.onclick=()=>{sound(!on);if(!on)return;if(!heard){heard=true;clip.currentTime=0}clip.play().catch(()=>{})};   // first press: from the beginning, so no word is missed
-  r.querySelector('.hgp').onclick=()=>{heard=true;sound(true);start(id,true)}}
+  box[id].snd.onclick=()=>{sound(!on);RS.set(on);if(!on)return;if(!heard){heard=true;clip.currentTime=0}clip.play().catch(()=>{})};   // first press: from the beginning, so no word is missed
+  r.querySelector('.hgp').onclick=()=>start(id,true)}
  const cv=document.createElement('canvas');cv.className='hgc';cv.setAttribute('aria-hidden','true');
  // one video for all chapters: once a press has let it speak, an iPhone lets it speak in the next chapters too
- const clip=document.createElement('video');clip.className='hgv';clip.muted=true;clip.playsInline=true;clip.preload='auto';for(const a of['muted','playsinline','webkit-playsinline','disablepictureinpicture','disableremoteplayback'])clip.setAttribute(a,'');clip.setAttribute('aria-hidden','true');clip.tabIndex=-1;
+ const clip=RS.take('chapters');clip.className='hgv';clip.muted=true;clip.playsInline=true;clip.preload='auto';for(const a of['muted','playsinline','webkit-playsinline','disablepictureinpicture','disableremoteplayback'])clip.setAttribute(a,'');clip.setAttribute('aria-hidden','true');clip.tabIndex=-1;
  let h=null,cur='',ph='off',t=0,out=0,last=0,raf=0,on=false,heard=false,vis=false,wait=0,tried=0,slow=0,W=0,H=0,file='',blob='',txt='';
  function sound(v){on=v;clip.muted=!v;for(const k in box){const b=box[k].snd;b.setAttribute('aria-pressed',v);b.querySelector('span').textContent=v?'השתק':'הפעל קול'}}
  function layout(){const hd=box[cur].hd;W=hd.clientWidth;H=hd.clientHeight;const wide=innerWidth>=900,hw=parseFloat(getComputedStyle(hd).getPropertyValue('--hw')),row=wide?0:hd.querySelector('.hgr').offsetHeight+6;
@@ -168,14 +169,15 @@ video.hgv{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointe
   cv.style.width=w+'px';cv.style.height=bh+'px';h.size({w,h:bh,px:w/2-(wide?0:4),py:fh*.085,fh})}
  function start(id,pressed){stop();cur=id;try{h=h||new Holo(cv,480,640)}catch(e){fail();return}
   box[id].hd.append(cv);if(!clip.isConnected)document.body.append(clip);
-  file='img/ch'+(IDS.indexOf(id)+1)+'.mp4';drop();clip.src=file;ph='wait';t=out=slow=tried=0;vis=true;io.observe(box[id].hd);
+  file='img/ch'+(IDS.indexOf(id)+1)+'.mp4';drop();sound(RS.on);clip.src=file;ph='wait';t=out=slow=tried=0;vis=true;io.observe(box[id].hd);
   if(pressed)begin();else{clearTimeout(wait);wait=setTimeout(ready,250)}}
  // the opening film, the change of chapter and the presentation come first
  function ready(){if(ph!=='wait')return;if(document.getElementById('intro')||document.querySelector('#warp.on,#pres.on')||document.hidden){wait=setTimeout(ready,250);return}begin()}
  function begin(){ph='play';txt='';box[cur].hd.classList.add('hc-on');layout();play();last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
- function play(){tried=performance.now();clip.play().catch(e=>{if(e.name==='NotAllowedError'&&on){sound(false);clip.play().catch(()=>{})}})}
+ function play(){tried=performance.now();const v=on;clip.play().then(()=>{if(v&&on)heard=true},e=>{if(e.name!=='NotAllowedError'||!on)return;
+  sound(false);clip.play().catch(()=>{});RS.later(()=>{if(ph!=='play')return;sound(true);if(!heard)clip.currentTime=0;play()})})}   // the browser wants a touch first: silent until then
  function drop(){if(blob){URL.revokeObjectURL(blob);blob=''}}
- function stop(){clearTimeout(wait);cancelAnimationFrame(raf);clip.pause();if(cur){io.unobserve(box[cur].hd);box[cur].hd.classList.remove('hc-on');box[cur].say.textContent=''}ph='off'}
+ function stop(){clearTimeout(wait);RS.forget();cancelAnimationFrame(raf);clip.pause();if(cur){io.unobserve(box[cur].hd);box[cur].hd.classList.remove('hc-on');box[cur].say.textContent=''}ph='off'}
  function fail(){stop();for(const k in box){box[k].hd.classList.remove('hc');box[k].hd.querySelector('.hgr').remove()}cv.remove();mo.disconnect()}
  const io=new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(!vis)clip.pause();else if(ph==='play'||ph==='out'){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}});
  function frame(now){if(!vis||document.hidden){clip.pause();return}
