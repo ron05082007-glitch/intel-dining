@@ -177,15 +177,15 @@ S.control=t=>{cam(mob?1.2:2,0,0,19,.42+.05*sin(t*.14),.1,mob?1.12:.82);const WX=
   if(pr(xc,y,0)){if(L)dot('s',P[0],P[1],K/P[2]*1.25,.75*L*fade);x.font=`700 ${Math.round(clamp(K/P[2]*.42,11,22))}px "Exo 2",Heebo,sans-serif`;x.fillStyle=`rgba(255,255,255,${(.6+.4*L)*fade})`;x.fillText(r[m],P[0],P[1])}
   if(prog>0&&prog<1&&pr(head,y,0))dot('g',P[0],P[1],16,fade)}};
 
-/* ---- loop: on screen only, 30 fps or less, still while scrolling ---- */
+/* ---- loop: on screen only, never stops while a chapter is open: 30 fps (20 on a phone while it scrolls). A slow computer gets a softer picture, not a frozen one ---- */
 /* shared by the chapter background, the landing line and the cards: 0 normal, 1 slow computer, 2 very slow. Only steps up, after 1.5 s of slow frames in a row. */
 const pace=window.bgPace={lv:0,bad:0,tick(ms){if(ms>500)return;pace.bad=ms>26?pace.bad+ms:Math.max(0,pace.bad-ms*1.5);if(pace.bad>1500&&pace.lv<2){pace.lv++;pace.bad=-2000}}};
-let ch='',T=6,last=0,acc=0,seen=true,scrollAt=-1e9,raf=0;
-function size(){W=innerWidth;H=Math.max(innerHeight,TOUCH?screen.height*.8:0);mob=W<760;D=Math.min(devicePixelRatio||1,mob?1.5:1);cv.width=Math.round(W*D);cv.height=Math.round(H*D);cv.style.height=H+'px';
+let ch='',T=6,last=0,acc=0,seen=true,scrollAt=-1e9,raf=0,gap=17,scale=1,scaleAt=0;
+function size(){W=innerWidth;H=Math.max(innerHeight,TOUCH?screen.height*.8:0);mob=W<760;D=Math.min(devicePixelRatio||1,mob?1.5:1)*scale;cv.width=Math.round(W*D);cv.height=Math.round(H*D);cv.style.height=H+'px';
  cx=mob?W*.5:W*.31;cy=mob?H*.6:H*.56;U=mob?Math.max(W*1.12,H*.5):Math.min(W*.8,H*1.35)}
 function draw(){x.direction='ltr';x.setTransform(D,0,0,D,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';x.lineCap=x.lineJoin='round';
  const k=ch,ox=cx,oy=cy,u=U;if(k==='lighting'||k==='intro'){cx=mob?W*.5:W*.4;cy=mob?H*.55:H*.5}if(mob&&k==='control')U*=.95;S[k](T);cx=ox;cy=oy;U=u}
-function loop(now){raf=requestAnimationFrame(loop);const ms=now-last,dt=Math.min(.1,ms/1000);last=now;pace.tick(ms);if(now-scrollAt<140||document.getElementById('intro'))return;acc+=dt;if(acc<[1/31,1/20,1/10][pace.lv])return;T+=acc;acc=0;draw()}
+function loop(now){raf=requestAnimationFrame(loop);const ms=now-last,dt=Math.min(.1,ms/1000);last=now;pace.tick(ms);if(document.getElementById('intro'))return;gap+=(Math.min(ms,100)-gap)*.03;if(gap>27&&now-scaleAt>2500&&scale>.55){scale-=.2;scaleAt=now;gap=17;size()}acc+=dt;if(acc<(TOUCH&&now-scrollAt<140?1/21:1/31))return;T+=acc;acc=0;draw()}
 function run(){cancelAnimationFrame(raf);raf=0;if(!ch)return;if(RM||document.hidden||!seen){draw();return}last=performance.now();raf=requestAnimationFrame(loop)}
 new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;run()}).observe(cv);
 document.addEventListener('visibilitychange',run);
@@ -198,7 +198,7 @@ window.chapterScene=(id,c,t,w,h,d)=>{if(!S[id])return;const k=[x,W,H,D,mob,cx,cy
  x.setTransform(d,0,0,d,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,w,h);x.globalCompositeOperation='lighter';x.lineCap=x.lineJoin='round';x.direction='ltr';S[id](t);[x,W,H,D,mob,cx,cy,U]=k};
 
 /* ---- follow the site's own page switching ---- */
-function sync(){const v=document.querySelector('.view.on'),id=v?v.id.slice(2):'',k=S[id]?id:'';if(k===ch)return;ch=k;T=6;cv.hidden=veil.hidden=!k;document.body.classList.toggle('chbg',!!k);veil.style.setProperty('--d',clamp(scrollY/(H*.45)).toFixed(2));if(k)draw();run()}
+function sync(){const v=document.querySelector('.view.on'),id=v?v.id.slice(2):'',k=S[id]?id:'';if(k===ch)return;ch=k;T=6;gap=17;scaleAt=performance.now();if(scale<1){scale=1;size()}cv.hidden=veil.hidden=!k;document.body.classList.toggle('chbg',!!k);veil.style.setProperty('--d',clamp(scrollY/(H*.45)).toFixed(2));if(k)draw();run()}
 const mo=new MutationObserver(sync);document.querySelectorAll('.view').forEach(v=>mo.observe(v,{attributes:true,attributeFilter:['class']}));
 size();sync();
 })();
