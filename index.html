@@ -4700,11 +4700,11 @@ sizes();all();let pw=0;new ResizeObserver(()=>{const w=$('fsG').clientWidth;if(w
 <script src="nav.js"></script>
 <script>if(location.hash==="#perf"){const s=document.createElement("script");s.src="perf.js";document.body.appendChild(s)}</script>
 <style id="txfilm">
-.txf{height:640vh;margin:18px 0 10px}
-.txs{position:sticky;top:64px;height:calc(100vh - 76px);height:calc(100svh - 76px);display:flex;flex-direction:column;background:#0b0d10;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.txf{height:560vh;margin:18px 0 10px}
+.txs{contain:layout paint;position:sticky;top:64px;height:calc(100vh - 76px);height:calc(100svh - 76px);display:flex;flex-direction:column;background:#0b0d10;border:1px solid var(--line);border-radius:18px;overflow:hidden}
 @media(min-width:900px){.txs{top:126px;height:calc(100vh - 138px);height:calc(100svh - 138px)}}
 .txp{position:relative;flex:1;min-height:0}
-.txp canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.txp canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .txp output{position:absolute;inset-inline-start:14px;top:12px;font-size:13px;color:#c9d6e2;background:rgba(8,14,24,.72);border-radius:8px;padding:3px 10px}
 .txp output:empty{display:none}
 .txc{position:relative;height:148px;padding:14px 20px;background:#0a1019;border-top:1px solid var(--line)}
@@ -4714,8 +4714,11 @@ sizes();all();let pw=0;new ResizeObserver(()=>{const w=$('fsG').clientWidth;if(w
 @media(max-width:700px){.txc{height:176px;padding:12px 16px}.txc h4{font-size:18px}.txc p{font-size:15px;line-height:1.5}}
 </style>
 <script id="txfilmjs">
-/* transformer disassembly: rendered frames drawn by scroll position */
-(()=>{const box=document.getElementById('txf');if(!box)return;const $=i=>document.getElementById(i),cv=$('txv'),cx=cv.getContext('2d'),N=127;
+/* transformer disassembly: rendered frames drawn by scroll position.
+   Files are fetched once; frames around the current position are decoded ahead of time off the main thread, so drawing never waits for a decode.
+   Frames are stacked in strips (PER frames, top to bottom) to keep the number of files down: img/tx/p00.webp for phones, d00.webp for wide screens. */
+(()=>{const box=document.getElementById('txf');if(!box)return;const $=i=>document.getElementById(i),cv=$('txv'),st=box.firstElementChild,N=127;
+ let cx=null;
  const STEPS=[
   [0,'השנאי השלם','שנאי יבש יצוק בשרף, 1,250 קו״א, 22/0.4 ק״ו. שלושה ליפופים, אחד לכל פאזה, סביב ליבת פלדה אחת. בשרף הכתום יצוק ליפוף המתח הגבוה.'],
   [10,'חתך בפאזה אחת','מבחוץ פנימה: שרף, דיסקיות האלומיניום של המתח הגבוה, מרווח אוויר לקירור ולבידוד, ובפנים ליפוף המתח הנמוך שעוטף את רגל הליבה.'],
@@ -4723,31 +4726,56 @@ sizes();all();let pw=0;new ResizeObserver(()=>{const w=$('fsG').clientWidth;if(w
   [56,'מרימים את העול העליון','מסגרת ההידוק והעול העליון סוגרים את הליבה מלמעלה. רק אחרי שמרימים אותם אפשר להוציא את הליפופים. הליבה בנויה מפחי פלדה דקים ומבודדים.'],
   [68,'הליפופים יוצאים','כל ליפוף עולה מעל רגל הליבה שלו. משמאל לימין: פאזה שלמה, ליפוף מתח גבוה מורם שחושף את המתח הנמוך, ורגל ליבה חשופה.'],
   [90,'ליפוף המתח הגבוה, 22 ק״ו','רדיד אלומיניום מלופף בדיסקיות נפרדות שמחוברות בטור ויצוקות בשרף. הרבה כריכות וזרם נמוך: 32.8 אמפר בעומס נקוב.'],
-  [109,'ליפוף המתח הנמוך, 400 וולט','רדיד אלומיניום רחב בגובה כל הליפוף, ובין כריכה לכריכה שכבת בידוד. מעט כריכות וזרם גבוה: 1,804 אמפר בעומס נקוב.']];
- const im=[],ok=[];let seen=false,started=false,PH=false,run=0,pos=0,shown=-1,step=-1,left=0;
- const src=i=>'img/tx/'+String(i).padStart(3,'0')+'.webp';
- function order(){const o=[],h=new Set();for(const s of[16,8,4,2,1])for(let i=0;i<N;i+=s)if(!h.has(i)){h.add(i);o.push(i)}return o}
+  [109,'ליפוף המתח הנמוך, 400 וולט','רדיד אלומיניום רחב בגובה כל הליפוף, ובין כריכה לכריכה שכבת בידוד. מעט כריכות וזרם גבוה: 1,804 אמפר בעומס נקוב.']
+ ];
+ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,PH=innerWidth<=700,PER=PH?4:3,S=Math.ceil(N/PER),FH=720,WIN=PH?4:3,KEY=PH?10:14;   // S strips; decoded ones kept: a window around the position, plus every KEY-th
+ const blob=[],bmp=[],busy=new Set();
+ let seen=false,near0=false,started=false,run=0,pos=-1,last=0,shown='',step=-1,loaded=0,top0=0,len=1,dir=1,moved=0,was=-1,note=null,gone=false;
+ const src=i=>'img/tx/'+(PH?'p':'d')+String(i).padStart(2,'0')+'.webp';
+ // --- decoding: a worker where bitmaps can cross over, otherwise the browser's own async decode
+ let wk=null,wait=new Map();
+ try{if(self.OffscreenCanvas&&self.createImageBitmap){wk=new Worker(URL.createObjectURL(new Blob(['onmessage=async e=>{const[i,b]=e.data;try{const m=await createImageBitmap(b);postMessage([i,m],[m])}catch(_){postMessage([i,null])}}'],{type:'text/javascript'})));
+  wk.onmessage=e=>{const[i,m]=e.data,f=wait.get(i);wait.delete(i);f&&f(m)};
+  wk.onerror=()=>{wk=null;const w=[...wait];wait.clear();w.forEach(([,f])=>f(null))}}}catch(e){wk=null}
+ const here=async b=>{if(self.createImageBitmap)try{return await createImageBitmap(b)}catch(e){}
+  const m=new Image(),u=URL.createObjectURL(b);m.src=u;try{await m.decode();return m}catch(e){return null}finally{URL.revokeObjectURL(u)}};
+ const decode=async i=>{let m=null;if(wk)m=await new Promise(f=>{wait.set(i,f);wk.postMessage([i,blob[i]])});return m||here(blob[i])};
+ const keep=(i,c)=>i%KEY===0||i===S-1||Math.abs(i-c)<=WIN;
+ function pump(){if(!near0)return;const c=Math.floor(Math.max(0,Math.round(pos))/PER);
+  for(let i=0;i<S;i++)if(bmp[i]&&!keep(i,c)&&Math.abs(i-c)>WIN+1){bmp[i].close&&bmp[i].close();bmp[i]=null}
+  while(busy.size<2){let b=-1,bs=1e9;
+   for(let i=0;i<S;i++){if(!blob[i]||bmp[i]||busy.has(i)||!keep(i,c))continue;const d=(i-c)*dir,s=Math.abs(d)<=WIN?(d>=0?d:-d*1.6):100+Math.abs(d);if(s<bs){bs=s;b=i}}   // ahead of the movement first
+   if(b<0)return;busy.add(b);decode(b).then(m=>{busy.delete(b);if(m&&near0)bmp[b]=m;else if(m&&m.close)m.close();if(!m)blob[b]=null;kick();pump()})}}
+ // --- download, coarse to fine
  function load(){if(started)return;
   const ov=document.querySelector('#intro .rvid');if(ov&&!(ov.ended||(ov.duration&&ov.buffered.length&&ov.buffered.end(ov.buffered.length-1)>=ov.duration-.5))){setTimeout(()=>{if(box.offsetParent)load()},600);return}   // the opening film goes first
-  started=true;PH=innerWidth<=700;cv.width=PH?576:1280;cv.height=720;
-  const q=order();left=q.length;let bad=0;
-  const next=()=>{const i=q.shift();if(i===undefined)return;const m=new Image();m.decoding='async';
-   m.onload=()=>{ok[i]=true;left--;shown=-1;kick();next()};m.onerror=()=>{left--;bad++;kick();next()};m.src=src(i);im[i]=m};
-  for(let k=0;k<6;k++)next()}
- function near(i){for(let d=0;d<N;d++){if(ok[i-d])return i-d;if(ok[i+d])return i+d}return -1}
- function target(){const r=box.getBoundingClientRect(),st=box.firstElementChild,top=parseFloat(getComputedStyle(st).top)||0,len=r.height-st.offsetHeight;
-  return Math.min(1,Math.max(0,(top-r.top)/len))*(N-1)}
- function text(f){let k=0;STEPS.forEach((s,i)=>{if(f>=s[0]-.5)k=i});if(k!==step){step=k;$('txh').textContent=STEPS[k][1];$('txt').textContent=STEPS[k][2]}$('txb').style.transform='scaleX('+f/(N-1)+')'}
- const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
- function draw(){run=0;if(!box.offsetParent)return;const t=target(),d=t-pos;pos=RM||Math.abs(d)<.05?t:pos+d*.22;text(pos);
-  const i=near(Math.round(pos));if(i>=0&&i!==shown){shown=i;const m=im[i],s=Math.max(cv.width/m.naturalWidth,cv.height/m.naturalHeight),w=m.naturalWidth*s,h=m.naturalHeight*s;const g=PH?95*Math.max(0,Math.min(1,(i-8)/12,(46-i)/10)):0;   // narrow screens: keep the opened coil in view
-   cx.drawImage(m,(cv.width-w)/2+g,(cv.height-h)/2,w,h)}
-  $('txl').textContent=started&&left?(shown<0?'טוען את ההדמיה…':'טוען '+Math.round((N-left)/N*100)+'%'):'';
-  if(pos!==t)kick()}
+  started=true;cv.width=PH?576:1280;cv.height=720;cx=cv.getContext('2d',{alpha:false});
+  const q=[],h=new Set();for(const s of[KEY,3,1])for(let i=0;i<S;i+=s)if(!h.has(i)){h.add(i);q.push(i)}
+  const next=async()=>{while(q.length){const i=q.shift();for(let k=0;k<2&&!blob[i];k++)try{const r=await fetch(src(i));if(r.ok)blob[i]=await r.blob()}catch(e){}loaded++;pump();kick()}};
+  for(let k=0;k<4;k++)next()}
+ // --- drawing
+ function measure(){top0=parseFloat(getComputedStyle(st).top)||0;len=Math.max(1,box.offsetHeight-st.offsetHeight)}
+ function text(f){let k=0;STEPS.forEach((s,i)=>{if(f>=s[0]-.5)k=i});if(k!==step){step=k;$('txh').textContent=STEPS[k][1];$('txt').textContent=STEPS[k][2]}$('txb').style.transform='scaleX('+(f/(N-1)).toFixed(4)+')'}
+ const has=f=>!!bmp[Math.floor(f/PER)];
+ function put(f,a){const m=bmp[Math.floor(f/PER)];cx.globalAlpha=a;cx.drawImage(m,0,f%PER*FH,cv.width,FH,0,0,cv.width,FH)}
+ function paint(){if(!cx)return;const a=Math.floor(pos+1e-4),f=pos-a;
+  if(has(a)&&(f<.02||has(a+1))){const b=f<.02?0:Math.round(f*16)/16,k=a+'/'+b;if(k===shown)return;shown=k;put(a,1);if(b)put(a+1,b);cx.globalAlpha=1;return}
+  let b=-1;for(let d=0;d<N&&b<0;d++)b=a-d>=0&&has(a-d)?a-d:a+d<N&&has(a+d)?a+d:-1;if(b>=0&&shown!==b+'/0'){shown=b+'/0';put(b,1)}}
+ function draw(now){run=0;if(!box.offsetParent||!seen)return;
+  const r=box.getBoundingClientRect(),t=Math.min(1,Math.max(0,(top0-r.top)/len))*(N-1),dt=Math.min(64,last?now-last:16);last=now;
+  if(t!==was){if(was>=0&&Math.abs(t-was)>.01)dir=t>was?1:-1;was=t;moved=now}
+  const goal=now-moved>110?Math.round(t):t;                                     // come to rest on a whole frame, sharp
+  pos=pos<0||RM?goal:Math.abs(goal-pos)<.03?goal:pos+(goal-pos)*(1-Math.exp(-dt/75));
+  paint();text(pos);pump();
+  const n=started&&loaded<S?(shown?'טוען '+Math.round(loaded/S*100)+'%':'טוען את ההדמיה…'):'';if(n!==note){note=n;$('txl').textContent=n}
+  if(pos!==goal||now-moved<=110)kick();else last=0}
  function kick(){if(!run&&seen)run=requestAnimationFrame(draw)}
- cv.style.objectFit='cover';text(0);
- new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;if(seen){load();kick()}},{rootMargin:'60% 0px'}).observe(box);
- addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick)})();
+ function free(){for(let i=0;i<S;i++)if(bmp[i]){bmp[i].close&&bmp[i].close();bmp[i]=null}}
+ measure();text(0);addEventListener('resize',()=>{measure();kick()});
+ new IntersectionObserver(es=>{near0=es[es.length-1].isIntersecting;if(near0){measure();load();pump()}else free()},{rootMargin:'80% 0px'}).observe(box);
+ new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;if(seen){measure();shown='';kick()}}).observe(box);
+ new IntersectionObserver(es=>{document.body.classList.toggle('txon',es[es.length-1].isIntersecting)},{rootMargin:'-45% 0px -45% 0px'}).observe(box);   // the animated chapter background rests meanwhile
+ addEventListener('scroll',kick,{passive:true})})();
 </script>
 </body>
 </html>
