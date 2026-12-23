@@ -57,3 +57,5 @@
 #cards .card .ch-pic{display:block;width:calc(100% + 40px);max-width:none;height:auto;aspect-ratio:640/250;object-fit:cover;margin:0 -20px 12px;background:#111b2a;border-bottom:1px solid rgba(140,170,210,.14);filter:brightness(.86);transition:filter .3s}
 #cards .card::before{display:none}
 @media(hover:hover){#cards .card:hover .ch-pic{filter:none}}
+/* the row of section buttons is sticky on wide screens: headings must land below it */
+@media(min-width:900px){html{scroll-padding-top:170px}}
