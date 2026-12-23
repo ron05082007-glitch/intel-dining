@@ -1444,7 +1444,7 @@ async function open(mode, host) {
     if (!window.THREE) await script(THREE_URL);
     T = window.THREE;
     const [j, d, g, bin, mats] = await Promise.all([
-      fetch(WDIR + 'walk.json' + BV).then(r => r.json()), fetch(WDIR + '../data.json').then(r => r.json()), fetch(DIR + 'game.json?v=9').then(r => r.json()),
+      fetch(WDIR + 'walk.json' + BV).then(r => r.json()), fetch(WDIR + '../data.json').then(r => r.json()), fetch(DIR + 'game.json?v=10').then(r => r.json()),
       fetch(WDIR + 'geo.json' + BV).then(r => { if (!r.ok) throw new Error(r.status); return r.json() }).then(x => gunzip(b64(x.gz))),
       fetch(DIR + 'mats.json' + BV).then(r => r.ok ? r.json() : null).then(x => x ? gunzip(b64(x.gz)) : null).catch(() => null)]);
     J = j; D = d; G = g; geo.mats = mats ? new Uint8Array(mats) : null;
