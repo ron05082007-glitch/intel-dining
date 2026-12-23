@@ -1,5 +1,5 @@
 /* Chapter navigation. One accent (--S), solid background (no blur), nothing moves by itself. */
-.top{background:#070c15;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid rgba(140,170,210,.14)}
+.top{background:#070c15;overflow:visible;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid rgba(140,170,210,.14)}
 .top::after{display:none}
 .top .wrap{max-width:1440px;flex-wrap:nowrap;gap:20px;min-height:68px;padding:0 max(2vw,16px)}
 .brand svg{filter:none}
