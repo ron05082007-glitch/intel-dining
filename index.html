@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>פרויקט חשמל · חדר אוכל אינטל</title>
-<meta name="claude:search" content="Hebrew right-to-left website of an electrical design project for an industrial dining hall: eight chapters on lighting, loads, power factor, transformer, protection and cables, voltage drop and dishwasher control. An interactive simulation shows an overload or short circuit against the breaker curve, and a clickable power plan gives the breaker, cable and voltage drop of each circuit. The dark-themed landing page has a scroll film, a live ladder diagram and a 3D dishwasher simulation, and the site also holds the full project booklet, 3D plans and a presentation mode.">
+<meta name="claude:search" content="Hebrew right-to-left website of an electrical design project for an industrial dining hall: eight chapters on lighting, loads, power factor, transformer, protection and cables, voltage drop and dishwasher control. An interactive simulation shows an overload or short circuit against the breaker curve, and a clickable power plan gives the breaker, cable and voltage drop of each circuit. The transformer chapter takes a realistic cast-resin unit apart as you scroll. The dark-themed landing page has a scroll film, a live ladder diagram and a 3D dishwasher simulation, and the site also holds the full project booklet, 3D plans and a presentation mode.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -1328,6 +1328,14 @@ body.chbg #fxBg{visibility:hidden}
   <h3>מבנה ורכיבים</h3>
   <p>הליבה בנויה מפחי פלדה מגנטית דקים ומבודדים, שמפחיתים הפסדים. סביבה ליפופי המתח הגבוה והנמוך מנחושת או אלומיניום. מערכת הבידוד מפרידה בין הכריכות, הליפופים, הליבה והמארז. בשנאי שייבחר הבידוד יבש והקירור באוויר טבעי (AN), עם אפשרות לקירור מאולץ (ANAF) כשמוסיפים מאווררים.</p>
 
+
+  <h3 id="t-film">השנאי מתפרק: מה יש בפנים</h3>
+  <p>גלול לאט כדי לפרק את השנאי חלק אחר חלק, עד ליפוף המתח הגבוה וליפוף המתח הנמוך. גלילה חזרה מרכיבה אותו.</p>
+  <div class="txf" id="txf"><div class="txs">
+   <div class="txp"><canvas id="txv" width="1280" height="720" role="img" aria-label="הדמיה של שנאי יבש שמתפרק עם הגלילה: חיבורים, עול עליון, ליפוף מתח גבוה וליפוף מתח נמוך"></canvas><output id="txl"></output></div>
+   <div class="txc"><i id="txb"></i><h4 id="txh">השנאי השלם</h4><p id="txt"></p></div>
+  </div></div>
+  <p class="note">הדמיה ממוחשבת. לפי המפרט: המידות החיצוניות (בקירוב), מרחק הגלגלים 820 מ״מ, ליפופי האלומיניום, קבוצת החיבור Dyn11 והסנפים ±2×2.5%. המראה החיצוני נבנה לפי תמונות של שנאים יצוקים מאותו יצרן. המבנה הפנימי טיפוסי לשנאי בהספק הזה ואינו נתון של היצרן: מספר הדיסקיות והכריכות, עובי השכבות ומדרגות הליבה.</p>
 
   <h3>השנאי בתלת־ממד</h3>
   <p>מודל של שנאי יבש יצוק בשרף, 1,250 קו״א, 22/0.4 ק״ו. אפשר לסובב ולהתקרב, לפרק את השנאי לחלקים עם המחוון, לחתוך את ליפוף המתח הגבוה כדי לראות את ליפוף המתח הנמוך שבתוכו, ולראות את השטף המגנטי זורם בליבה. לחיצה על חלק מציגה הסבר עליו.</p>
@@ -2822,14 +2830,14 @@ function buildT3D(){
  const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t};
  const lamT=tex(64,64,(x,w,h)=>{for(let i=0;i<h;i+=2){const v=110+((i*13)%30);x.fillStyle=`rgb(${v},${v+6},${v+12})`;x.fillRect(0,i,w,2)}});
  const coreM=new THREE.MeshPhongMaterial({map:lamT,color:0xb0b8c0,specular:0x555555,shininess:30});
- const lvM=new THREE.MeshPhongMaterial({color:0xc87533,specular:0xffc28a,shininess:80});
+ const lvM=new THREE.MeshPhongMaterial({color:0xb4bac1,specular:0xffffff,shininess:80});
  const hvM=new THREE.MeshPhongMaterial({color:0x3e5a73,specular:0x8aa0b5,shininess:60,transparent:true,opacity:1});
  const cuM=new THREE.MeshPhongMaterial({color:0xd8893f,specular:0xffd0a0,shininess:90}),steel=new THREE.MeshPhongMaterial({color:0x4a5561,specular:0x555555,shininess:40}),
   insM=new THREE.MeshPhongMaterial({color:0xd9d2c3,specular:0x999999,shininess:50}),rubber=new THREE.MeshLambertMaterial({color:0x1d2126});
  const P=(mesh,name,info,grp)=>{mesh.userData={name,info};(grp||g).add(mesh);parts.push(mesh);return mesh};
  const INFO={core:'ליבה: פחי פלדה סיליקונית דקים ומבודדים זה מזה (למינציה). הליבה מובילה את השטף המגנטי בין הליפופים, והפחים הדקים מקטינים את זרמי המערבולת ואת הפסדי הליבה.',
-  lv:'ליפוף מתח נמוך (400 V): צמוד לרגל הליבה, מנחושת או מאלומיניום בצורת רדיד. מעט כריכות וזרם גבוה, כ־1,804 A בעומס מלא.',
-  hv:'ליפוף מתח גבוה (22 kV): עטוף מסביב לליפוף הנמוך ויצוק בשרף אפוקסי, שמשמש כבידוד ומגן מפני לחות ואבק. הרבה כריכות וזרם נמוך, כ־32.8 A.',
+  lv:'ליפוף מתח נמוך (400 V): צמוד לרגל הליבה, מרדיד אלומיניום. מעט כריכות וזרם גבוה, כ־1,804 A בעומס מלא.',
+  hv:'ליפוף מתח גבוה (22 kV): מאלומיניום, עטוף מסביב לליפוף הנמוך ויצוק בשרף אפוקסי, שמשמש כבידוד ומגן מפני לחות ואבק. הרבה כריכות וזרם נמוך, כ־32.8 A.',
   hvc:'חיבורי המתח הגבוה: מחברים את שלושת ליפופי המ״ג במשולש, ומשם לכבל הזנה מהרשת 22 kV.',
   lvb:'פסי צבירה של המתח הנמוך: שלוש פאזות ואפס (חיבור כוכב), שמזינים את הלוח הראשי C.',
   frame:'מסגרת הידוק: קורות פלדה שמהדקות את הליבה ואת הליפופים, ומחזיקות את השנאי בזמן קצר חשמלי ובהובלה.',
@@ -2856,7 +2864,7 @@ function buildT3D(){
  LEGX.forEach((x,i)=>{
   const l=P(new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,HH-.14,40,1,true),lvM),'ליפוף מתח נמוך',INFO.lv);l.material=lvM.clone();l.material.side=THREE.DoubleSide;l.position.set(x,(Y0+Y1)/2,0);lv.push(l);
   // copper foil look: rings
-  for(let k=0;k<6;k++){const r=new THREE.Mesh(new THREE.TorusGeometry(.245,.006,6,40),cuM);r.rotation.x=Math.PI/2;r.position.y=Y0+.1+k*(HH-.2)/5;l.add(r);r.position.x=0;r.position.z=0;r.position.y-= (Y0+Y1)/2}
+  for(let k=0;k<6;k++){const r=new THREE.Mesh(new THREE.TorusGeometry(.245,.006,6,40),insM);r.rotation.x=Math.PI/2;r.position.y=Y0+.1+k*(HH-.2)/5;l.add(r);r.position.x=0;r.position.z=0;r.position.y-= (Y0+Y1)/2}
   const h=P(new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,HH-.06,48,1,false),hvM.clone()),'ליפוף מתח גבוה',INFO.hv);h.position.set(x,(Y0+Y1)/2,0);hv.push(h);
   // resin ribs
   for(let k=0;k<5;k++){const r=new THREE.Mesh(new THREE.TorusGeometry(.362,.012,6,48),h.material);r.rotation.x=Math.PI/2;r.position.y=-HH/2+.12+k*(HH-.24)/4;h.add(r)}
@@ -4683,5 +4691,55 @@ sizes();all();let pw=0;new ResizeObserver(()=>{const w=$('fsG').clientWidth;if(w
 <script src="home-line.js"></script>
 <script src="nav.js"></script>
 <script>if(location.hash==="#perf"){const s=document.createElement("script");s.src="perf.js";document.body.appendChild(s)}</script>
+<style id="txfilm">
+.txf{height:640vh;margin:18px 0 10px}
+.txs{position:sticky;top:64px;height:calc(100vh - 76px);height:calc(100svh - 76px);display:flex;flex-direction:column;background:#0b0d10;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+@media(min-width:900px){.txs{top:126px;height:calc(100vh - 138px);height:calc(100svh - 138px)}}
+.txp{position:relative;flex:1;min-height:0}
+.txp canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.txp output{position:absolute;inset-inline-start:14px;top:12px;font-size:13px;color:#c9d6e2;background:rgba(8,14,24,.72);border-radius:8px;padding:3px 10px}
+.txp output:empty{display:none}
+.txc{position:relative;height:148px;padding:14px 20px;background:#0a1019;border-top:1px solid var(--line)}
+.txc h4{margin:0 0 4px;font-size:20px;line-height:1.25;color:#fff}.txc p{margin:0;font-size:15.5px;line-height:1.55;max-width:74ch}
+.txc i{position:absolute;top:-1px;inset-inline-start:0;height:2px;width:100%;background:var(--T);transform-origin:100% 50%;transform:scaleX(0)}
+@media(min-width:901px){.txc{position:absolute;inset-inline-start:20px;bottom:20px;width:min(31%,360px);height:auto;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:rgba(8,13,22,.8);overflow:hidden}}
+@media(max-width:700px){.txc{height:176px;padding:12px 16px}.txc h4{font-size:18px}.txc p{font-size:15px;line-height:1.5}}
+</style>
+<script id="txfilmjs">
+/* transformer disassembly: rendered frames drawn by scroll position */
+(()=>{const box=document.getElementById('txf');if(!box)return;const $=i=>document.getElementById(i),cv=$('txv'),cx=cv.getContext('2d'),N=127;
+ const STEPS=[
+  [0,'השנאי השלם','שנאי יבש יצוק בשרף, 1,250 קו״א, 22/0.4 ק״ו. שלושה ליפופים, אחד לכל פאזה, סביב ליבת פלדה אחת. בשרף הכתום יצוק ליפוף המתח הגבוה.'],
+  [10,'חתך בפאזה אחת','מבחוץ פנימה: שרף, דיסקיות האלומיניום של המתח הגבוה, מרווח אוויר לקירור ולבידוד, ובפנים ליפוף המתח הנמוך שעוטף את רגל הליבה.'],
+  [42,'מנתקים את החיבורים','המוטות האדומים מחברים את שלושת ליפופי המתח הגבוה במשולש. פסי האלומיניום מאחור הם יציאות המתח הנמוך: שלוש פאזות ואפס, בחיבור כוכב.'],
+  [56,'מרימים את העול העליון','מסגרת ההידוק והעול העליון סוגרים את הליבה מלמעלה. רק אחרי שמרימים אותם אפשר להוציא את הליפופים. הליבה בנויה מפחי פלדה דקים ומבודדים.'],
+  [68,'הליפופים יוצאים','כל ליפוף עולה מעל רגל הליבה שלו. משמאל לימין: פאזה שלמה, ליפוף מתח גבוה מורם שחושף את המתח הנמוך, ורגל ליבה חשופה.'],
+  [90,'ליפוף המתח הגבוה, 22 ק״ו','רדיד אלומיניום מלופף בדיסקיות נפרדות שמחוברות בטור ויצוקות בשרף. הרבה כריכות וזרם נמוך: 32.8 אמפר בעומס נקוב.'],
+  [109,'ליפוף המתח הנמוך, 400 וולט','רדיד אלומיניום רחב בגובה כל הליפוף, ובין כריכה לכריכה שכבת בידוד. מעט כריכות וזרם גבוה: 1,804 אמפר בעומס נקוב.']];
+ const im=[],ok=[];let seen=false,started=false,PH=false,run=0,pos=0,shown=-1,step=-1,left=0;
+ const src=i=>'img/tx/'+String(i).padStart(3,'0')+'.webp';
+ function order(){const o=[],h=new Set();for(const s of[16,8,4,2,1])for(let i=0;i<N;i+=s)if(!h.has(i)){h.add(i);o.push(i)}return o}
+ function load(){if(started)return;
+  const ov=document.querySelector('#intro .rvid');if(ov&&!(ov.ended||(ov.duration&&ov.buffered.length&&ov.buffered.end(ov.buffered.length-1)>=ov.duration-.5))){setTimeout(()=>{if(box.offsetParent)load()},600);return}   // the opening film goes first
+  started=true;PH=innerWidth<=700;cv.width=PH?576:1280;cv.height=720;
+  const q=order();left=q.length;let bad=0;
+  const next=()=>{const i=q.shift();if(i===undefined)return;const m=new Image();m.decoding='async';
+   m.onload=()=>{ok[i]=true;left--;shown=-1;kick();next()};m.onerror=()=>{left--;bad++;kick();next()};m.src=src(i);im[i]=m};
+  for(let k=0;k<6;k++)next()}
+ function near(i){for(let d=0;d<N;d++){if(ok[i-d])return i-d;if(ok[i+d])return i+d}return -1}
+ function target(){const r=box.getBoundingClientRect(),st=box.firstElementChild,top=parseFloat(getComputedStyle(st).top)||0,len=r.height-st.offsetHeight;
+  return Math.min(1,Math.max(0,(top-r.top)/len))*(N-1)}
+ function text(f){let k=0;STEPS.forEach((s,i)=>{if(f>=s[0]-.5)k=i});if(k!==step){step=k;$('txh').textContent=STEPS[k][1];$('txt').textContent=STEPS[k][2]}$('txb').style.transform='scaleX('+f/(N-1)+')'}
+ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function draw(){run=0;if(!box.offsetParent)return;const t=target(),d=t-pos;pos=RM||Math.abs(d)<.05?t:pos+d*.22;text(pos);
+  const i=near(Math.round(pos));if(i>=0&&i!==shown){shown=i;const m=im[i],s=Math.max(cv.width/m.naturalWidth,cv.height/m.naturalHeight),w=m.naturalWidth*s,h=m.naturalHeight*s;const g=PH?95*Math.max(0,Math.min(1,(i-8)/12,(46-i)/10)):0;   // narrow screens: keep the opened coil in view
+   cx.drawImage(m,(cv.width-w)/2+g,(cv.height-h)/2,w,h)}
+  $('txl').textContent=started&&left?(shown<0?'טוען את ההדמיה…':'טוען '+Math.round((N-left)/N*100)+'%'):'';
+  if(pos!==t)kick()}
+ function kick(){if(!run&&seen)run=requestAnimationFrame(draw)}
+ cv.style.objectFit='cover';text(0);
+ new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;if(seen){load();kick()}},{rootMargin:'60% 0px'}).observe(box);
+ addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick)})();
+</script>
 </body>
 </html>
