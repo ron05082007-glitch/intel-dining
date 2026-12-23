@@ -762,6 +762,8 @@ footer::before{content:"";position:absolute;inset:-1px 0 auto 0;height:1px;backg
 /* phone turned sideways while the film is on screen: full-screen viewing mode, the whole frame with nothing cut off */
 /* full-screen button of the two films; phones only, and only where the browser has a full screen */
 .fsb,.jr-ctl .fsb:not(.can){display:none}.fsb.can{display:flex}.fsb svg{flex:none}.fsb.can.now{display:none}
+/* shown only when the phone refuses to start the film by itself, for example in Low Power Mode */
+#intro .tapb{display:none;position:absolute;z-index:9;left:50%;top:50%;transform:translate(-50%,-50%);min-height:56px;padding:12px 28px;border:0;border-radius:999px;background:#3cc8ff;color:#021019;font:800 18px Heebo,sans-serif;direction:rtl;white-space:nowrap;cursor:pointer}#intro.tap .tapb{display:block}
 #intro .fsb.can{position:absolute;z-index:8;align-items:center;gap:9px;min-height:48px;padding:10px 20px;border-radius:999px;border:0;background:#ffc247;color:#0b1622;font:800 16px Heebo,sans-serif;cursor:pointer;direction:rtl;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .4s}
 #intro.hudon:not(.titled):not(.diving) .fsb.can{opacity:1;pointer-events:auto}
 #intro.band .fsb{left:50%;bottom:142px;transform:translateX(-50%)}#intro.side .fsb{right:14px;bottom:14px;min-height:44px;padding:8px 16px;font-size:15px}#intro:not(.fit) .fsb.can{display:none}
@@ -3606,7 +3608,7 @@ droneCam=function(t){const c=droneCamRaw(t);let d=yawAt(t+.12)-yawAt(t-.12);d=Ma
    <div class="cap3" id="iCap"><i></i><b></b><span></span></div>
    <div class="ttl hub"><small>Electrical Design Project · 2026</small><h2>חדר האוכל · אינטל ירושלים</h2></div><div class="hubbar"><p>בחר נקודה בתוכנית והרחפן יצלול לפרק</p><button id="iGo">כניסה לעמוד הבית ←</button></div>
    <div class="rotq" aria-hidden="true"><b>📱</b>אפשר גם לסובב את הטלפון לתמונה גדולה</div><div class="hubs" id="iHubs"></div><div class="loading" id="iLd">טוען צילומים…</div>
-   <button class="skip" id="iSkip">דלג לרנטגן ⏭</button><button type="button" class="fsb"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg>מסך מלא</button><div class="flash"></div>`;
+   <button class="skip" id="iSkip">דלג לרנטגן ⏭</button><button type="button" class="fsb"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg>מסך מלא</button><button type="button" class="tapb">▶ הפעל את הסרט</button><div class="flash"></div>`;
   document.body.appendChild(el);document.body.style.overflow='hidden';
   const hcv=el.querySelector('.hcv'),pcv=el.querySelector('.pcv'),rcv=el.querySelector('.rcv'),px=pcv.getContext('2d'),H3=makeHolo(hcv),amb=el.querySelector('.amb').getContext('2d');
   // the film is pre-rendered offline (motion blur, supersampling, lens) and plays as a video; the realtime engine is the fallback
@@ -3690,7 +3692,7 @@ droneCam=function(t){const c=droneCamRaw(t);let d=yawAt(t+.12)-yawAt(t-.12);d=Ma
    else hubs.forEach(h=>{const p=spot(h.p[0],h.y||.05,h.p[1]);if(!p)return;const r=clamp(900/p[2],10,60)*(1+.25*h.hover)*(1+.08*Math.sin(t*3));px.strokeStyle=`rgba(${HCOL[h.id]},${(.55+.4*h.hover)*a})`;px.lineWidth=2;px.beginPath();px.ellipse(p[0],p[1],r,r*.6,0,0,7);px.stroke()});px.restore()}
   function frame(now){raf=requestAnimationFrame(frame);if(!ready){return}if(!started){started=true;$i('#iLd').classList.add('off');last=now}
    const dt=Math.min(.05,(now-(last||now))/1000);last=now;t+=dt;
-   if(VM&&!vDone){if(!vSt)vSt=now;if(rv.ended){vDone=true;t=Math.max(t,T_HUB)}else{if(rv.paused&&!rv.webkitDisplayingFullscreen){const pp=rv.play();if(pp&&pp.catch)pp.catch(()=>{})}t=rv.currentTime;
+   if(VM&&!vDone){if(!vSt)vSt=now;if(rv.ended){vDone=true;t=Math.max(t,T_HUB)}else{if(rv.paused&&!rv.webkitDisplayingFullscreen){const pp=rv.play();if(pp&&pp.then)pp.then(()=>el.classList.remove('tap'),e=>{if(e&&e.name==='NotAllowedError'){vSt=now;el.classList.add('tap')}})}t=rv.currentTime;
      if(now-vSt>9000&&rv.currentTime<.05){VM=false;rv.remove();mk3d();size();t=0}}}
    photoFrame(t);ambient(now);
    let[e,l,fov]=holoCam(t);
@@ -3713,7 +3715,7 @@ droneCam=function(t){const c=droneCamRaw(t);let d=yawAt(t+.12)-yawAt(t-.12);d=Ma
   function skip(){if(VM){if(t<T_SCAN-.3)rv.currentTime=T_SCAN-.2;else if(t<T_HUB&&rv.duration)rv.currentTime=rv.duration-.02;return}if(t<T_SCAN){if(VM&&!vDone){vDone=true;rv.pause();t=T_SCAN_END}else t=T_SCAN-.3}else if(t<T_HUB){t=T_HUB;if(VM){vDone=true;rv.pause()}}}
   // upright phone: the numbers on the picture can be tapped too
   pcv.addEventListener('click',ev=>{if(!(BAND||SIDE)||t<=T_HUB||leaving)return;let b=null,m=26;hubs.forEach(h=>{const p=spot(h.p[0],h.y||.05,h.p[1]);if(!p)return;const d=Math.hypot(p[0]-ev.clientX,p[1]-ev.clientY);if(d<m){m=d;b=h}});if(b)dive(b)});
-  $i('#iGo').onclick=()=>dive(null);$i('#iSkip').onclick=skip;filmFS(rv,el,$i('.fsb'));
+  $i('#iGo').onclick=()=>dive(null);$i('#iSkip').onclick=skip;filmFS(rv,el,$i('.fsb'));$i('.tapb').onclick=()=>{const p=rv.play();p&&p.then(()=>el.classList.remove('tap'),()=>{})};
   // the hologram that talks over the film; the film plays the same without it
   if(VM){const go=()=>{if(VM&&el.isConnected)RonHolo(el,rv,()=>!!leaving)};if(window.RonHolo)go();else{const s=document.createElement('script');s.src='ron-holo.js';s.onload=go;document.head.appendChild(s)}}
   el.addEventListener('keydown',e=>{if(e.key==='Escape')dive(null);else if(e.key===' '){e.preventDefault();skip()}});

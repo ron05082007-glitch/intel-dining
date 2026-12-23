@@ -125,7 +125,8 @@
    if((s.rv>0&&s.rv<1)||(s.ds>0&&s.ds<2)){u=this.use(this.pP,this.grid);gl.uniform2f(u.R,W,H);gl.uniform2fv(u.P,P);gl.uniform4fv(u.B,B);gl.uniform1f(u.t,t);gl.uniform1f(u.rv,s.rv);gl.uniform1f(u.ds,s.ds);gl.uniform1f(u.dpr,d);gl.uniform1f(u.bus,0);gl.uniform1f(u.nn,0);gl.drawArrays(gl.POINTS,0,this.n)}}
  }
 
- const CSS=`#intro canvas.rh{position:absolute;inset:0 auto auto 0;z-index:7;pointer-events:none;transition:opacity .3s}
+ const CSS=`#intro video.rhv{position:absolute;inset:0 auto auto 0;width:2px;height:2px;opacity:.01;z-index:0;pointer-events:none}
+#intro canvas.rh{position:absolute;inset:0 auto auto 0;z-index:7;pointer-events:none;transition:opacity .3s}
 #intro .rhs{position:absolute;z-index:8;height:34px;padding:0 12px;display:flex;align-items:center;gap:7px;border-radius:999px;border:1px solid #3cc8ff;background:rgba(4,14,26,.82);color:#fff;font:600 15px Heebo,sans-serif;direction:rtl;white-space:nowrap;cursor:pointer}
 #intro .rhs::after{content:"";position:absolute;inset:-6px}#intro .rhs:focus-visible{outline:3px solid #3cc8ff;outline-offset:2px}
 #intro .rhs svg{width:19px;height:19px;color:#3cc8ff;direction:ltr;flex:none}#intro .rhs.heard{width:34px;padding:0;justify-content:center}#intro .rhs.heard span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -141,9 +142,10 @@
   const cv=document.createElement('canvas'),cap=document.createElement('p'),btn=document.createElement('button'),clip=document.createElement('video');
   cv.className='rh';cv.setAttribute('aria-hidden','true');cap.className='rhc';btn.className='rhs';btn.type='button';btn.setAttribute('aria-pressed','false');btn.hidden=true;btn.style.display='none';
   btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>הפעל קול</span>';
-  clip.muted=true;clip.playsInline=true;clip.preload='auto';
+  // in the page and with the attributes, because Safari is strict about both
+  clip.className='rhv';clip.muted=true;clip.playsInline=true;clip.preload='auto';for(const a of['muted','playsinline','webkit-playsinline','disablepictureinpicture','disableremoteplayback'])clip.setAttribute(a,'');clip.setAttribute('aria-hidden','true');clip.tabIndex=-1;
   let h;try{h=new Holo(cv,480,640)}catch(e){return}   // no WebGL2: the film simply plays without the figure
-  el.append(cv,cap,btn);
+  el.append(clip,cv,cap,btn);
   const small=matchMedia('(pointer:coarse)').matches||innerWidth<700,FOLD=small?1.8:2.8;
   let raf=0,last=0,on=false,heard=false,r0=0,endAt=0,capT='',url='',W=0,H=0,M='',gone=false,t=0;
   function layout(){W=el.clientWidth;H=el.clientHeight;const c=el.classList;M=c.contains('band')?'band':c.contains('side')?'side':'';const bt=parseFloat(el.style.getPropertyValue('--bt'))||0;
@@ -161,6 +163,10 @@
   btn.onclick=e=>{e.stopPropagation();sound(!on);if(!on)return;
    clip.play().catch(()=>{});                                // an iPhone lets a clip speak only if the press itself started it; frame() pauses it again if needed
    if(!heard){heard=true;btn.classList.add('heard');if(film.currentTime>T0&&!film.ended){r0=0;film.currentTime=.1;clip.currentTime=0}}};   // first press: from the beginning, so no word is missed
+  let tried=0;const wakeClip=now=>{tried=now;clip.play().catch(()=>{})};
+  // where the phone refuses to start videos by itself (Low Power Mode), the first touch starts both
+  const touch=()=>{if(gone||leaving())return;if(!film.ended&&film.paused)film.play().catch(()=>{});if(!r0&&url!=='wait')wakeClip(performance.now())};
+  el.addEventListener('touchend',touch,true);el.addEventListener('click',touch,true);
   function frame(now){raf=requestAnimationFrame(frame);
    if(!el.isConnected||!film.isConnected){destroy();return}
    if(now-last<30)return;last=now;                           // the clip has 30 pictures a second
@@ -168,22 +174,22 @@
    if(out){clip.pause();return}
    if(film.ended&&!r0){destroy();return}
    if(film.ended&&!endAt){endAt=now;clip.pause();el.classList.add('rh-fold')}
-   if(clip.readyState<2&&!url)return;
-   if(!r0&&clip.readyState>=2)r0=Math.max(.01,T);
-   if(!r0)return;
+   // an iPhone loads no picture of a video before it is told to play, so start it (silent) and pause it again below
+   if(!r0){if(clip.readyState<2){if(url!=='wait'&&clip.paused&&now-tried>700)wakeClip(now);return}r0=Math.max(.01,T)}
    if(btn.hidden&&T>T_REV){btn.hidden=false;btn.style.display='';el.classList.add('rh-on')}
    const at=T-T0,run=!film.paused&&!film.seeking&&film.readyState>2&&at>=0&&!film.ended&&at<clip.duration-.1;
    if(!clip.seeking&&at>0&&at<clip.duration-.1&&Math.abs(clip.currentTime-at)>.5)clip.currentTime=at;
-   if(run&&clip.paused)clip.play().catch(e=>{if(e.name==='NotAllowedError'&&on)sound(false)});if(!run&&!clip.paused)clip.pause();
+   if(run&&clip.paused)clip.play().catch(e=>{if(e.name==='NotAllowedError'&&on)sound(false)});if(!run&&!clip.paused&&clip.readyState>1){clip.pause();if(at<0&&clip.currentTime>.05)clip.currentTime=0}
    let c='';if(!film.ended)for(const x of CAPS)if(T>=x[0])c=x[1];if(c!==capT)cap.textContent=capT=c;
    const m=el.classList.contains('band')?'band':el.classList.contains('side')?'side':'';if(m!==M||el.clientWidth!==W||el.clientHeight!==H)layout();
-   t+=.033;const s=state(T,F,now);try{h.draw(t,s,clip)}catch(e){destroy();return}
+   t+=.033;const s=state(T,F,now);try{h.draw(t,s,clip)}catch(e){viaBlob();return}
    if(endAt&&s.ds>=1.6)destroy()}
   // the iPhone's own full-screen player shows only the film: the voice, if it is on, goes on with it and stops when it is paused
   const hold=()=>clip.pause();film.addEventListener('pause',hold);
-  function destroy(){if(gone)return;gone=true;cancelAnimationFrame(raf);clip.pause();clip.removeAttribute('src');clip.load();if(url)URL.revokeObjectURL(url);film.removeEventListener('pause',hold);for(const x of[cv,cap,btn])x.remove();el.classList.remove('rh-on','rh-fold');h.gl.getExtension('WEBGL_lose_context')?.loseContext()}
-  clip.onerror=destroy;
-  // through a blob, so WebGL may read the pictures wherever the page is hosted
-  fetch(SRC).then(r=>r.ok?r.blob():Promise.reject(r.status)).then(b=>{if(gone)return;clip.src=url=URL.createObjectURL(b)}).catch(destroy);
+  function destroy(){if(gone)return;gone=true;cancelAnimationFrame(raf);clip.pause();clip.removeAttribute('src');clip.load();if(url.startsWith('blob:'))URL.revokeObjectURL(url);film.removeEventListener('pause',hold);el.removeEventListener('touchend',touch,true);el.removeEventListener('click',touch,true);for(const x of[clip,cv,cap,btn])x.remove();el.classList.remove('rh-on','rh-fold');h.gl.getExtension('WEBGL_lose_context')?.loseContext()}
+  // Straight from the file: Safari's engine may refuse a video held in a blob. The blob is only for a host
+  // where WebGL is not allowed to read the pictures of the file itself.
+  const viaBlob=()=>{if(url||gone){destroy();return}url='wait';r0=0;clip.pause();fetch(SRC).then(r=>r.ok?r.blob():Promise.reject(r.status)).then(b=>{if(!gone)clip.src=url=URL.createObjectURL(b)}).catch(destroy)};
+  clip.onerror=viaBlob;clip.src=SRC;
   layout();raf=requestAnimationFrame(frame)}
 })();
