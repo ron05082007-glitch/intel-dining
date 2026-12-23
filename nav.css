@@ -1,0 +1,59 @@
+/* Chapter navigation. One accent (--S), solid background (no blur), nothing moves by itself. */
+.top{background:#070c15;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid rgba(140,170,210,.14)}
+.top::after{display:none}
+.top .wrap{max-width:1440px;flex-wrap:nowrap;gap:20px;min-height:68px;padding:0 max(2vw,16px)}
+.brand svg{filter:none}
+.nv-menu{display:none}
+.nav .nv-n{font:600 12px/1 var(--num);letter-spacing:.5px;color:#7688a0;transition:color .2s}
+.nav .nv-n svg{display:block}
+.nav .nv-pic,.nav .nv-f{display:none}
+.nav svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:1080px){
+ .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;overflow:visible;min-width:0}
+ .nv-tabs{position:relative;display:flex;margin-inline:auto;padding:4px;border-radius:14px;background:#0d1522;box-shadow:inset 0 0 0 1px rgba(140,170,210,.1)}
+ .nv-tabs a,.nv-tabs a[aria-current=page]{position:relative;z-index:1;flex-direction:column;justify-content:center;gap:5px;min-height:48px;padding:4px clamp(8px,.95vw,15px);border-radius:10px;font-size:15px;line-height:1.15;color:#a9b9cc;background:none;box-shadow:none;white-space:nowrap}
+ .nv-tabs a:hover{background:none;color:#fff}
+ .nv-tabs a[aria-current=page]{color:#fff;font-weight:700}.nv-tabs a[aria-current=page] .nv-n{color:var(--S)}
+ .nv-pill{position:absolute;z-index:0;top:4px;bottom:4px;left:0;border-radius:10px;background:#1b283a;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 6px 14px -8px #000;transition:transform .38s cubic-bezier(.3,.9,.3,1),width .38s cubic-bezier(.3,.9,.3,1)}
+ .nv-tools{display:flex;gap:4px}
+ .nav .nv-tools a{flex-direction:column;justify-content:center;gap:4px;min-width:52px;min-height:48px;padding:4px 7px;border:0;border-radius:10px;font-size:12.5px;line-height:1.1;font-weight:500;color:#a9b9cc!important;background:none;box-shadow:none}
+ .nav .nv-tools a:hover{color:#fff!important;background:#142033}
+ .nav .nv-tools a[aria-current=page]{color:var(--S)!important}
+ /* preview: a look into the chapter before entering it */
+ .nv-prev{position:absolute;z-index:5;top:calc(100% + 8px);left:0;width:340px;border-radius:16px;overflow:hidden;background:#0d1522;border:1px solid rgba(140,170,210,.2);box-shadow:0 26px 50px -18px #000;opacity:0;visibility:hidden;transform:translate(var(--x,0),-6px);transition:opacity .16s,transform .16s,visibility 0s .16s;pointer-events:none}
+ .nv-prev.on{opacity:1;visibility:visible;transform:translate(var(--x,0),0);transition:opacity .16s,transform .26s cubic-bezier(.3,.9,.3,1)}
+ .nv-prev img{display:block;width:100%;height:auto;aspect-ratio:640/280;object-fit:cover;background:#111b2a}
+ .nv-prev div{padding:13px 18px 16px}
+ .nv-prev b{display:flex;gap:10px;align-items:baseline;font-size:19px;color:#fff}.nv-prev b i{font:600 15px/1 var(--num);color:var(--S)}
+ .nv-prev p{margin:5px 0 0;font-size:15px;line-height:1.5;color:#a9b9cc}
+}
+@media(min-width:1080px) and (max-width:1239px){.top .wrap{gap:12px}.nav{gap:8px}.brand{font-size:0;gap:0}.nav .nv-tools a{min-width:46px;padding-inline:4px}}
+@media(max-width:1079px){
+ .top .wrap{justify-content:space-between;min-height:64px;gap:12px}
+ .nv-menu{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border:1px solid rgba(140,170,210,.2);border-radius:12px;background:#111b2a;color:#fff;font:700 16px/1 Heebo,sans-serif;white-space:nowrap;cursor:pointer}
+ .nv-menu i{font:600 14px/1 var(--num);color:var(--S)}.nv-menu i:empty{display:none}
+ .nv-menu svg{width:14px;height:14px;fill:none;stroke:#a9b9cc;stroke-width:2;stroke-linecap:round;transition:transform .2s}.nv-menu[aria-expanded=true] svg{transform:rotate(180deg)}
+ .nav{display:none;position:absolute;top:100%;inset-inline:0;max-height:calc(100dvh - 64px);overflow:auto;overscroll-behavior:contain;padding:14px max(16px,4vw) 22px;background:#070c15;border-bottom:1px solid rgba(140,170,210,.2);box-shadow:0 30px 50px -20px #000}
+ .nav.open{display:block}
+ .nv-pill,.nv-prev{display:none}
+ .nv-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ .nv-tabs a,.nv-tabs a[aria-current=page]{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 9px;padding:0 0 11px;overflow:hidden;border-radius:12px;background:#0d1522;box-shadow:inset 0 0 0 1px rgba(140,170,210,.14);color:#dbe5f0;font-size:16px;line-height:1.2}
+ .nav .nv-pic{display:block;grid-column:1/-1;width:100%;height:auto;aspect-ratio:640/250;object-fit:cover;margin-bottom:10px;background:#111b2a}
+ .nv-tabs .nv-n{padding-inline-start:12px;font-size:14px}.nv-tabs .nv-t{padding-inline-end:8px}
+ .nv-tabs a{position:relative}.nv-tabs a[aria-current=page]{color:#fff}.nv-tabs a[aria-current=page]::after{content:"";position:absolute;inset:0;border:2px solid var(--S);border-radius:12px}.nv-tabs a[aria-current=page] .nv-n{color:var(--S)}
+ .nv-tabs .nv-home,.nv-tabs .nv-home[aria-current=page]{grid-column:1/-1;display:flex;padding:0 14px;min-height:48px;gap:10px}.nv-home .nv-n{padding:0}
+ .nv-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+ .nav .nv-tools a{flex-direction:column;justify-content:center;gap:6px;min-height:62px;padding:8px 6px;border:0;border-radius:12px;background:#142033;color:#dbe5f0!important;font-size:14px;line-height:1.1;box-shadow:none;text-align:center}
+}
+@media(max-width:700px){.nv-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.brand .nv-x{display:none}}
+.nav a:focus-visible,.nv-menu:focus-visible{outline:2px solid var(--S);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.nv-pill,.nv-prev,.nv-prev.on{transition:none}}
+@media print{.nv-menu,.nv-prev{display:none}}
+/* chapter titles line up with the text below them (they touched the screen edge on narrow windows) */
+.wrap.chead{padding-inline:max(4vw,16px)}
+/* the same pictures on the landing-page chapter cards */
+#cards .card{padding-top:0}
+#cards .card .ch-pic{display:block;width:calc(100% + 40px);max-width:none;height:auto;aspect-ratio:640/250;object-fit:cover;margin:0 -20px 12px;background:#111b2a;border-bottom:1px solid rgba(140,170,210,.14);filter:brightness(.86);transition:filter .3s}
+#cards .card::before{display:none}
+@media(hover:hover){#cards .card:hover .ch-pic{filter:none}}
