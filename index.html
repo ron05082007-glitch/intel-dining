@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>פרויקט חשמל · חדר אוכל אינטל</title>
-<meta name="claude:search" content="Hebrew right-to-left website of an electrical design project for an industrial dining hall: eight chapters on lighting, loads, power factor, transformer, protection and cables, voltage drop and dishwasher control. An interactive simulation shows an overload or short circuit against the breaker curve, and a clickable power plan gives the breaker, cable and voltage drop of each circuit. The transformer chapter takes a realistic cast-resin unit apart as you scroll. The dark-themed landing page has a scroll film, a live ladder diagram and a 3D dishwasher simulation, and the site also holds the full project booklet, 3D plans and a presentation mode.">
+<meta name="claude:search" content="Hebrew right-to-left website of an electrical design project for an industrial dining hall: eight chapters on lighting, loads, power factor, transformer, protection and cables, voltage drop and dishwasher control. An interactive simulation shows an overload or short circuit against the breaker curve, and a clickable power plan gives the breaker, cable and voltage drop of each circuit. The transformer chapter takes a realistic cast-resin unit apart as you scroll. It opens with a film and a small talking hologram. The dark-themed landing page has a scroll film, a live ladder diagram and a 3D dishwasher simulation, and the site also holds the full project booklet, 3D plans and a presentation mode.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -3714,6 +3714,8 @@ droneCam=function(t){const c=droneCamRaw(t);let d=yawAt(t+.12)-yawAt(t-.12);d=Ma
   // upright phone: the numbers on the picture can be tapped too
   pcv.addEventListener('click',ev=>{if(!(BAND||SIDE)||t<=T_HUB||leaving)return;let b=null,m=26;hubs.forEach(h=>{const p=spot(h.p[0],h.y||.05,h.p[1]);if(!p)return;const d=Math.hypot(p[0]-ev.clientX,p[1]-ev.clientY);if(d<m){m=d;b=h}});if(b)dive(b)});
   $i('#iGo').onclick=()=>dive(null);$i('#iSkip').onclick=skip;filmFS(rv,el,$i('.fsb'));
+  // the hologram that talks over the film; the film plays the same without it
+  if(VM){const go=()=>{if(VM&&el.isConnected)RonHolo(el,rv,()=>!!leaving)};if(window.RonHolo)go();else{const s=document.createElement('script');s.src='ron-holo.js';s.onload=go;document.head.appendChild(s)}}
   el.addEventListener('keydown',e=>{if(e.key==='Escape')dive(null);else if(e.key===' '){e.preventDefault();skip()}});
   addEventListener('resize',size);
   // iPhones report the new size only some time after the turn: follow the real size of the screen, and look again after it
