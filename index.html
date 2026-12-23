@@ -576,7 +576,7 @@ footer::before{content:"";position:absolute;inset:-1px 0 auto 0;height:1px;backg
 #intro.band .h-tl{top:18px;font-size:11px;line-height:1.7}#intro.band .h-bl{display:none}
 #intro.band .cap3{top:calc(var(--bt) + var(--bh) + 24px);bottom:auto}
 #intro.band .skip{bottom:28px}
-#intro.band .rotq{display:flex;align-items:center;gap:8px;position:absolute;z-index:7;left:50%;bottom:88px;transform:translateX(-50%);white-space:nowrap;color:#cfe3f5;font:500 13px Heebo,sans-serif;direction:rtl;opacity:0;transition:opacity .8s;pointer-events:none}
+#intro.band .rotq{display:flex;align-items:center;gap:8px;position:absolute;z-index:7;left:50%;bottom:88px;transform:translateX(-50%);white-space:nowrap;padding:9px 16px;border-radius:999px;background:rgba(8,16,28,.78);border:1px solid rgba(111,211,255,.45);color:#fff;font:600 14px Heebo,sans-serif;direction:rtl;opacity:0;transition:opacity .8s;pointer-events:none}
 #intro.band .rotq b{display:inline-block;font-size:17px;animation:jrRot 2.4s ease-in-out infinite}
 #intro.band.hudon:not(.titled):not(.diving) .rotq{opacity:.9}
 #intro.band .ttl.hub{padding:max(14px,calc(var(--bt) - 78px)) 12px 0}
@@ -591,7 +591,9 @@ footer::before{content:"";position:absolute;inset:-1px 0 auto 0;height:1px;backg
 #intro.side .ttl.hub{padding-top:10px}#intro.side .ttl.hub small{display:none}#intro.side .ttl.hub h2{font-size:22px;margin:0}
 #intro.side.titled .hud,#intro.side.titled .h-tl,#intro.side.titled .h-tr,#intro.side.titled .h-br{opacity:0!important}
 #intro.side .hubbar{bottom:14px;inset-inline-end:14px}#intro.side .hubbar p{display:none}#intro.side .hubbar button{min-height:44px;padding:6px 18px;font-size:14px}
-#intro.side .h-tl,#intro.side .h-tr{top:14px;font-size:10px}#intro.side .skip{bottom:14px}
+/* sideways phone: the clean film over the whole screen, like the second film; the button fades until the screen is touched */
+#intro.side{background:#000}#intro.side .hud,#intro.side .cap3,#intro.side .bars,#intro.side .ret{display:none}
+#intro.side .skip{bottom:14px;transition:opacity .4s}#intro.side.idle .skip{opacity:0;pointer-events:none}
 @media(max-height:620px){#intro.band .hubbar p,#intro.band .rotq{display:none}#intro.band .hs{min-height:38px}#intro.band .hubs{gap:6px}#intro.band .hubbar button{min-height:44px;padding:6px 24px}}
 
 @media(min-aspect-ratio:21/20){#intro .hubbar{left:auto;right:auto;inset-inline-end:28px;bottom:calc(9vh + 18px);transform:translateY(16px);align-items:flex-start;text-align:start}#intro.titled .hubbar{transform:none}#intro.titled .h-bl{opacity:0!important}}
@@ -923,9 +925,9 @@ html.jr-land .jr-st.idle .jr-ctl{opacity:0;pointer-events:none}
 <link rel="stylesheet" href="nav.css">
 <style id="home-line">
 #v-home>.band:not(.gridbg){position:relative}#v-home>.band:not(.gridbg)>.wrap{position:relative;z-index:1}
-#homeLine,#homePulse{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none;opacity:.8}
-#homeLine[hidden],#homePulse[hidden]{display:none}body.hbg #fxBg{visibility:hidden}
-@media(max-width:760px){#homeLine,#homePulse{opacity:.66}}@media print{#homeLine,#homePulse{display:none}}
+#homeFx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;direction:ltr}#homeFx>*,#homeFx i{position:absolute;display:block}#homeFx .sp{overflow:hidden;contain:strict}#homeFx .sp i{will-change:transform}
+#homeFx[hidden]{display:none}body.hbg #fxBg{visibility:hidden}
+@media print{#homeFx{display:none}}
 </style>
 <style id="chapter-bg">
 #live{position:fixed;inset:0 0 auto 0;width:100%;height:100vh;z-index:0;pointer-events:none;opacity:.45}
@@ -3582,7 +3584,7 @@ droneCam=function(t){const c=droneCamRaw(t);let d=yawAt(t+.12)-yawAt(t-.12);d=Ma
    <div class="h-bl">Alt<br><span class="alt" id="iAlt">1.7 m</span></div><div class="h-br">22 kV → 400 V<br>1,250 kVA<br><span id="iPw">Grid: standby</span></div></div>
    <div class="cap3" id="iCap"><i></i><b></b><span></span></div>
    <div class="ttl hub"><small>Electrical Design Project · 2026</small><h2>חדר האוכל · אינטל ירושלים</h2></div><div class="hubbar"><p>בחר נקודה בתוכנית והרחפן יצלול לפרק</p><button id="iGo">כניסה לעמוד הבית ←</button></div>
-   <div class="rotq" aria-hidden="true"><b>📱</b>סובבו את הטלפון לתמונה גדולה יותר</div><div class="hubs" id="iHubs"></div><div class="loading" id="iLd">טוען צילומים…</div>
+   <div class="rotq" aria-hidden="true"><b>📱</b>סובבו את הטלפון לצפייה במסך מלא</div><div class="hubs" id="iHubs"></div><div class="loading" id="iLd">טוען צילומים…</div>
    <button class="skip" id="iSkip">דלג לרנטגן ⏭</button><div class="flash"></div>`;
   document.body.appendChild(el);document.body.style.overflow='hidden';
   const hcv=el.querySelector('.hcv'),pcv=el.querySelector('.pcv'),rcv=el.querySelector('.rcv'),px=pcv.getContext('2d'),H3=makeHolo(hcv),amb=el.querySelector('.amb').getContext('2d');
@@ -3686,13 +3688,19 @@ droneCam=function(t){const c=droneCamRaw(t);let d=yawAt(t+.12)-yawAt(t-.12);d=Ma
    $i('#iSkip').style.display=t<T_HUB-.5&&!leaving?'':'none'}
   function dive(h){if(leaving)return;if(VM){const p=h&&spot(h.p[0],h.y||.05,h.p[1]);rv.style.transformOrigin=p?`${p[0]}px ${p[1]}px`:`50% ${H/2+VY}px`}dest=h;leaving=performance.now();lv=holoCam(t);el.classList.remove('titled');el.classList.add('diving');el.style.setProperty('--fc',h?HCOL[h.id]:'60,200,255');
    setTimeout(()=>el.classList.add('out'),650);sset('ronIntro','1');
-   setTimeout(()=>{cancelAnimationFrame(raf);const go2=h?h.id:'home';if((location.hash.slice(1)||'home')!==go2)location.hash=go2;else afterView(go2,true);setTimeout(()=>{if(VM){VM=false;rv.pause();rv.removeAttribute('src');rv.load()}removeEventListener('resize',size);el.remove();document.body.style.overflow='';introOn=false;afterView(go2,true)},20)},1500)}
+   setTimeout(()=>{cancelAnimationFrame(raf);const go2=h?h.id:'home';if((location.hash.slice(1)||'home')!==go2)location.hash=go2;else afterView(go2,true);setTimeout(()=>{if(VM){VM=false;rv.pause();rv.removeAttribute('src');rv.load()}removeEventListener('resize',size);removeEventListener('orientationchange',turn);removeEventListener('orientationchange',wake);el.remove();document.body.style.overflow='';introOn=false;afterView(go2,true)},20)},1500)}
   function skip(){if(VM){if(t<T_SCAN-.3)rv.currentTime=T_SCAN-.2;else if(t<T_HUB&&rv.duration)rv.currentTime=rv.duration-.02;return}if(t<T_SCAN){if(VM&&!vDone){vDone=true;rv.pause();t=T_SCAN_END}else t=T_SCAN-.3}else if(t<T_HUB){t=T_HUB;if(VM){vDone=true;rv.pause()}}}
   // upright phone: the numbers on the picture can be tapped too
   pcv.addEventListener('click',ev=>{if(!(BAND||SIDE)||t<=T_HUB||leaving)return;let b=null,m=26;hubs.forEach(h=>{const p=spot(h.p[0],h.y||.05,h.p[1]);if(!p)return;const d=Math.hypot(p[0]-ev.clientX,p[1]-ev.clientY);if(d<m){m=d;b=h}});if(b)dive(b)});
   $i('#iGo').onclick=()=>dive(null);$i('#iSkip').onclick=skip;
   el.addEventListener('keydown',e=>{if(e.key==='Escape')dive(null);else if(e.key===' '){e.preventDefault();skip()}});
   addEventListener('resize',size);
+  // iPhones report the new size only some time after the turn: follow the real size of the screen, and look again after it
+  let rw=W,rh=H;const again=()=>{const r=el.getBoundingClientRect();if(!el.isConnected||Math.abs(r.width-rw)<1&&Math.abs(r.height-rh)<1)return;rw=r.width;rh=r.height;size()};
+  if(window.ResizeObserver)new ResizeObserver(again).observe(el);
+  const turn=()=>[120,350,800].forEach(ms=>setTimeout(again,ms));addEventListener('orientationchange',turn);
+  // sideways: the button hides after a moment and a touch brings it back
+  let idT=0;const wake=()=>{el.classList.remove('idle');clearTimeout(idT);idT=setTimeout(()=>el.classList.add('idle'),2800)};el.addEventListener('pointerdown',wake);addEventListener('orientationchange',wake);wake();
   if(RM){t=T_HUB+.3}
   if(/gtest/.test(location.search))window.__film={set(x){t=x;last=0;if(VM)rv.currentTime=Math.min(x,(rv.duration||99)-.02)},get t(){return t},re:!!RE,get vm(){return VM}};
   raf=requestAnimationFrame(frame);setTimeout(()=>$i('#iSkip').focus(),50)}
