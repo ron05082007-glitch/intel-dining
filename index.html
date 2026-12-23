@@ -1255,7 +1255,7 @@ body.chbg #fxBg{visibility:hidden}
   <figure><img loading="lazy" decoding="async" class="zoomable" tabindex="0" title="לחץ להגדלה" data-full="img/plan-power-hd.jpg" srcset="img/plan-power-1280.webp 1280w, img/plan-power.jpg 2846w" sizes="(max-width:760px) 96vw, 760px" src="img/plan-power.jpg" alt="תוכנית כוח" style="max-height:900px"><figcaption>תוכנית הכוח של חדר האוכל: שקעים, מעגלים, לוחות ומגשי כבלים. <a href="files/power-plan.pdf" target="_blank">לפתיחת התוכנית המלאה (PDF)</a> · לחץ על השרטוט כדי להגדיל אותו</figcaption></figure>
   <h3>תוכנית הכוח בתלת־ממד</h3>
   <p>הבניין האמיתי לפי תוכנית האדריכל. אפשר להסתובב בו, או לשחק בתור החשמלאי שמוצא את התקלה.</p>
-  <button type="button" class="lr-game" style="display:flex;align-items:center;gap:8px;margin:10px 0;padding:10px 16px;border-radius:10px;border:1px solid #3fa7ff;background:#3fa7ff22;color:inherit;font:inherit;font-weight:700;cursor:pointer" onclick="(function(b){if(window.RealGame)return RealGame.open();b.disabled=true;var s=document.createElement('script');s.src='sim/game/real.js?v=8';s.onload=function(){b.disabled=false;RealGame.open()};s.onerror=function(){b.disabled=false;alert('הטעינה נכשלה. נסה שוב.')};document.head.appendChild(s)})(this)"><span aria-hidden="true">🎮</span> משמרת חשמלאי</button>
+  <button type="button" class="lr-game" style="display:flex;align-items:center;gap:8px;margin:10px 0;padding:10px 16px;border-radius:10px;border:1px solid #3fa7ff;background:#3fa7ff22;color:inherit;font:inherit;font-weight:700;cursor:pointer" onclick="(function(b){if(window.RealGame)return RealGame.open();b.disabled=true;var s=document.createElement('script');s.src='sim/game/real.js?v=9';s.onload=function(){b.disabled=false;RealGame.open()};s.onerror=function(){b.disabled=false;alert('הטעינה נכשלה. נסה שוב.')};document.head.appendChild(s)})(this)"><span aria-hidden="true">🎮</span> משמרת חשמלאי</button>
   <div class="m3">
    <div class="m3v" id="p3v"><canvas id="p3c" aria-label="מודל תלת-ממדי של תוכנית הכוח"></canvas><div id="p3l"></div><div id="p3tip"></div><div id="p3info" style="display:none"></div><div id="p3pad" style="display:none"><button data-k="f" aria-label="קדימה">▲</button><button data-k="l" aria-label="פנה שמאלה">◀</button><button data-k="b" aria-label="אחורה">▼</button><button data-k="r" aria-label="פנה ימינה">▶</button><button id="p3door" aria-label="פתח או סגור את הדלת הקרובה">🚪</button></div><p class="m3msg" id="p3msg">טוען את המודל…</p></div>
    <div class="ctl">
@@ -4716,7 +4716,7 @@ sizes();all();let pw=0;new ResizeObserver(()=>{const w=$('fsG').clientWidth;if(w
  function openReal(mode){
   if(window.RealGame)return RealGame.open(mode);
   if(openReal.busy)return;openReal.busy=1;
-  var s=document.createElement('script');s.src='sim/game/real.js?v=8';
+  var s=document.createElement('script');s.src='sim/game/real.js?v=9';
   s.onload=function(){openReal.busy=0;RealGame.open(mode)};
   s.onerror=function(){openReal.busy=0;alert('הטעינה נכשלה. נסה שוב.')};
   document.head.appendChild(s);
@@ -4729,7 +4729,7 @@ sizes();all();let pw=0;new ResizeObserver(()=>{const w=$('fsG').clientWidth;if(w
   var go=function(){var p=v.querySelector('.rpost');if(p)p.style.display='none';RealGame.close.onInline=function(h){var q=h.querySelector('.rpost');if(q)q.style.display=''};RealGame.open(mode,v)};
   if(window.RealGame)return go();
   if(inline.busy)return;inline.busy=1;var b=v.querySelector('.rpost-b');if(b)b.classList.add('wait');
-  var s=document.createElement('script');s.src='sim/game/real.js?v=8';
+  var s=document.createElement('script');s.src='sim/game/real.js?v=9';
   s.onload=function(){inline.busy=0;if(b)b.classList.remove('wait');go()};
   s.onerror=function(){inline.busy=0;if(b)b.classList.remove('wait');alert('הטעינה נכשלה. נסה שוב.')};
   document.head.appendChild(s);
