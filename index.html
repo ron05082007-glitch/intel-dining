@@ -1650,13 +1650,16 @@ body.chbg #fxBg{visibility:hidden}
 .d3io button.bad b{color:#ff8a98}
 .d3io .lbl{align-self:center;font-size:13px;color:var(--mut);margin-inline-end:4px}
 .d3say{padding:10px 14px;border-top:1px solid var(--line);margin:0;max-width:none;font-size:15px;min-height:46px;color:#dceaff}
-@media(max-width:600px){#d3hud{width:150px;font-size:11px}#d3l span{font-size:10.5px}.d3io button{min-width:62px}}
+.dwst{position:relative}#d3v{height:clamp(300px,46vw,600px);background:#5d646a;touch-action:pan-y;cursor:pointer;overflow:hidden}#hD3 #d3v{touch-action:pan-y}#d3v:active{cursor:grabbing}
+#d3l span{transform:none;left:0;top:0;opacity:.86;will-change:transform}#d3l span b{margin:0 5px 0 0}#d3l span.on{background:rgba(6,58,42,.92)}#d3l span.on b{color:#8ff5cd}#d3l span.bad{background:rgba(110,16,30,.92)}#d3hud{backdrop-filter:none}#d3info{z-index:3}
+#d3back,#d3Lab{position:absolute;right:12px;bottom:12px;z-index:2;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(60,200,255,.5);background:rgba(8,14,24,.88);color:#fff;font:600 14px Heebo,sans-serif;cursor:pointer}#d3Lab{right:auto;left:12px}#d3l[hidden],#d3back[hidden]{display:none}
+@media(max-width:760px){#d3v{height:clamp(210px,64vw,440px)}#d3hud{position:static;width:auto;border-radius:0;border-width:1px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;background:none}#d3l span{font-size:10.5px}#d3info{font-size:13px;max-height:86%;width:min(300px,74%)}}
 </style>
-  <h2 id="c-5">המדיח בתלת־ממד: הסולם מפעיל את המכונה</h2>
-  <p>אותו בקר ואותה תוכנית: המודל מחובר ישירות לדיאגרמת הסולם שלמעלה. כל סליל שנדלק בסולם מפעיל את החלק שלו במכונה. שסתום המילוי ממלא את המיכל, גופי החימום מאדימים, המשאבה הראשית מרססת, המסוע מעביר את הסלים דרך הווילונות, השטיפה הסופית נפתחת כשחיישן B6 מזהה סל, והמפוחים מייבשים. הצלחות נכנסות מלוכלכות ויוצאות נקיות, אבל רק אם המשאבה באמת ריססה עליהן.</p>
-  <p>אפשר ללחוץ על הלחצנים מתחת למודל או על הלחצנים שעל לוח ההפעלה במודל עצמו. לחיצה על תווית מציגה הסבר על החלק: הכתובת שלו בבקר, השלב בסולם שמפעיל אותו והמעגל שלו בלוח המדיח. גרור כדי לסובב, גלגל או צבוט כדי להתקרב.</p>
+  <h2 id="c-5">המדיח בפעולה: הסולם מפעיל את המכונה</h2>
+  <p>אותו בקר ואותה תוכנית: המכונה מחוברת ישירות לדיאגרמת הסולם שלמעלה. כל סליל שנדלק בסולם מפעיל את החלק שלו במכונה. שסתום המילוי ממלא את המיכל, גופי החימום מאדימים, המשאבה הראשית מרססת, המסוע מעביר את הסלים דרך הווילונות, השטיפה הסופית נפתחת כשחיישן B6 מזהה סל, והמפוחים מייבשים. הצלחות נכנסות מלוכלכות ויוצאות נקיות, אבל רק אם המשאבה באמת ריססה עליהן.</p>
+  <p>התמונה עוקבת לבד אחרי השלב שהמכונה נמצאת בו. לחיצה על חלק במכונה או על תווית מתקרבת אליו ומציגה הסבר: הכתובת שלו בבקר, השלב בסולם שמפעיל אותו והמעגל שלו בלוח המדיח. אפשר ללחוץ גם על הלחצנים שעל לוח ההפעלה של המכונה.</p>
   <div id="cD3"><div class="m3">
-   <div class="m3v" id="d3v"><canvas id="d3c" aria-label="מודל תלת-ממדי של מדיח הכלים, מחובר לדיאגרמת הסולם"></canvas><div id="d3l"></div><div id="d3hud"></div><div id="d3info" hidden></div><p class="m3msg" id="d3msg">טוען את המודל…</p></div>
+   <div class="dwst"><div class="m3v" id="d3v"><canvas id="d3c" aria-label="הדמיה מציאותית של מדיח הכלים, מחוברת לדיאגרמת הסולם"></canvas><div id="d3l"></div><button type="button" id="d3back" hidden>↩ חזרה לכל המכונה</button><button type="button" id="d3Lab" aria-pressed="false">הסתר תוויות</button><div id="d3info" hidden></div><p class="m3msg" id="d3msg">טוען את ההדמיה…</p></div><div id="d3hud"></div></div>
    <div class="ctl" id="d3ctl">
     <button class="tg gPlayBtn" id="d3Auto" aria-pressed="false"><i></i>▶ הדגמה אוטומטית</button>
     <button class="tg" data-pb="S1"><i style="background:#39e6a0"></i>S1 הפעלה</button>
@@ -1669,22 +1672,9 @@ body.chbg #fxBg{visibility:hidden}
     <button class="tg" data-sw="F" aria-pressed="true"><i></i>F הגנות תקינות</button>
     <button class="tg" id="d3Reset"><i></i>איפוס</button>
    </div>
-   <div class="ctl" id="d3cam">
-    <span style="font-size:14px;color:var(--mut)">מצלמה:</span>
-    <button class="tg" data-v="all" aria-pressed="true"><i></i>כל המכונה</button>
-    <button class="tg" data-v="tank" aria-pressed="false"><i></i>מיכל וחימום</button>
-    <button class="tg" data-v="wash" aria-pressed="false"><i></i>שטיפה</button>
-    <button class="tg" data-v="rinse" aria-pressed="false"><i></i>בוסטר ושטיפה סופית</button>
-    <button class="tg" data-v="dry" aria-pressed="false"><i></i>ייבוש</button>
-    <button class="tg" data-v="panel" aria-pressed="false"><i></i>לוח הפעלה</button>
-    <button class="tg" id="d3Follow" aria-pressed="false"><i></i>🎥 מצלמה עוקבת</button>
-    <button class="tg" id="d3Skin" aria-pressed="false"><i></i>חיפוי סגור</button>
-    <button class="tg" id="d3Lab" aria-pressed="true"><i></i>תוויות</button>
-   </div>
-   <div class="d3io" id="d3io"></div>
    <p class="d3say" id="d3say" aria-live="polite"></p>
   </div></div>
-  <p class="note">המודל סכמטי: הוא מייצג מדיח מסוע טיפוסי ולא שרטוט של דגם מסוים. ההספקים, המעגלים וההגנות לקוחים מטבלאות לוח המדיח בפרקים 3 ו־6, והלוגיקה היא דיאגרמת הסולם של הפרק הזה.</p>
+  <p class="note">ההדמיה מציגה מדיח מסוע טיפוסי, ולא דגם מסוים: מיקום המשאבות, המיכל והבוסטר בתוך המכונה טיפוסי, והחזית פתוחה כדי לראות את הפנים. הזוהר של גופי החימום רק מסמן שהם פועלים. ההספקים, המעגלים וההגנות לקוחים מטבלאות לוח המדיח בפרקים 3 ו־6, והלוגיקה היא דיאגרמת הסולם של הפרק הזה.</p>
 <script>
 /* Full screen for a film. Where the page itself may fill the screen it does, with its buttons and end screen.
    An iPhone allows that only to its own video player: it opens on a tap, and closes by itself when the film ends. */
@@ -1698,12 +1688,15 @@ function filmFS(v,box,btn){if(!v||!btn||!matchMedia('(pointer:coarse)').matches|
  v.addEventListener('loadedmetadata',show);document.addEventListener('fullscreenchange',show);show()}
 </script>
 <script>
-(()=>{const v=document.getElementById('d3v');if(!v)return;const $=id=>document.getElementById(id),msgEl=$('d3msg');
-const L=()=>window.__ld;
+/* The dishwasher, driven by the ladder (window.__ld). One fixed camera; every output of the PLC has its own rendered layer:
+   belt with racks (48 pictures, one rack pitch = one B6 cycle of the ladder), tank by level and heat, booster, dryer, sprays, covers.
+   Pictures: img/dw/d-*.webp for computers, m-*.webp for phones. Belt pictures are stacked 4 in a strip and decoded ahead off the main thread. */
+(()=>{const v=document.getElementById('d3v');if(!v)return;const $=id=>document.getElementById(id),msgEl=$('d3msg'),cv=$('d3c'),cx=cv.getContext('2d',{alpha:false}),lab=$('d3l'),info=$('d3info');
+const L=()=>window.__ld,G={"w": 2880, "h": 1440, "nb": 48, "nl": 12, "eye": 0.8500000000000005, "box": {"band": [0, 576, 2880, 880], "tank": [928, 808, 1496, 1184], "boost": [1472, 816, 1816, 1176], "dry": [1760, 312, 2288, 512], "wash": [920, 552, 1512, 928], "rinse": [1464, 568, 1832, 984], "fill": [968, 864, 1088, 1072], "clean": [920, 528, 1504, 896], "cover": [480, 280, 2320, 1232]}, "pt": {"K0": [790.9, 495.9], "Y1": [860.2, 1009.2], "K2": [1182.0, 980.2], "K3": [1634.0, 922.8], "K5": [1200.1, 1071.4], "K4": [2535.4, 918.6], "Y2": [1747.5, 909.6], "K6": [2022.2, 347.7], "K8": [763.9, 404.3], "K8b": [1884.6, 928.6], "K9": [2129.4, 944.4], "B1": [989.9, 992.3], "B2": [988.8, 912.2], "B3": [1409.7, 861.8], "B4": [1633.1, 1086.7], "B5": [2681.0, 773.8], "B6": [1635.3, 736.1], "S4": [1210.0, 532.2], "H1": [700.1, 529.1], "H2": [729.7, 529.1], "H3": [759.2, 529.0], "H4": [788.7, 529.0], "bS1": [703.4, 571.5], "bS2": [739.1, 571.4], "bS5": [774.8, 571.3], "bS3": [817.5, 571.2], "bS0": [868.3, 555.0], "ledY2": [1749.5, 926.6], "ledB6": [1635.5, 746.7], "vent": [764.0, 413.1], "m": [1499.8, 796.5], "m1": [1949.5, 792.9], "door0": [924.5, 801.1], "door1": [919.7, 467.4], "airA": [1917.1, 589.4], "airB": [2097.5, 588.8]}, "tk": {"fl0": [973.2, 1053.2], "fr0": [1450.9, 1046.7], "fl1": [971.4, 917.1], "fr1": [1450.9, 912.0], "bl0": [995.9, 995.3], "br0": [1428.8, 990.0], "bl1": [994.4, 871.9], "br1": [1428.7, 867.7]}},PH=Math.min(screen.width,screen.height)<700,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,B=G.box,PT=G.pt,NB=G.nb,PER=4,NS=NB/PER,CUT=880;
 const press=k=>{const b=document.querySelector(`#ldw [data-pb="${k}"]`);if(!b)return;let e;try{e=new PointerEvent('pointerdown',{bubbles:true})}catch(_){e=new Event('pointerdown',{bubbles:true})}b.dispatchEvent(e)};
 const tog=k=>{const b=document.querySelector(`#ldw [data-sw="${k}"]`);if(b)b.click()};
 const INFO={
-K0:{n:'לוח הפעלה ובקר',a:'10.00 · K0 · H1',r:'שלב 1',c:'מעגל 13 · בקר מתוכנת · 2.6 kW · iC60N 3P C10',t:'S1 מפעיל את K0, והמגען מחזיק את עצמו דרך מגע עזר. S0 (חירום) או תקלה בהגנת מנוע F מנתקים הכל. הנוריות: H1 מערכת פעילה, H2 מוכן, H3 תקלה, H4 החלפת מים. אפשר ללחוץ על הלחצנים שעל הלוח במודל.'},
+K0:{n:'לוח הפעלה ובקר',a:'10.00 · K0 · H1',r:'שלב 1',c:'מעגל 13 · בקר מתוכנת · 2.6 kW · iC60N 3P C10',t:'S1 מפעיל את K0, והמגען מחזיק את עצמו דרך מגע עזר. S0 (חירום) או תקלה בהגנת מנוע F מנתקים הכל. הנוריות: H1 מערכת פעילה, H2 מוכן, H3 תקלה, H4 החלפת מים. אפשר ללחוץ על הלחצנים שעל הלוח בתמונה.'},
 Y1:{n:'שסתום מילוי Y1 ומשאבות מים',a:'10.01 · Y1 · K1',r:'שלבים 2–3',c:'מעגלים 6, 7 · 2 × 0.36 kW · iC60N 1P C10',t:'פתוח כל עוד המערכת פעילה, המיכל לא מלא (B2) ולא במצב ניקוי. אם המיכל לא מתמלא תוך 120 שניות, הטיימר TIM001 מדליק את נורית התקלה H3 ונועל את השטיפה.'},
 K2:{n:'גופי חימום המיכל E1, E2',a:'10.02 · K2',r:'שלב 4',c:'מעגלים 1, 2 · 2 × 17 kW · iC60N 3P C25 · 5×4 N2XY',t:'מחממים את מי השטיפה עד 60°C (B3). הם נכנסים רק כשהמים מעל המפלס המזערי B1, כדי שגופי החימום לא יפעלו יבשים ויישרפו.'},
 K3:{n:'בוסטר שטיפה סופית E3',a:'10.03 · K3',r:'שלב 5',c:'מעגל 3 · 8.5 kW · iC60N 3P C16 · 5×2.5 N2XY',t:'מחמם את מי השטיפה הסופית עד 85°C (B4). מים בטמפרטורה הזאת מחטאים את הכלים ועוזרים להם להתייבש מהר.'},
@@ -1719,211 +1712,122 @@ B3:{n:'תרמוסטט מיכל 60°C B3',a:'0.04 · B3',r:'שלבים 4, 6',t:'�
 B4:{n:'תרמוסטט בוסטר 85°C B4',a:'0.05 · B4',r:'שלבים 5, 6',t:'מנתק את גוף החימום של הבוסטר כשהמים מגיעים ל־85°C.'},
 B5:{n:'מפסק גבול סוף מסוע B5',a:'0.07 · B5',r:'שלב 7',t:'אם סל נתקע בסוף המסוע, B5 נפתח ומפסיק את בקשת השטיפה, ולכן גם את המסוע והמשאבה. נסה לכבות את B5 בכפתור למטה.'},
 B6:{n:'חיישן כלים B6',a:'0.08 · B6',r:'שלבים 11, 16',t:'קרן אור שמזהה סל בכניסה לשטיפה הסופית. היא פותחת את Y2 וסופרת סלים במונה CNT003.'},
-S4:{n:'וילון כניסה S4',a:'0.11 · S4',r:'שלב 7',t:'השטיפה מתחילה רק כשהווילון והדלתות סגורים, כדי שמים חמים לא יותזו על העובדים. כבה את S4 כדי לראות את הווילון מורם ואת השטיפה ננעלת.'}};
-const IO=[['K0','10.00','מערכת פעילה'],['Y1','10.01','מילוי'],['K2','10.02','חימום'],['K3','10.03','בוסטר'],['H2','10.04','מוכן'],['K4','10.05','מסוע'],['K5','10.06','משאבה'],['Y2','10.07','שטיפה סופית'],['K6','10.08','ייבוש'],['K8','10.09','אוורור'],['K9','10.10','ניקוי'],['H3','10.11','תקלה'],['H4','10.12','החלפת מים']];
-const IOP={H2:'K0',H3:'K0',H4:'K0'};
-$('d3io').innerHTML='<span class="lbl">יציאות הבקר:</span>'+IO.map(o=>`<button data-o="${o[0]}" title="${o[2]}"><b>${o[1]}</b>${o[0]} · ${o[2]}</button>`).join('');
-let started=false,vis=false,follow=false,api=null;
-new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(v);
-// building the model blocks the page for a moment, so it is done early and only while the page is not being scrolled
-let scA=0;addEventListener('scroll',()=>{scA=performance.now()},{passive:true});
-const lio=new IntersectionObserver(es=>{if(started||!es[es.length-1].isIntersecting)return;started=true;lio.disconnect();(function quiet(){if(document.getElementById('intro')||performance.now()-scA<300)setTimeout(quiet,120);else load()})()},{rootMargin:Math.min(screen.width,screen.height)<700?'150px':'1100px'});lio.observe(v);
-function load(){if(window.THREE){build();return}const s=document.createElement('script');s.src='lib/three.min.js';s.onload=build;s.onerror=()=>{msgEl.textContent='לא הצלחתי לטעון את המודל. נסה לרענן את הדף.'};document.head.appendChild(s)}
+S4:{n:'וילון ודלתות S4',a:'0.11 · S4',r:'שלב 7',t:'השטיפה מתחילה רק כשהווילון והדלתות סגורים, כדי שמים חמים לא יותזו על העובדים. כבה את S4 כדי לראות את הדלתות נפתחות ואת השטיפה ננעלת.'}};
+// --- buttons under the picture
 document.querySelectorAll('#d3ctl [data-pb]').forEach(b=>{const k=b.dataset.pb;const go=()=>{press(k);b.classList.add('on');setTimeout(()=>b.classList.remove('on'),500)};b.addEventListener('pointerdown',go);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 document.querySelectorAll('#d3ctl [data-sw]').forEach(b=>b.addEventListener('click',()=>tog(b.dataset.sw)));
-$('d3Reset').addEventListener('click',()=>{const r=$('ldReset');if(r)r.click()});
-$('d3Auto').addEventListener('click',()=>{const a=$('ldAuto');if(!a)return;a.click();const on=a.textContent.includes('⏸');if(on){follow=true;$('d3Follow').setAttribute('aria-pressed','true')}});
-$('d3Follow').addEventListener('click',e=>{follow=!follow;e.currentTarget.setAttribute('aria-pressed',follow)});
-function build(){
-const T=window.THREE,cv=$('d3c'),lab=$('d3l');let ren;
-try{ren=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){msgEl.textContent='הדפדפן לא תומך בתלת־ממד (WebGL).';return}
-msgEl.remove();let pr=Math.min(Math.min(screen.width,screen.height)<700?2:1.5,devicePixelRatio||1);ren.setPixelRatio(pr);
-const scene=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,200);
-// realistic look: filmic tone mapping, an environment for reflections on the steel, soft shadows, a tiled dish room around the machine
-ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=.92;ren.outputEncoding=T.sRGBEncoding;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
-const cnv=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c};
-{const e=cnv(512,256,(q,w,h)=>{const g=q.createLinearGradient(0,0,0,h);g.addColorStop(0,'#e9eef2');g.addColorStop(.45,'#aab3bb');g.addColorStop(.55,'#6d747b');g.addColorStop(1,'#3a3e43');q.fillStyle=g;q.fillRect(0,0,w,h);q.fillStyle='#fff';for(let i=0;i<8;i++)q.fillRect(i*64+12,22,40,10);for(let i=0;i<8;i++)q.fillRect(i*64+30,56,26,6)});
- const et=new T.CanvasTexture(e);et.mapping=T.EquirectangularReflectionMapping;et.encoding=T.sRGBEncoding;const pm=new T.PMREMGenerator(ren);scene.environment=pm.fromEquirectangular(et).texture;pm.dispose()}
-scene.background=new T.Color(0x2b3138);scene.fog=new T.Fog(0x2b3138,16,46);
-scene.add(new T.HemisphereLight(0xf4f8ff,0x3a342c,.5));
-const d1=new T.DirectionalLight(0xfff6ea,.9);d1.position.set(5,10,9);d1.castShadow=true;d1.shadow.mapSize.setScalar(Math.min(screen.width,screen.height)<700?1024:2048);Object.assign(d1.shadow.camera,{left:-8,right:8,top:6,bottom:-6,near:1,far:40});d1.shadow.bias=-.0004;d1.shadow.radius=4;scene.add(d1);
-const d2=new T.DirectionalLight(0x7fb4ff,.35);d2.position.set(-7,4,-6);scene.add(d2);
-const M=(c,o)=>{o=Object.assign({},o||{});const sh=o.shininess!==undefined?o.shininess:50;delete o.shininess;delete o.specular;return new T.MeshStandardMaterial(Object.assign({color:c,roughness:Math.max(.08,1-sh/130),metalness:.12},o))};
-const brushed=new T.CanvasTexture(cnv(256,256,(q,w,h)=>{q.fillStyle='#c9ced3';q.fillRect(0,0,w,h);for(let i=0;i<900;i++){const y=Math.random()*h,a=.03+Math.random()*.06;q.fillStyle=Math.random()<.5?'rgba(255,255,255,'+a+')':'rgba(60,70,80,'+a+')';q.fillRect(0,y,w,.6+Math.random()*1.2)}}));brushed.wrapS=brushed.wrapT=T.RepeatWrapping;brushed.encoding=T.sRGBEncoding;
-const steel=new T.MeshStandardMaterial({color:0xe4e7ea,map:brushed,metalness:.9,roughness:.3}),steelD=new T.MeshStandardMaterial({color:0x9aa2aa,map:brushed,metalness:.85,roughness:.42}),dark=M(0x2a2f35,{roughness:.55}),blue=new T.MeshStandardMaterial({color:0x2a5d9c,metalness:.35,roughness:.38}),copper=new T.MeshStandardMaterial({color:0xc47a48,metalness:1,roughness:.28});
-const glass=new T.MeshStandardMaterial({color:0xe2edf4,transparent:true,opacity:.13,depthWrite:false,side:T.DoubleSide,roughness:.04,metalness:0});
-const add=o=>(scene.add(o),o);
-const box=(w,h,d,m,x,y,z)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);return add(o)};
-const cyl=(r,h,m,x,y,z,ax,seg,open)=>{const o=new T.Mesh(new T.CylinderGeometry(r,r,h,seg||20,1,!!open),m);o.position.set(x,y,z);if(ax==='x')o.rotation.z=Math.PI/2;if(ax==='z')o.rotation.x=Math.PI/2;return add(o)};
-const sph=(r,m,x,y,z)=>{const o=new T.Mesh(new T.SphereGeometry(r,14,10),m);o.position.set(x,y,z);return add(o)};
-const UP=new T.Vector3(0,1,0);
-function seg(a,b,r,m){const A=new T.Vector3(...a),B=new T.Vector3(...b);const o=new T.Mesh(new T.CylinderGeometry(r,r,A.distanceTo(B),10),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(UP,B.clone().sub(A).normalize());return add(o)}
-function pipe(p,r,m){for(let i=0;i<p.length-1;i++){seg(p[i],p[i+1],r,m);if(i)sph(r,m,...p[i])}}
-const spin=[];
-function fan(x,y,z,dir,r,nb,col,on,w){const o=new T.Group();o.position.set(x,y,z);if(dir==='y')o.rotation.x=-Math.PI/2;else if(dir==='x')o.rotation.y=Math.PI/2;add(o);const rot=new T.Group();o.add(rot);const bm=M(col);for(let i=0;i<nb;i++){const h=new T.Group();h.rotation.z=i/nb*Math.PI*2;const b=new T.Mesh(new T.BoxGeometry(r*.9,r*.3,.02),bm);b.position.x=r*.5;b.rotation.x=.4;h.add(b);rot.add(h)}const hub=new T.Mesh(new T.CylinderGeometry(r*.2,r*.2,.06,12),dark);hub.rotation.x=Math.PI/2;rot.add(hub);spin.push({rot,on,w:w||14,cur:0});return rot}
-function motor(x,y,z,ax,len,r,m,on,w){cyl(r,len,m,x,y,z,ax);if(ax==='x'){cyl(r*1.05,.04,steelD,x+len/2,y,z,'x');return fan(x-len/2-.03,y,z,'x',r*.95,5,0xdfe6ec,on,w)}cyl(r*1.05,.04,steelD,x,y,z-len/2,'z');return fan(x,y,z+len/2+.03,'z',r*.95,5,0xdfe6ec,on,w)}
-// floor
-const tileT=(base,gro,n,px)=>{const t=new T.CanvasTexture(cnv(512,512,(q,w,h)=>{q.fillStyle=gro;q.fillRect(0,0,w,h);const s=w/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const v=(Math.random()-.5)*14;q.fillStyle='rgb('+(base[0]+v)+','+(base[1]+v)+','+(base[2]+v)+')';q.fillRect(i*s+px,j*s+px,s-2*px,s-2*px)}}));t.wrapS=t.wrapT=T.RepeatWrapping;t.encoding=T.sRGBEncoding;t.anisotropy=8;return t};
-const flT=tileT([176,172,164],'#6f6b64',4,2);flT.repeat.set(40/1.2,40/1.2);
-const fl=new T.Mesh(new T.PlaneGeometry(40,40),new T.MeshStandardMaterial({map:flT,roughness:.32,metalness:.05}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;add(fl);
-const wlT=tileT([200,206,210],'#9aa1a6',8,1.2);wlT.repeat.set(40/1.2,3.2/1.2);
-const bw=new T.Mesh(new T.PlaneGeometry(40,3.2),new T.MeshStandardMaterial({map:wlT,roughness:.18,metalness:0}));bw.position.set(0,1.6,-3.3);bw.receiveShadow=true;add(bw);
-box(8.6,.012,.32,steelD,0,.006,1.15);for(let i=0;i<43;i++)box(.012,.014,.3,dark,-4.2+i*.2,.008,1.15);
-// body skin
-const frameM=new T.MeshStandardMaterial({color:0xd9dde1,map:brushed,metalness:.9,roughness:.28});
-function pan(w,h,d,x,y,z){const o=box(w,h,d,glass,x,y,z);const t=.035,F=frameM;   // a clear inspection panel in a brushed steel frame
- if(d<=.03){box(w,t,t,F,x,y+h/2,z);box(w,t,t,F,x,y-h/2,z);box(t,h,t,F,x-w/2,y,z);box(t,h,t,F,x+w/2,y,z)}
- else if(h<=.03){box(w,t,t,F,x,y,z+d/2);box(w,t,t,F,x,y,z-d/2);box(t,t,d,F,x-w/2,y,z);box(t,t,d,F,x+w/2,y,z)}
- else{box(t,h,t,F,x,y,z+d/2);box(t,h,t,F,x,y,z-d/2);box(t,t,d,F,x,y+h/2,z);box(t,t,d,F,x,y-h/2,z)}
- return o}
-pan(8,1.62,.02,0,1.7,.77);pan(8,.78,.02,0,.5,.77);pan(8,1.62,.02,0,1.7,-.79);pan(8,.78,.02,0,.5,-.79);pan(8,.02,1.56,0,2.51,0);pan(.02,.78,1.56,-4,.5,0);pan(.02,.78,1.56,4,.5,0);
-box(.07,.6,1.6,steel,-4,2.21,0);box(.07,.6,1.6,steel,4,2.21,0);
-[-5.95,-4,-1.5,1.5,4,5.95].forEach(x=>[-.7,.7].forEach(z=>cyl(.035,.95,steel,x,.475,z)));
-box(8,.04,1.56,steelD,0,.1,0);
-// conveyor
-box(12,.05,.05,steel,0,.98,-.6);box(12,.05,.05,steel,0,.98,.6);
-cyl(.09,1.3,dark,-5.95,.98,0,'z');cyl(.09,1.3,dark,5.95,.98,0,'z');
-const links=[],lg=new T.BoxGeometry(.13,.03,.07);for(const r of[-.6,.6])for(let j=0;j<48;j++){const o=new T.Mesh(lg,dark);o.position.set(0,1.015,r);o.userData.j=j;add(o);links.push(o)}
-const racks=[],dirty=new T.Color(0xa88d58),clean=new T.Color(0xf3f6f9),rackM=new T.MeshStandardMaterial({color:0x56718a,roughness:.5,metalness:0});const plG=new T.LatheGeometry([[0,0],[.16,0],[.19,.01],[.212,.028],[.2,.03],[.17,.013],[0,.014]].map(p=>new T.Vector2(p[0],p[1])),28);plG.translate(0,-.015,0);
-for(let i=0;i<6;i++){const g=new T.Group();add(g);[[.95,.03,.03,0,0,-.46],[.95,.03,.03,0,0,.46],[.03,.03,.95,-.46,0,0],[.03,.03,.95,.46,0,0],[.95,.02,.02,0,0,0],[.02,.02,.95,0,0,0],[.03,.12,.03,-.46,.06,-.46],[.03,.12,.03,.46,.06,-.46],[.03,.12,.03,-.46,.06,.46],[.03,.12,.03,.46,.06,.46]].forEach(b=>{const o=new T.Mesh(new T.BoxGeometry(b[0],b[1],b[2]),rackM);o.position.set(b[3],b[4],b[5]);g.add(o)});
- const pm=new T.MeshStandardMaterial({color:0xa88d58,roughness:.14,metalness:0});for(let k=0;k<6;k++){const p=new T.Mesh(plG,pm);p.rotation.z=Math.PI/2+.12;p.position.set(-.36+k*.145,.23,0);g.add(p)}
- g.position.y=1.06;const x0=-6+i*2;racks.push({g,pm,i,cl:x0>-.6?1:x0>-3?.5:0,px:x0})}
-// curtains
-const cm=new T.MeshStandardMaterial({color:0xd5e6ee,transparent:true,opacity:.42,side:T.DoubleSide,depthWrite:false,roughness:.2,metalness:0}),sg=new T.PlaneGeometry(.15,.74);sg.rotateY(Math.PI/2);sg.translate(0,-.37,0);
-const curt=[-3.95,-.62,1.1,3.95].map((cx,ci)=>{box(.04,.04,1.5,steel,cx,1.9,0);const grp=new T.Group();grp.position.set(cx,1.88,0);add(grp);const st=[];for(let k=0;k<8;k++){const s=new T.Mesh(sg,cm);s.position.z=-.56+k*.16;grp.add(s);st.push(s)}return{grp,st,cx,ci,ang:0,lift:0}});
-// tank + water
-const tgM=M(0xaad0f0,{transparent:true,opacity:.1,depthWrite:false,side:T.DoubleSide});const tank=box(3.2,.7,1.3,tgM,-2.3,.5,0);{const e=new T.LineSegments(new T.EdgesGeometry(tank.geometry),new T.LineBasicMaterial({color:0x5fb8ff,transparent:true,opacity:.6}));e.position.copy(tank.position);add(e)}
-const wg=new T.BoxGeometry(3.14,1,1.24);wg.translate(0,.5,0);const wm=new T.MeshStandardMaterial({color:0x2f7fd0,transparent:true,opacity:.62,roughness:.04,metalness:.1,depthWrite:false});const water=new T.Mesh(wg,wm);water.position.set(-2.3,.16,0);add(water);
-const heatM=M(0x6d7278,{emissive:0x000000});
-pipe([[-3.75,.27,-.5],[-1.15,.27,-.5],[-1.15,.27,-.24],[-3.75,.27,-.24]],.03,heatM);pipe([[-3.75,.27,.5],[-1.15,.27,.5],[-1.15,.27,.24],[-3.75,.27,.24]],.03,heatM);
-box(.1,.16,.36,dark,-3.84,.27,-.37);box(.1,.16,.36,dark,-3.84,.27,.37);
-const tl=new T.PointLight(0xff5a1f,0,3.5);tl.position.set(-2.3,.4,0);add(tl);
-const sens=c=>M(0x3a4450,{emissive:0});
-const b3M=sens(),b1M=sens(),b2M=sens(),b4M=sens(),b5M=sens(),b6M=sens(),y1M=sens(),y2M=sens();
-seg([-1.0,.86,.5],[-1.0,.3,.5],.015,steel);box(.09,.07,.09,b3M,-1.0,.9,.5);
-seg([-3.8,.16,.55],[-3.8,.86,.55],.012,steel);sph(.045,b1M,-3.8,.33,.55);sph(.045,b2M,-3.8,.806,.55);
-// fill
-pipe([[-4.7,0,-1.1],[-4.7,1.0,-1.1],[-3.6,1.0,-1.1],[-3.6,1.0,-.66],[-3.6,.84,-.66]],.04,copper);
-box(.16,.14,.14,steelD,-4.7,.62,-1.1);cyl(.05,.12,y1M,-4.7,.76,-1.1);
-motor(-4.95,.25,-1.45,'x',.3,.1,blue,()=>L().Q.Y1,18);motor(-4.45,.25,-1.45,'x',.3,.1,blue,()=>L().Q.Y1,18);
-// main pump
-motor(-2.55,.35,-1.25,'x',.55,.17,blue,()=>L().Q.K5,22);cyl(.16,.14,steelD,-2.2,.35,-1.25,'x');
-pipe([[-2.13,.35,-1.25],[-1.9,.35,-1.25],[-1.9,.35,-.66]],.05,steel);
-pipe([[-2.2,.5,-1.25],[-2.2,2.18,-1.25],[-2.2,2.18,-.62]],.05,steel);pipe([[-2.2,.9,-1.25],[-2.2,.9,-.62]],.05,steel);
-seg([-3.4,2.18,-.62],[-1.25,2.18,-.62],.045,steel);seg([-3.4,.9,-.62],[-1.25,.9,-.62],.045,steel);
-const WX=[-3.4,-2.7,-2.0,-1.3],NZ=[-.45,-.22,0,.22,.45];WX.forEach(x=>{seg([x,2.18,-.62],[x,2.18,.6],.035,steel);seg([x,.9,-.62],[x,.9,.6],.035,steel)});
-// booster + rinse
-const bsM=M(0xb9c4ce,{transparent:true,opacity:.3,depthWrite:false});cyl(.28,1.1,bsM,.25,.75,-1.3);cyl(.29,.05,steel,.25,.2,-1.3);cyl(.29,.05,steel,.25,1.31,-1.3);
-const boostM=M(0x6d7278,{emissive:0});{const hp=[];for(let i=0;i<=80;i++){const a=i/80*Math.PI*2*6;hp.push(new T.Vector3(.25+Math.cos(a)*.17,.3+i/80*.85,-1.3+Math.sin(a)*.17))}add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(hp),240,.022,6,false),boostM))}
-const bl=new T.PointLight(0xff6a2a,0,2.5);bl.position.set(.25,.8,-1.3);add(bl);
-box(.06,.1,.06,b4M,.55,1.0,-1.3);
-pipe([[.25,1.33,-1.3],[.25,2.18,-1.3],[.25,2.18,-.62]],.035,copper);seg([.25,2.18,-.62],[.25,2.18,.6],.03,copper);
-pipe([[.25,.9,-1.03],[.25,.9,-.62]],.035,copper);seg([.25,.9,-.62],[.25,.9,.6],.03,copper);
-box(.14,.14,.14,steelD,.25,1.75,-1.3);cyl(.05,.12,y2M,.25,1.75,-1.16,'z');
-// B6 photo eye
-box(.06,.08,.06,b6M,-.8,1.25,-.72);box(.06,.08,.06,b6M,-.8,1.25,.72);
-const beamM=new T.MeshBasicMaterial({color:0xff5266,transparent:true,opacity:.25});const beam=seg([-.8,1.25,-.7],[-.8,1.25,.7],.008,beamM);
-// dryer
-const e4M=M(0x6d7278,{emissive:0});for(let x=1.5;x<=3.61;x+=.3)seg([x,2.32,-.55],[x,2.32,.55],.018,e4M);
-const fanH=M(0x7d8893,{side:T.DoubleSide});[1.9,3.2].forEach(x=>{cyl(.36,.24,fanH,x,2.64,0,null,24,true);fan(x,2.62,0,'y',.32,6,0x9fb3c6,()=>L().Q.K6,16)});
-// vent, filter, circulation
-cyl(.22,.8,fanH,-3.5,2.92,0,null,20,true);fan(-3.5,2.78,0,'y',.2,5,0xc8d4de,()=>L().Q.K8,12);
-box(.35,.3,.3,M(0x5c7a5c),-1.0,.35,-1.15);pipe([[-1.0,.35,-1.0],[-1.0,.35,-.66]],.03,steel);
-motor(-.45,.3,-1.15,'x',.3,.1,blue,()=>L().Q.K8,16);
-// cleaning pump
-motor(-3.3,.3,1.15,'z',.28,.1,M(0x7a4fa8),()=>L().Q.K9,18);pipe([[-3.3,.3,1.0],[-3.3,.3,.66]],.03,steel);
-// conveyor drive
-box(.25,.25,.2,steelD,5.6,.78,.82);motor(5.6,.78,1.1,'z',.35,.13,blue,()=>L().Q.K4,10);
-// B5 limit switch
-box(.08,.12,.08,b5M,5.85,1.08,.68);seg([5.85,1.12,.68],[5.75,1.22,.6],.01,steel);
-// panel
-cyl(.04,1.3,steel,-4.6,.65,1.05);box(.6,.72,.1,dark,-4.6,1.6,1.05);
-const lampBase=[0x39e6a0,0x39e6a0,0xff5266,0xffc247],lampM=lampBase.map(c=>new T.MeshBasicMaterial({color:c}));lampM.forEach((m,i)=>sph(.04,m,-4.78+i*.12,1.86,1.11));
-const clickable=[];const btn=(c,x,y,k)=>{const o=cyl(.045,.04,M(c),x,y,1.11,'z');o.userData.act=()=>press(k);clickable.push(o);return o};btn(0x2fbf71,-4.75,1.62,'S1');btn(0x2f8cff,-4.6,1.62,'S2');btn(0xdddddd,-4.45,1.62,'S5');
-cyl(.085,.02,M(0xffc247),-4.6,1.38,1.105,'z');const estop=cyl(.06,.06,M(0xd6392b),-4.6,1.38,1.135,'z');estop.userData.act=()=>press('S0');clickable.push(estop);
-seg([-4.6,1.96,1.05],[-4.6,2.14,1.05],.02,steel);const stk=[0x22c55e,0xffb020,0xff3344].map((c,i)=>{const m=M(c,{emissive:0,transparent:true,opacity:.85});cyl(.06,.09,m,-4.6,2.2+i*.095,1.05);return m});
-// particles
-const DOT=new T.CanvasTexture(cnv(64,64,(q,w)=>{const g=q.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.45,'rgba(255,255,255,.65)');g.addColorStop(1,'rgba(255,255,255,0)');q.fillStyle=g;q.fillRect(0,0,w,w)}));
-function Em(n,color,size,op,g){this.n=n;this.g=g;this.p=new Float32Array(n*3);this.v=new Float32Array(n*3);this.l=new Float32Array(n);for(let i=0;i<n;i++)this.p[i*3+1]=-99;this.geo=new T.BufferGeometry();this.geo.setAttribute('position',new T.BufferAttribute(this.p,3));this.o=new T.Points(this.geo,new T.PointsMaterial({color,size,transparent:true,opacity:op,depthWrite:false,map:DOT,alphaTest:.02}));this.o.frustumCulled=false;add(this.o);this.i=0}
-Em.prototype.sp=function(x,y,z,vx,vy,vz,l){const i=this.i;this.i=(i+1)%this.n;const k=i*3;this.p[k]=x;this.p[k+1]=y;this.p[k+2]=z;this.v[k]=vx;this.v[k+1]=vy;this.v[k+2]=vz;this.l[i]=l};
-Em.prototype.step=function(dt){const p=this.p,v=this.v;for(let i=0;i<this.n;i++){if(this.l[i]<=0)continue;this.l[i]-=dt;const k=i*3;v[k+1]-=this.g*dt;p[k]+=v[k]*dt;p[k+1]+=v[k+1]*dt;p[k+2]+=v[k+2]*dt;if(this.l[i]<=0)p[k+1]=-99}this.geo.attributes.position.needsUpdate=true};
-const wash=new Em(1000,0x9fdcff,.05,.75,6),rinse=new Em(360,0xeaf8ff,.05,.9,6),fill=new Em(140,0x7cc4ff,.06,.8,6),air=new Em(160,0xffa55a,.09,.35,-.4),steam=new Em(140,0xffffff,.32,.12,-.5);
-const R=Math.random,rn=(a,b)=>a+R()*(b-a);
-function emit(rate,dt,f){const n=rate*dt;let c=Math.floor(n)+(R()<n%1?1:0);while(c--)f()}
-// labels
-const P=[['K0','לוח הפעלה','10.00',[-4.6,2.5,1.05]],['Y1','מילוי Y1','10.01',[-4.7,1.15,-1.1]],['K2','חימום E1, E2','10.02',[-2.6,.36,.1]],['K3','בוסטר E3','10.03',[.25,1.5,-1.3]],['K5','משאבה M1','10.06',[-2.6,.62,-1.25]],['K4','מסוע M5','10.05',[5.6,1.05,1.1]],['Y2','שטיפה סופית Y2','10.07',[.25,1.97,-1.3]],['K6','ייבוש M6, M7, E4','10.08',[2.55,2.95,0]],['K8','אוורור וסינון','10.09',[-3.5,3.45,0]],['K9','ניקוי M9','10.10',[-3.3,.55,1.2]],['B1','B1 מפלס','0.02',[-3.8,.38,.6]],['B2','B2 מלא','0.03',[-3.8,.86,.6]],['B3','B3 60°C','0.04',[-1.0,1.0,.5]],['B4','B4 85°C','0.05',[.55,1.1,-1.3]],['B5','B5 גבול','0.07',[5.85,1.24,.68]],['B6','B6 כלים','0.08',[-.8,1.38,.72]],['S4','S4 וילון','0.11',[-3.95,1.98,.7]]];
-lab.innerHTML=P.map(p=>`<span data-p="${p[0]}">${p[1]}<b>${p[2]}</b></span>`).join('');const lel=[...lab.children];const anc=P.map(p=>new T.Vector3(...p[3]));
-lel.forEach((el,i)=>el.addEventListener('click',e=>{e.stopPropagation();show(P[i][0],anc[i])}));
-const info=$('d3info');
-function show(id,at){const d=INFO[id];if(!d)return;info.hidden=false;info.innerHTML=`<button aria-label="סגור">✕</button><b>${d.n}</b><span class="a">${d.a}</span> · ${d.r}${d.c?`<span class="c">${d.c}</span>`:''}<p>${d.t}</p>`;info.querySelector('button').onclick=()=>{info.hidden=true};if(at)focus(at,4.6)}
-document.querySelectorAll('#d3io button').forEach(b=>b.addEventListener('click',()=>{const id=IOP[b.dataset.o]||b.dataset.o;const i=P.findIndex(p=>p[0]===id);show(id,i>=0?anc[i]:null)}));
-// camera
-const VW={all:[[0,1.2,0],14,.45,.42],tank:[[-2.4,.6,0],6,.3,.4],wash:[[-2.3,1.5,0],6.5,.25,.32],rinse:[[.1,1.4,-.6],6,.75,.3],dry:[[2.6,2.1,0],6.5,.2,.5],panel:[[-4.6,1.8,1.05],3.2,.15,.15],run:[[0,1.4,0],10,.35,.3]};
-const ct=new T.Vector3(0,1.2,0),dt_=new T.Vector3(0,1.2,0);let cd=14,dd=14,cth=.45,dth=.45,cph=.42,dph=.42,view='all',viewT=0;
-function setView(k){const w=VW[k];dt_.set(...w[0]);dd=w[1];dth=w[2];dph=w[3];view=k;document.querySelectorAll('#d3cam [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k))}
-function focus(p,d){dt_.copy(p);dd=d;view='';document.querySelectorAll('#d3cam [data-v]').forEach(b=>b.setAttribute('aria-pressed','false'))}
-document.querySelectorAll('#d3cam [data-v]').forEach(b=>b.addEventListener('click',()=>{follow=false;$('d3Follow').setAttribute('aria-pressed','false');setView(b.dataset.v)}));
-let skin=false;$('d3Skin').addEventListener('click',e=>{skin=!skin;e.currentTarget.setAttribute('aria-pressed',skin);glass.opacity=skin?1:.13;glass.color.set(skin?0xe4e7ea:0xe2edf4);glass.map=skin?brushed:null;glass.metalness=skin?.9:0;glass.roughness=skin?.3:.04;glass.transparent=!skin;glass.depthWrite=skin;glass.needsUpdate=true});
-let showLab=true;$('d3Lab').addEventListener('click',e=>{showLab=!showLab;e.currentTarget.setAttribute('aria-pressed',showLab);lab.style.display=showLab?'':'none'});
-const ptr=new Map();let pinch=0,down=null;
-v.addEventListener('pointerdown',e=>{if(e.target.closest('#d3info,#d3l span'))return;v.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);down=[e.clientX,e.clientY]});
-v.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const pr=ptr.get(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);
- if(ptr.size===1){const dx=e.clientX-pr[0],dy=e.clientY-pr[1];if(Math.abs(dx)+Math.abs(dy)>0&&follow&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>6){follow=false;$('d3Follow').setAttribute('aria-pressed','false')}dth-=dx*.008;dph=Math.min(1.45,Math.max(.03,dph+dy*.006));cth=dth;cph=dph}
- else if(ptr.size===2){const[p1,p2]=[...ptr.values()],d=Math.hypot(p1[0]-p2[0],p1[1]-p2[1]);if(pinch)dd=Math.min(30,Math.max(2,dd*pinch/d));pinch=d}});
-const rc=new T.Raycaster(),mv=new T.Vector2();
-const up=e=>{if(ptr.has(e.pointerId)&&down&&ptr.size===1&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const r=v.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(mv,cam);const h=rc.intersectObjects(clickable)[0];if(h&&h.object.userData.act)h.object.userData.act()}ptr.delete(e.pointerId);if(ptr.size<2)pinch=0};
-v.addEventListener('pointerup',up);v.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);pinch=0});
-v.addEventListener('wheel',e=>{e.preventDefault();dd=Math.min(30,Math.max(2,dd*(1+e.deltaY*.001)))},{passive:false});
-function resize(){const w=v.clientWidth,h=v.clientHeight;if(!w)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}new ResizeObserver(resize).observe(v);resize();
-function autoView(Q){if(!Q.K0)return'all';if(Q.T1)return'tank';if(Q.K9)return'tank';if(!Q.M0)return'tank';if(Q.K4)return'run';if(Q.M1)return'wash';if(Q.K6)return'dry';return'panel'}
-// HUD
-const hud=$('d3hud');hud.innerHTML='<div><span>מפלס מיכל</span><b id="d3a"></b><i><em id="d3ab"></em></i></div><div><span>מיכל שטיפה</span><b id="d3b"></b><i><em class="h" id="d3bb"></em></i></div><div><span>בוסטר</span><b id="d3c2"></b><i><em class="h" id="d3cb"></em></i></div><div><span>הספק פעיל עכשיו</span><b id="d3d"></b><i><em class="h" id="d3db"></em></i></div><div style="margin:0"><span>סלים / ייבוש</span><b id="d3e"></b></div>';
+$('d3Reset').addEventListener('click',()=>{const r=$('ldReset');if(r)r.click();free()});
+$('d3Auto').addEventListener('click',()=>{const a=$('ldAuto');if(a){a.click();free()}});
+// --- pictures
+const im={},blob=[],bmp=[],busy=new Set();let started=false,left=0,total=1,ready=false,vis=false;
+let wk=null;const wait=new Map();let wid=0;
+try{if(self.OffscreenCanvas&&self.createImageBitmap){wk=new Worker(URL.createObjectURL(new Blob(['onmessage=async e=>{const[i,b]=e.data;try{const m=await createImageBitmap(b);postMessage([i,m],[m])}catch(_){postMessage([i,null])}}'],{type:'text/javascript'})));
+ wk.onmessage=e=>{const[i,m]=e.data,f=wait.get(i);wait.delete(i);f&&f(m)};wk.onerror=()=>{wk=null;const w=[...wait.values()];wait.clear();w.forEach(f=>f(null))}}}catch(e){wk=null}
+const decode=async b=>{let m=null;if(wk)m=await new Promise(f=>{const i=++wid;wait.set(i,f);wk.postMessage([i,b])});if(m)return m;if(self.createImageBitmap)try{return await createImageBitmap(b)}catch(e){}
+ const g=new Image(),u=URL.createObjectURL(b);g.src=u;try{await g.decode();return g}catch(e){return null}finally{URL.revokeObjectURL(u)}};
+const get=async n=>{for(let k=0;k<3;k++)try{const r=await fetch('img/dw/'+(PH?'m':'d')+'-'+n+'.webp');if(r.ok)return await r.blob()}catch(e){await new Promise(f=>setTimeout(f,500))}return null};
+const DB=['bg','cover','tank','boost','wash','rinse','fill','dry','clean'];
+async function load(){if(started)return;
+ const ov=document.querySelector('#intro .rvid');if(ov&&!(ov.ended||(ov.duration&&ov.buffered.length&&ov.buffered.end(ov.buffered.length-1)>=ov.duration-.5))){setTimeout(()=>{if(v.offsetParent)load()},600);return}   // the opening film goes first
+ started=true;const q=[...DB,...Array.from({length:NS},(_,i)=>'b'+String((i+Math.floor(phase()*NS))%NS).padStart(2,'0'))];left=total=q.length;
+ const one=async n=>{const b=await get(n);if(b){if(/^b\d/.test(n)){blob[+n.slice(1)]=b;pump()}else im[n]=await decode(b)}left--;wake=2};
+ if(q[0]==='bg'){await one(q.shift());if(!im.bg){msgEl.textContent='לא הצלחתי לטעון את ההדמיה. נסה לרענן את הדף.';started=false;return}ready=true;msgEl.hidden=true}
+ const next=async()=>{while(q.length)await one(q.shift())};for(let k=0;k<4;k++)next()}
+const WIN=PH?2:3;
+function pump(){if(!vis)return;const c=Math.floor(phase()*NB/PER),run=L()&&L().Q.K4;
+ const dist=i=>{const d=(i-c+NS)%NS;return d<=WIN?d:(NS-d<=1?NS-d+.5:99)};
+ for(let i=0;i<NS;i++)if(bmp[i]&&dist(i)>90&&(i-c+NS)%NS!==WIN+1){bmp[i].close&&bmp[i].close();bmp[i]=null}
+ while(busy.size<2){let b=-1,bs=run?90:2.1;for(let i=0;i<NS;i++)if(blob[i]&&!bmp[i]&&!busy.has(i)&&dist(i)<bs){bs=dist(i);b=i}if(b<0)return;busy.add(b);decode(blob[b]).then(m=>{busy.delete(b);if(m){bmp[b]=m;wake=2}else blob[b]=null;pump()})}}
+// the rack stands in front of B6 exactly while the ladder has B6 on
+const P0=(G.eye-.25+1)%1;function phase(){const l=L();return((P0+((l&&l.dish)||0)/3)%1+1)%1}
+// --- camera: a window on the picture
+const st={W:1,H:1},cam={x:1440,y:640,w:2300},to={x:1440,y:640,w:2300};
+const VW={off:PH?[1400,690,2060]:[1350,720,2700],all:PH?[1420,690,2060]:[1350,720,2700],tank:[1180,900,980],wash:[1215,790,1150],rinse:[1640,790,900],dry:[2030,600,1000],panel:[770,640,860],fill:[1040,860,1130],clean:[1600,800,1500]};
+let view='',hold=false,viewT=0,wake=2;
+function fit(x,y,w){const a=st.W/st.H;w=Math.min(w,G.w,G.h*a);const h=w/a;return[Math.min(G.w-w/2,Math.max(w/2,x)),Math.min(G.h-h/2,Math.max(h/2,y)),w]}
+function go(x,y,w){const a=st.W/st.H;if(a<1.9&&w<1300)w*=.80+.2*a/1.9;[to.x,to.y,to.w]=fit(x,y,w);wake=2}
+function setView(k){view=k;go(...VW[k])}
+function free(){hold=false;viewT=0;view='';info.hidden=true;$('d3back').hidden=true;wake=2}
+function zoom(x,y,w){hold=true;view='';$('d3back').hidden=false;go(x,y,w)}
+$('d3back').addEventListener('click',free);
+function auto(Q,lv){if(!Q.K0)return lv<1?'off':'all';if(Q.T1)return'fill';if(Q.K9)return'clean';if(Q.Y1&&lv<90&&!Q.M0)return'fill';if(!Q.M0)return'tank';if(Q.K4)return'all';if(Q.M1)return'wash';if(Q.T0)return'dry';return'panel'}
+function resize(){const w=v.clientWidth,h=v.clientHeight;if(!w||!h)return;const d=Math.min(PH?2.5:1.5,devicePixelRatio||1);st.W=w;st.H=h;cv.width=Math.round(w*d);cv.height=Math.round(h*d);if(view)setView(view);else go(to.x,to.y,to.w);[cam.x,cam.y,cam.w]=fit(cam.x,cam.y,cam.w);wake=2}
+new ResizeObserver(resize).observe(v);
+// --- labels
+const P=[['K0','לוח הפעלה','10.00',-14],['Y1','מילוי Y1','10.01',-4],['K2','חימום E1, E2','10.02',0],['K3','בוסטר E3','10.03',60],['K5','משאבה M1','10.06',58],['K4','מסוע M5','10.05',-10],['Y2','שטיפה סופית Y2','10.07',-8],['K6','ייבוש M6, M7, E4','10.08',-6],['K8','אוורור','10.09',-6],['K8b','סינון וסחרור','10.09',120],['K9','ניקוי M9','10.10',-4],['B1','B1 מפלס','0.02',0],['B2','B2 מלא','0.03',0],['B3','B3 60°C','0.04',0],['B4','B4 85°C','0.05',30],['B5','B5 גבול','0.07',-10],['B6','B6 כלים','0.08',-14],['S4','S4 וילון','0.11',0]];
+let showLab=true;$('d3Lab').addEventListener('click',()=>{showLab=!showLab;lab.hidden=!showLab;$('d3Lab').setAttribute('aria-pressed',!showLab);$('d3Lab').textContent=showLab?'הסתר תוויות':'הצג תוויות';lt=0;wake=2});
+const SEN={B1:1,B2:1,B3:1,B4:1};
+lab.innerHTML=P.map(p=>`<span data-p="${p[0]}">${p[1]}<b>${p[2]}</b></span>`).join('');const lel=[...lab.children];
+const CL={K0:760,K4:900,K6:1000,K8:900,S4:1150,K2:980,K5:900};
+function show(id){const key=id==='K8b'?'K8':id,d=INFO[key];if(!d)return;info.hidden=false;info.innerHTML=`<button aria-label="סגור">✕</button><b>${d.n}</b><span class="a">${d.a}</span> · ${d.r}${d.c?`<span class="c">${d.c}</span>`:''}<p>${d.t}</p>`;info.querySelector('button').onclick=()=>{info.hidden=true};const p=PT[id];zoom(p[0]-(PH?0:90),p[1],CL[id]||820)}
+lel.forEach((el,i)=>el.addEventListener('click',e=>{e.stopPropagation();show(P[i][0])}));
+// --- touch and mouse: a tap goes closer to the part, a drag moves sideways
+const scr=()=>st.W/cam.w,px=(x,y)=>[cam.x+(x-st.W/2)/scr(),cam.y+(y-st.H/2)/scr()];let dn=null;
+const HIT=[['K0',480,480,925,620],['K8',690,380,840,480],['Y1',560,1000,905,1170],['K2',930,860,1490,1060],['K5',990,1060,1470,1190],['S4',925,480,1500,560],['K5',925,560,1500,860],['B6',1600,730,1670,860],['Y2',1500,540,1830,860],['Y2',1700,860,1830,970],['K3',1540,860,1740,1180],['K6',1830,300,2300,860],['K8b',1830,870,2060,1180],['K9',2060,870,2240,1010],['K8b',2060,1010,2240,1180],['K4',2440,820,2640,1060],['B5',2640,760,2720,830],['S4',0,650,545,1000]];
+v.addEventListener('pointerdown',e=>{if(e.target.closest('#d3info,#d3l span,button'))return;dn={x:e.clientX,y:e.clientY,cx:to.x,id:e.pointerId,m:0}});
+v.addEventListener('pointermove',e=>{if(!dn||e.pointerId!==dn.id)return;const dx=e.clientX-dn.x;if(!dn.m&&Math.abs(dx)>8){dn.m=1;try{v.setPointerCapture(e.pointerId)}catch(_){}hold=true;view='';$('d3back').hidden=false}if(dn.m){[to.x,to.y,to.w]=fit(dn.cx-dx/scr(),to.y,to.w);cam.x=to.x;wake=2}});
+v.addEventListener('pointercancel',()=>{dn=null});
+v.addEventListener('pointerup',e=>{const d=dn;dn=null;if(!d||d.m||Math.abs(e.clientY-d.y)>10)return;const r=v.getBoundingClientRect(),[x,y]=px(e.clientX-r.left,e.clientY-r.top);
+ const R=Math.max(16,(e.pointerType==='touch'?20:10)/scr());if(cam.w<1300)for(const k of['S1','S2','S5','S3','S0']){const p=PT['b'+k];if(Math.hypot(p[0]-x,p[1]-y)<Math.min(R,k==='S0'?30:18)+(k==='S0'?12:0)){k==='S3'?tog('S3'):press(k);return}}
+ const h=HIT.find(a=>x>=a[1]&&y>=a[2]&&x<=a[3]&&y<=a[4]);if(h)show(h[0])});
+// --- readouts
+const hud=$('d3hud');hud.innerHTML='<div><span>מפלס מיכל</span><b id="d3a"></b><i><em id="d3ab"></em></i></div><div><span>מיכל שטיפה</span><b id="d3b"></b><i><em class="h" id="d3bb"></em></i></div><div><span>בוסטר</span><b id="d3c2"></b><i><em class="h" id="d3cb"></em></i></div><div><span>הספק פעיל עכשיו</span><b id="d3d"></b><i><em class="h" id="d3db"></em></i></div><div><span>סלים / ייבוש</span><b id="d3e"></b></div>';
 const LOADKW={K0:2.6,Y1:.72,K2:34,K3:8.5,K5:3.5,K4:2.6,K6:6.24,K8:1.75,K9:.5};
-ren.shadowMap.autoUpdate=false;let shN=0,gap=16,slowT=0,idleT=0,sig='',busyT=0;v.addEventListener('pointerdown',()=>busyT=1);v.addEventListener('wheel',()=>busyT=1,{passive:true});
-let last=performance.now(),s=0,beltV=0,hk=0,bk=0,ek=0,ht=0;const tmpV=new T.Vector3(),tc=new T.Color();
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!vis||!v.offsetParent)return;const ld=L();if(!ld)return;const Q=ld.Q,IN=ld.IN;
- // a machine at rest looks the same in every frame: draw it only when something moves or changes
- const g0=Object.values(Q).join('')+Object.values(IN).join('')+skin+showLab+v.clientWidth+v.clientHeight;if(g0!==sig){sig=g0;busyT=5}
- const run=Q.K5||Q.K4||Q.K9||Q.Y1||Q.Y2||Q.K6||Q.K8||Q.H3||Q.H4||Q.K0||ptr.size||follow||beltV>.002||Math.abs(dd-cd)+Math.abs(dth-cth)+Math.abs(dph-cph)+ct.distanceTo(dt_)>.004;busyT=run?1.5:busyT-dt;idleT+=dt;if(busyT<=0&&idleT<1)return;idleT=0;
- // a computer that cannot keep up gets a slightly softer model instead of a jerky one
- if(busyT>0&&dt<.05){gap+=(dt*1000-gap)*.04}else if(busyT>0)gap+=(50-gap)*.04;if(gap>24&&pr>1&&(slowT+=dt)>1.2){slowT=0;gap=16;pr=Math.max(1,pr-.25);ren.setPixelRatio(pr);resize()}
- if(shN++%(gap>20?4:2)===0)ren.shadowMap.needsUpdate=true;const lv=ld.lv||0,t1=ld.t1||20,t2=ld.t2||20;
- spin.forEach(sp=>{const tg=sp.on()?sp.w:0;sp.cur+=(tg-sp.cur)*Math.min(1,dt*1.6);sp.rot.rotation.z+=sp.cur*dt});
- beltV+=((Q.K4?.55:0)-beltV)*Math.min(1,dt*3);s+=beltV*dt;
- links.forEach(o=>{o.position.x=-6+(((o.userData.j*.25+s)%12)+12)%12});
- racks.forEach(r=>{const x=-6+(((r.i*2+s)%12)+12)%12;if(x<r.px-1)r.cl=0;r.px=x;r.g.position.x=x;r.g.visible=x>-5.95&&x<5.75;if(Q.K5&&x>-4&&x<-.6)r.cl=Math.min(1,r.cl+dt*.45);if(Q.Y2&&x>-.6&&x<1.1)r.cl=Math.min(1,r.cl+dt*.3);r.pm.color.copy(dirty).lerp(clean,r.cl)});
- curt.forEach(c=>{let d=9;racks.forEach(r=>{if(r.g.visible)d=Math.min(d,Math.abs(r.px-c.cx))});const tg=d<.6?(.6-d)/.6*.8:0;c.ang+=(tg-c.ang)*Math.min(1,dt*6);c.st.forEach((st,k)=>{st.rotation.z=c.ang*(.85+.15*Math.sin(k*1.7+now*.004))});if(c.ci===0){c.lift+=((IN.S4?0:1)-c.lift)*Math.min(1,dt*3);c.grp.position.y=1.88+c.lift*.55}});
- water.scale.y=Math.max(.001,.68*lv/100);const wk=Math.min(1,Math.max(0,(t1-20)/45));wm.color.setRGB(.18+.17*wk,.5+.28*wk,.82+.03*wk);
- hk+=((Q.K2?1:0)-hk)*Math.min(1,dt*1.2);heatM.emissive.setRGB(hk*.95,hk*.28,0);tl.intensity=hk*1.8;
- bk+=((Q.K3?1:0)-bk)*Math.min(1,dt*1.2);boostM.emissive.setRGB(bk*.95,bk*.3,0);bl.intensity=bk*1.6;const bt=Math.min(1,Math.max(0,(t2-20)/70));bsM.color.setRGB(.72+.25*bt,.77-.15*bt,.81-.35*bt);
- ek+=((Q.K6?1:0)-ek)*Math.min(1,dt*1.5);e4M.emissive.setRGB(ek*.9,ek*.3,0);
- const g=(m,on,c)=>m.emissive.setHex(on?c:0);g(b1M,IN.B1,0x1fa060);g(b2M,IN.B2,0x1fa060);g(b3M,IN.B3,0x1fa060);g(b4M,IN.B4,0x1fa060);g(b5M,!IN.B5,0xcc2233);g(b6M,IN.B6,0x1fa060);g(y1M,Q.Y1,0x1fa060);g(y2M,Q.Y2,0x1fa060);
- beamM.color.setHex(IN.B6?0x39e6a0:0xff5266);beamM.opacity=IN.B6?.95:.25;
- const blink=(now%800)<400;const lon=[Q.K0,Q.H2,Q.H3&&blink,Q.H4&&blink];lampM.forEach((m,i)=>{m.color.setHex(lon[i]?lampBase[i]:0x26303a)});
- estop.position.z=IN.S0?1.135:1.115;
- g(stk[0],Q.K0&&!Q.H3,0x22c55e);g(stk[1],Q.H4&&blink,0xffb020);g(stk[2],Q.H3&&blink,0xff3344);
- if(Q.K5)WX.forEach(x=>{emit(70,dt,()=>wash.sp(x+rn(-.03,.03),2.14,NZ[R()*5|0],rn(-.6,.6),rn(-4.5,-3),rn(-.6,.6),.42));emit(55,dt,()=>wash.sp(x+rn(-.03,.03),.94,NZ[R()*5|0],rn(-.5,.5),rn(2.6,3.6),rn(-.5,.5),.38))});
- if(Q.K9)emit(90,dt,()=>wash.sp(-3.3,.62,.6,rn(-1,1),rn(-.3,.4),rn(-1.6,-.8),.45));
- if(Q.Y2){emit(130,dt,()=>rinse.sp(.25+rn(-.03,.03),2.14,rn(-.55,.55),rn(-.4,.4),rn(-4,-3),0,.35));emit(100,dt,()=>rinse.sp(.25,.94,rn(-.55,.55),rn(-.3,.3),rn(2.6,3.4),0,.35))}
- if(Q.Y1)emit(90,dt,()=>fill.sp(-3.6+rn(-.02,.02),.82,-.66,rn(-.15,.15),-.6,rn(-.1,.1),Math.max(.05,.3-.68*lv/100*.4)));
- if(Q.K6)emit(80,dt,()=>air.sp(rn(1.4,3.7),2.28,rn(-.55,.55),rn(-.2,.2),rn(-2,-1.3),rn(-.2,.2),.75));
- if(Q.K8&&t1>35)emit((t1-30)*.5,dt,()=>steam.sp(-3.5+rn(-.1,.1),3.32,rn(-.1,.1),rn(-.15,.15),rn(.5,.9),rn(-.15,.15),2.6));
- [wash,rinse,fill,air,steam].forEach(e=>e.step(dt));
- if(follow){viewT-=dt;const av=autoView(Q);if(av!==view&&viewT<=0){setView(av);viewT=3}}
- const k=Math.min(1,dt*2.2);ct.lerp(dt_,k);cd+=(dd-cd)*k;cth+=(dth-cth)*k;cph+=(dph-cph)*k;
- cam.position.set(ct.x+Math.sin(cth)*Math.cos(cph)*cd,ct.y+Math.sin(cph)*cd,ct.z+Math.cos(cth)*Math.cos(cph)*cd);cam.lookAt(ct);
- ren.render(scene,cam);
- if(showLab){const w=v.clientWidth,h=v.clientHeight;P.forEach((p,i)=>{tmpV.copy(anc[i]).project(cam);const el=lel[i];if(tmpV.z>1||Math.abs(tmpV.x)>1.1||Math.abs(tmpV.y)>1.1){el.style.display='none';return}el.style.display='';el.style.left=((tmpV.x+1)/2*w)+'px';el.style.top=((1-tmpV.y)/2*h)+'px';const id=p[0];const on=id[0]==='B'?(id==='B5'?0:IN[id]):id==='S4'?0:Q[id];el.classList.toggle('on',!!on);el.classList.toggle('bad',(id==='B5'&&!IN.B5)||(id==='S4'&&!IN.S4)||(id==='K0'&&!!Q.H3))})}
- ht-=dt;if(ht<=0){ht=.15;if(ld.ui)ld.ui();
-  $('d3a').textContent=lv.toFixed(0)+'%';$('d3ab').style.width=lv+'%';$('d3b').textContent=t1.toFixed(0)+'°C';$('d3bb').style.width=Math.min(100,(t1-20)/45*100)+'%';$('d3c2').textContent=t2.toFixed(0)+'°C';$('d3cb').style.width=Math.min(100,(t2-20)/70*100)+'%';
-  let kw=0;for(const kk in LOADKW)if(Q[kk])kw+=LOADKW[kk];$('d3d').textContent=kw.toFixed(1)+' kW';$('d3db').style.width=Math.min(100,kw/60.41*100)+'%';$('d3e').textContent=(ld.TM.C3.acc)+'/30 · '+Math.ceil(ld.TM.T0.acc)+' s';
-  document.querySelectorAll('#d3io button').forEach(b=>{const o=b.dataset.o;b.classList.toggle('on',!!Q[o]&&o!=='H3');b.classList.toggle('bad',o==='H3'&&!!Q.H3)});
-  document.querySelectorAll('#d3ctl [data-sw]').forEach(b=>b.setAttribute('aria-pressed',!!IN[b.dataset.sw]));
-  const a=$('ldAuto');$('d3Auto').setAttribute('aria-pressed',!!(a&&a.textContent.includes('⏸')));$('d3Auto').lastChild.textContent=a&&a.textContent.includes('⏸')?'⏸ עצור הדגמה':'▶ הדגמה אוטומטית';
-  const m=$('ldMsg');if(m)$('d3say').textContent=m.textContent}}
-scene.traverse(o=>{if(o.isMesh&&o!==fl&&o!==bw&&!(o.material&&o.material.transparent)){o.castShadow=true;o.receiveShadow=true}});
-setView('all');requestAnimationFrame(loop)}
-})();
+// --- drawing. All positions are in the full picture (2880 x 1440); Z scales to the size of the loaded files
+const e={heat:0,bst:0,dry:0,wash:0,rinse:0,fill:0,clean:0,cov:1,door:0,air:0,vent:0,wat:0};let last=0,jt=0,jf=[0,0,0,0],ft=0,ht=0,steam=[],sig='';
+const S=(m,w)=>m.width/w;
+function blit(m,sx,sy,sw,sh,dx,dy,k,a){if(a<=.004)return;cx.globalAlpha=Math.min(1,a);cx.drawImage(m,(sx+1)*k,(sy+1)*k,(sw-2)*k,(sh-2)*k,dx+1,dy+1,sw-2,sh-2)}
+function box(m,b,i,col,a,cut){if(!m)return;const w=b[2]-b[0],h=b[3]-(cut||b[1]),k=m.width/(w*col);blit(m,(i%col)*w,Math.floor(i/col)*h,w,h,b[0],cut||b[1],k,a)}
+function lamp(p,c,a,r){if(a<=.02)return;const g=cx.createRadialGradient(p[0],p[1],0,p[0],p[1],r*3.4);g.addColorStop(0,`rgba(${c},.95)`);g.addColorStop(.26,`rgba(${c},.8)`);g.addColorStop(.34,`rgba(${c},.34)`);g.addColorStop(1,`rgba(${c},0)`);cx.globalAlpha=a;cx.fillStyle=g;cx.fillRect(p[0]-r*4,p[1]-r*4,r*8,r*8);cx.globalAlpha=a*.85;cx.fillStyle='#fff';cx.beginPath();cx.arc(p[0],p[1],r*.45,0,7);cx.fill()}
+const puff=document.createElement('canvas');puff.width=puff.height=96;{const q=puff.getContext('2d'),g=q.createRadialGradient(48,48,0,48,48,48);g.addColorStop(0,'rgba(255,255,255,.5)');g.addColorStop(.5,'rgba(255,255,255,.18)');g.addColorStop(1,'rgba(255,255,255,0)');q.fillStyle=g;q.fillRect(0,0,96,96)}
+function draw(now,dt,Q,IN,lv,t1){const k=cv.width/cam.w;cx.setTransform(k,0,0,k,cv.width/2-cam.x*k,cv.height/2-cam.y*k);cx.imageSmoothingQuality='medium';cx.globalAlpha=1;
+ cx.drawImage(im.bg,0,0,G.w,G.h);
+ // belt and racks: two neighbouring pictures blended, so the movement is even at any screen rate
+ {const f=phase()*NB,a=Math.floor(f)%NB,r=f-Math.floor(f),bb=B.band,w=bb[2],h=bb[3]-bb[1],one=(i,al)=>{const m=bmp[Math.floor(i/PER)];if(!m)return false;blit(m,0,(i%PER)*h,w,h,0,bb[1],m.width/w,al);return true};
+  if(one(a,1)){held=a;if(r>.03)one((a+1)%NB,r)}else if(held>=0)one(held,1)}
+ // tank: water level, then the same picture with the elements on
+ if(im.tank){const f=Math.min(G.nl,lv/100*G.nl),a=Math.min(G.nl-1,Math.floor(f)),r=f-a;if(lv>.05){box(im.tank,B.tank,a,4,1,CUT);box(im.tank,B.tank,a+1,4,r,CUT);if(e.heat>.01){const h=Math.max(3,Math.min(G.nl,f)),ha=Math.min(G.nl-1,Math.floor(h));box(im.tank,B.tank,10+ha,4,e.heat,CUT);box(im.tank,B.tank,11+ha,4,e.heat*(h-ha),CUT)}}}
+ // the water itself is clear, so its body and its surface get a light tint and a waterline
+ if(lv>.3){const T=G.tk,u=lv/100,m=(p,q)=>[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u],a=m(T.fl0,T.fl1),b=m(T.fr0,T.fr1),c=m(T.br0,T.br1),d=m(T.bl0,T.bl1),wv=(Q.K5||Q.Y1||Q.K9)&&!RM?2.2:.5,q=Math.min(1,Math.max(0,(t1-20)/45)),col=`${50+60*q|0},${150+20*q|0},${225-10*q|0}`;
+  const edge=(p,r,n,ph)=>{for(let i=0;i<=n;i++){const f=i/n;cx.lineTo(p[0]+(r[0]-p[0])*f,p[1]+(r[1]-p[1])*f+Math.sin(now*.006+f*19+ph)*wv+Math.sin(now*.0041+f*41)*wv*.5)}};
+  cx.globalAlpha=1;cx.beginPath();cx.moveTo(...T.fl0);edge(a,b,30,0);cx.lineTo(...T.fr0);cx.closePath();cx.fillStyle=`rgba(${col},.24)`;cx.fill();
+  cx.save();cx.beginPath();cx.moveTo(...T.fl0);cx.lineTo(T.fl1[0],880);cx.lineTo(T.fr1[0],880);cx.lineTo(...T.fr0);cx.clip();cx.beginPath();edge(a,b,30,0);cx.lineTo(...c);cx.lineTo(...d);cx.closePath();cx.fillStyle=`rgba(${190+40*q|0},232,250,.26)`;cx.fill();
+  cx.beginPath();edge(a,b,30,0);cx.strokeStyle='rgba(235,250,255,.85)';cx.lineWidth=2.6;cx.stroke();cx.restore()}
+ if(im.boost){box(im.boost,B.boost,0,2,e.wat,CUT);box(im.boost,B.boost,1,2,e.bst,CUT)}
+ if(im.dry&&e.dry>.01)box(im.dry,B.dry,jf[3],2,e.dry);
+ if(im.fill)box(im.fill,B.fill,jf[2]%5,5,e.fill);
+ if(im.wash)box(im.wash,B.wash,jf[0],4,e.wash);if(im.rinse)box(im.rinse,B.rinse,jf[1],4,e.rinse);if(im.clean)box(im.clean,B.clean,jf[2]%5,5,e.clean);
+ // warm air under the blowers
+ if(e.air>.02){cx.globalCompositeOperation='screen';for(const p of[PT.airA,PT.airB])for(let i=0;i<7;i++){const u=((now*.00055+i/7)%1),y=p[1]+u*215,w=26+u*70;cx.globalAlpha=e.air*.34*Math.sin(Math.PI*u);cx.filter='none';const g=cx.createRadialGradient(p[0],y,0,p[0],y,w);g.addColorStop(0,'rgba(255,170,96,.55)');g.addColorStop(1,'rgba(255,150,80,0)');cx.fillStyle=g;cx.save();cx.translate(Math.sin(now*.003+i*2.1)*7,0);cx.fillRect(p[0]-w,y-w,w*2,w*2);cx.restore()}cx.globalCompositeOperation='source-over'}
+ // doors: clear ones while the machine is open for view, they slide up when S4 is off; steel covers when it is switched off and empty
+ const w=B.cover[2]-B.cover[0],h=B.cover[3]-B.cover[1],up=(PT.door0[1]-PT.door1[1])*.98*e.door;if(im.cover){const m=im.cover,z=m.width/w;cx.globalAlpha=1;blit(m,0,0,w,h,B.cover[0],B.cover[1]-up,z,1-e.cov);blit(m,0,h,w,h,B.cover[0],B.cover[1],z,e.cov)}
+ // steam from the vent
+ for(const s of steam){const u=s.a/s.l;cx.globalAlpha=.5*Math.sin(Math.PI*Math.min(1,u*1.05))*(1-u*.5);const r=26+u*92;cx.drawImage(puff,s.x+Math.sin(s.a*1.3+s.s)*14*u-r,s.y-u*260-r,r*2,r*2)}
+ const bl=now%800<400,gr='70,255,150';lamp(PT.H1,gr,Q.K0?1:0,5.5);lamp(PT.H2,gr,Q.H2?1:0,5.5);lamp(PT.H3,'255,70,60',Q.H3&&bl?1:0,5.5);lamp(PT.H4,'255,190,60',Q.H4&&bl?1:0,5.5);if(e.cov<.5){lamp(PT.ledY2,gr,Q.Y2?1:0,3.2);lamp(PT.ledB6,IN.B6?gr:'255,70,60',Q.K0?1:0,2.6)}cx.globalAlpha=1}
+let held=-1;
+function labels(Q,IN){if(!showLab)return;const s=scr(),near=cam.w<1500,small=st.W<620;P.forEach((p,i)=>{const id=p[0],q=PT[id],el=lel[i],x=(q[0]-cam.x)*s+st.W/2,y=(q[1]+p[3]*(id==='K8b'||id==='K3'||id==='K5'?1:0)-cam.y)*s+st.H/2+(p[3]<0?p[3]*.5:0);
+  const on=id[0]==='B'?(id==='B5'?0:IN[id]):id==='S4'?0:Q[id==='K8b'?'K8':id],bad=(id==='B5'&&!IN.B5)||(id==='S4'&&!IN.S4)||(id==='K0'&&!!Q.H3);
+  const hide=x<-20||x>st.W+20||y<14||y>st.H+8||e.cov>.5&&!/^(K0|K4|K8|B5)$/.test(id)||SEN[id]&&!near||small&&!near&&!on&&!bad||small&&!near&&/^(K8b|B6|B5|S4)$/.test(id)&&!bad;
+  el.style.display=hide?'none':'';if(hide)return;el.style.transform=`translate(${Math.max(4,Math.min(st.W-el.offsetWidth-4,x-el.offsetWidth/2)).toFixed(1)}px,${(y-el.offsetHeight).toFixed(1)}px)`;el.classList.toggle('on',!!on);el.classList.toggle('bad',bad)});
+ // labels never cover each other: of two that meet, the working one stays
+ const seen=[];lel.map((el,i)=>[el,i]).filter(a=>a[0].style.display!=='none').sort((a,b)=>(b[0].classList.contains('bad')*2+b[0].classList.contains('on'))-(a[0].classList.contains('bad')*2+a[0].classList.contains('on'))).forEach(([el])=>{const r=el.getBoundingClientRect();if(seen.some(o=>r.left<o.right+2&&r.right>o.left-2&&r.top<o.bottom+1&&r.bottom>o.top-1))el.style.display='none';else seen.push(r)})}
+let lt=0;
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.06,(now-last)/1000);last=now;if(!vis||!ready||!v.offsetParent)return;const ld=L();if(!ld)return;const Q=ld.Q,IN=ld.IN,lv=ld.lv||0,t1=ld.t1||20,t2=ld.t2||20;
+ const g0=Object.values(Q).join('')+Object.values(IN).join('');if(g0!==sig){sig=g0;wake=Math.max(wake,2.5)}
+ if(!hold){viewT-=dt;const a=IN.S4?auto(Q,lv):lv<1&&!Q.K0?'off':'all';if(a!==view&&viewT<=0){setView(a);viewT=2.6}}
+ const mv=Math.abs(cam.x-to.x)+Math.abs(cam.y-to.y)+Math.abs(cam.w-to.w)>.6,run=Q.K0||Q.K4||Q.K5||Q.K6||Q.K9||Q.Y1||Q.H3||Q.H4||steam.length||mv;wake=run?Math.max(wake,.6):wake-dt;ht-=dt;if(ht<=0){ht=.15;read(ld,Q,IN,lv,t1,t2)}if(wake<=0)return;   // a machine at rest costs nothing
+ const s=RM?1:1-Math.exp(-dt*3.2);cam.x+=(to.x-cam.x)*s;cam.y+=(to.y-cam.y)*s;cam.w+=(to.w-cam.w)*s;if(!mv){cam.x=to.x;cam.y=to.y;cam.w=to.w}
+ const E=(k,t,r)=>{e[k]+=(t-e[k])*Math.min(1,dt*r);if(Math.abs(t-e[k])<.004)e[k]=t};E('heat',Q.K2?1:0,1.6);E('bst',Q.K3?1:0,1.6);E('dry',Q.K6?1:0,1.6);E('air',Q.K6?1:0,1.2);E('wash',Q.K5?1:0,7);E('rinse',Q.Y2?1:0,14);E('fill',Q.Y1?1:0,9);E('clean',Q.K9?1:0,7);E('wat',lv>4?1:0,2);E('cov',!Q.K0&&lv<1?1:0,2.6);E('door',IN.S4?0:1,3.2);
+ jt+=dt;if(jt>.05){jt=0;const n=(m,o)=>(o+1+Math.floor(Math.random()*(m-1)))%m;jf[0]=n(8,jf[0]);jf[1]=n(8,jf[1]);jf[2]=n(5,jf[2]%5);jf[3]=(jf[3]+1)%4}
+ if(Q.K8&&t1>32&&!RM){ft-=dt;if(ft<=0){ft=.22;steam.push({x:PT.vent[0]+(Math.random()-.5)*40,y:PT.vent[1],a:0,l:3+Math.random(),s:Math.random()*6})}}steam=steam.filter(s=>(s.a+=dt)<s.l);
+ pump();draw(now,dt,Q,IN,lv,t1);lt-=dt;if(mv||lt<=0){lt=.2;labels(Q,IN)}}
+function read(ld,Q,IN,lv,t1,t2){if(ld.ui)ld.ui();$('d3a').textContent=lv.toFixed(0)+'%';$('d3ab').style.width=lv+'%';$('d3b').textContent=t1.toFixed(0)+'°C';$('d3bb').style.width=Math.min(100,(t1-20)/45*100)+'%';$('d3c2').textContent=t2.toFixed(0)+'°C';$('d3cb').style.width=Math.min(100,(t2-20)/70*100)+'%';
+ let kw=0;for(const k in LOADKW)if(Q[k])kw+=LOADKW[k];$('d3d').textContent=kw.toFixed(1)+' kW';$('d3db').style.width=Math.min(100,kw/60.41*100)+'%';$('d3e').textContent=ld.TM.C3.acc+'/30 · '+Math.ceil(ld.TM.T0.acc)+' s';
+ document.querySelectorAll('#d3ctl [data-sw]').forEach(b=>b.setAttribute('aria-pressed',!!IN[b.dataset.sw]));
+ const a=$('ldAuto'),on=!!(a&&a.textContent.includes('⏸'));$('d3Auto').setAttribute('aria-pressed',on);$('d3Auto').lastChild.textContent=on?'⏸ עצור הדגמה':'▶ הדגמה אוטומטית';const m=$('ldMsg');if(m)$('d3say').textContent=m.textContent}
+new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis){wake=2;pump()}}).observe(v);
+const lio=new IntersectionObserver(es=>{if(!es[es.length-1].isIntersecting)return;lio.disconnect();(function t(){if(document.getElementById('intro')&&!document.querySelector('#intro .rvid'))setTimeout(t,400);else load()})()},{rootMargin:'900px'});lio.observe(v);
+resize();requestAnimationFrame(loop)})();
 </script>
   <div class="pager" data-prev="vdrop" data-next="book"></div>
  </div>
@@ -1955,7 +1859,7 @@ const CH=[
  {id:'transformer',n:5,t:'בחירת שנאי',d:'מ־828.8 קו״א מחושב לשנאי יבש של 1,250 קו״א.'},
  {id:'protection',n:6,t:'הגנות וכבלים',d:'מאמ״תים, מפסקי מנוע, כבלי הזנה ולוח ראשי.'},
  {id:'vdrop',n:7,t:'מפלי מתח',d:'מהשנאי ועד הצרכן האחרון: בדיקה שמפל המתח נשאר מתחת ל־3%.'},
- {id:'control',n:8,t:'פיקוד מדיח כלים',d:'דיאגרמת סולם לבקר המדיח, עם הדמיה חיה ומדיח תלת־ממדי שהסולם מפעיל.'}];
+ {id:'control',n:8,t:'פיקוד מדיח כלים',d:'דיאגרמת סולם לבקר המדיח, עם הדמיה חיה ומדיח מציאותי שהסולם מפעיל.'}];
 const EXTRA={model:'הדמיה תלת־ממדית',book:'חוברת הפרויקט'};
 const BD=[['A','לוח A',307.841,61.788],['B','לוח B',187.931,39.021],['C','לוח C',245.001,45.060],['cold','חדר קירור',11.241,6.140],['dish','מדיח כלים',60.410,11.700]];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -4263,7 +4167,7 @@ route();if(FX)FX.start();
   <li class="x-pi" style="--i:3">החימום נכנס רק מעל המפלס המזערי <b>B1</b>, הגנה מפני חימום יבש</li>
   <li class="x-pi" style="--i:4">המשאבה מקדימה את המסוע ב־<b>5 שניות</b> (TIM002)</li></ul></div>
   <div class="x-big"><div class="x-num x-pi" style="--i:3"><span>מיכל השטיפה</span><b>60°C</b></div><div class="x-num x-pi" style="--i:4"><span>שטיפה סופית</span><b>85°C</b></div><div class="x-num x-pi" style="--i:5"><span>סלים עד החלפת מים</span><b class="c">30</b></div></div>`,
-  notes:'לפתוח את הפרק באתר, ללחוץ על הדגמה אוטומטית ולהראות איך כל סליל שנדלק בסולם מפעיל את החלק שלו במדיח התלת־ממדי.'},
+  notes:'לפתוח את הפרק באתר, ללחוץ על הדגמה אוטומטית ולהראות איך כל סליל שנדלק בסולם מפעיל את החלק שלו במדיח.'},
  {cls:'one',ch:'home',html:`<div style="max-width:60em"><div class="x-k x-pi" style="--i:0">סיכום</div><h2 class="x-pi" style="--i:1">מערכת שלמה, מ־22 ק״ו ועד השקע</h2>
   <ul><li class="x-pi" style="--i:2">תאורה לפי התקן, מאומתת ב־Relux, כולל חירום וחוץ</li>
   <li class="x-pi" style="--i:3">812.4 kW מחולקים ללוחות A, B, C, CR1 ו־CR2</li>
@@ -4415,10 +4319,10 @@ function autostep(){if(stg===0&&at>1){pulse.S1=.5;stg=1}
  else if(stg===2&&Q.H4){stg=21;stt=at}else if(stg===21&&at-stt>12){pulse.S5=.5;stg=22;stt=at}else if(stg===22&&at-stt>16){IN.B5=0;stg=3;stt=at}else if(stg===3&&at-stt>2){IN.B5=1;stg=4;stt=at}
  else if(stg===4&&at-stt>10){IN.S3=1;stg=5;stt=at}else if(stg===5&&at-stt>8){IN.S3=0;auto=0;stg=0;$('ldAuto').textContent='▶ הדגמה אוטומטית'}}
 let last=performance.now(),vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(S);
-function loop(t){const real=Math.min(.1,(t-last)/1000),dt=real*(auto?4:1);last=t;
+function loop(t){const real=Math.min(.1,(t-last)/1000),dt=real*(auto?(Q.K4?2:4):1);last=t;
  for(const k in pulse){IN[k]=k==='S0'?0:1;pulse[k]-=real;if(pulse[k]<=0){delete pulse[k];IN[k]=k==='S0'?1:0;const b=document.querySelector(`#ldw [data-pb="${k}"]`);if(b)b.classList.remove('on')}}
  if(auto){at+=dt;autostep()}phys(dt);scan(dt,false);pt+=dt;const pn=vis&&pt>.08;scan(0,pn);if(pn){pt=0;ui()}requestAnimationFrame(loop)}
-scan(0,true);ui();requestAnimationFrame(loop);window.__ld={IN,Q,TM,ui,get lv(){return lv},get t1(){return t1},get t2(){return t2}}})();
+scan(0,true);ui();requestAnimationFrame(loop);window.__ld={IN,Q,TM,ui,get lv(){return lv},get t1(){return t1},get t2(){return t2},get dish(){return dish}}})();
 </script>
 <script>
 /* ===== lighting simulation: adds pre-computed layers of light, one per push button ===== */
