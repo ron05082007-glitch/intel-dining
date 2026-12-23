@@ -885,8 +885,6 @@ html.jr-land .jr-st.idle .jr-ctl{opacity:0;pointer-events:none}
  .can-scroll table tr.tot td:first-child{background:#132131}
 }
 @media(max-width:600px){
- /* capacitor cabinet drawing: bigger labels on a phone */
- #pfsA text{font-size:15px}#pfsA text[font-size="9"]{font-size:12px}#pfsA text[font-size="14"]{font-size:20px}#pfsA text[font-size="22"]{font-size:26px}#pfsA text[font-size="13"]{font-size:16px}#pfsA text[font-size="12"]{font-size:13px}
  /* power plan: circuit and board labels readable on a phone */
  .ippw .cc text,.ippw .bb text{font-size:64px;stroke-width:12px}
 }
@@ -1327,27 +1325,121 @@ body.chbg #fxBg{visibility:hidden}
 
 
   <h2 id="p-4b">סימולטור 24 שעות: הבקר והסוללה בפעולה</h2>
-  <p>כאן אפשר לראות יממה שלמה בחדר האוכל. העומס עולה בבוקר, מגיע לשיא בצהריים ויורד בלילה, כשרק הקירור עובד. בקר VarPlus Logic מודד את מקדם ההספק ומחבר או מנתק את שלוש דרגות הקבלים בעזרת המגענים. לחץ ▶ כדי להריץ את הזמן, גרור את השעון, או עבור למצב ידני והפעל את הדרגות בעצמך.</p>
+  <p>כאן אפשר לראות יממה שלמה בחדר האוכל, מתוך ארון הקבלים עצמו. הבקר ומסך הגלים נמצאים על הדלת, והציוד מאחוריה. בלילה עובד רק הקירור ו־cosφ יורד מתחת ליעד. הבקר סופר 30 שניות, מחבר דרגה, וגל הזרם מתקרב לגל המתח. לחץ ▶ כדי להריץ את הזמן או גרור את השעון. סביב כל מיתוג השעון מאט, כדי שאפשר יהיה לראות מה קורה. לחיצה על חלק בארון מקרבת אותו ומציגה הסבר.</p>
+<style>
+.pfsim{--lcd:#b9cdbb}
+.pfsScene{display:grid;grid-template-columns:minmax(0,1fr) 392px;height:clamp(560px,50vw,680px);background:#0a111c}
+.pfsV{position:relative;overflow:hidden;background:#5b6166;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+.pfsV canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pfsV [hidden],.pfsScene [hidden]{display:none!important}
+#pfsL,#pfsG{position:absolute;inset:0;pointer-events:none}#pfsL[hidden]{display:none}
+#pfsL button{position:absolute;left:0;top:0;pointer-events:auto;border:1px solid rgba(120,200,255,.5);background:rgba(8,14,24,.86);color:#fff;border-radius:7px;padding:3px 9px;font:600 13px/1.45 Heebo,sans-serif;white-space:nowrap;cursor:pointer;will-change:transform}
+#pfsL button::after{content:"";position:absolute;inset:-9px -3px}
+#pfsL button.on{border-color:#39e6a0;color:#b9ffe0}
+#pfsL button:hover{background:#123250}
+.pfsGa{position:absolute;left:0;top:0;width:52px;padding:4px 5px 5px;border-radius:8px;background:rgba(8,14,24,.92);border:1px solid #ffc247;color:#fff;font:700 13px/1.25 var(--num,Heebo),sans-serif;text-align:center;direction:ltr;will-change:transform}
+.pfsGa i{display:block;position:relative;height:44px;margin:3px auto;width:16px;border-radius:4px;background:#1b2a3d;overflow:hidden}
+.pfsGa i em{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#ff5266,#ffc247)}
+.pfsGa i::after{content:"";position:absolute;left:0;right:0;bottom:8.83%;border-top:1.5px dashed #fff}
+.pfsGa small{display:block;font:500 11px/1.25 Heebo,sans-serif;color:#ffd98a;direction:rtl}
+.pfsGa.big{width:92px;font-size:20px}.pfsGa.big i{height:96px;width:26px}.pfsGa.big small{font-size:13px}
+.pfsSlow{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:10px;z-index:4;padding:6px 8px 6px 6px;padding-inline:14px 6px;border-radius:14px;background:rgba(8,14,24,.92);border:1px solid #ffc247;color:#fff}
+.pfsSlow b{display:block;font:700 14px/1.3 Heebo,sans-serif;color:#ffd98a}.pfsSlow small{display:block;font:500 13px/1.3 Heebo,sans-serif;font-variant-numeric:tabular-nums}
+.pfsSlow button{min-height:44px;padding:0 14px;border-radius:10px;border:0;background:#ffc247;color:#141005;font:700 14px Heebo,sans-serif;cursor:pointer}
+.pfsF{position:absolute;bottom:12px;z-index:3;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid rgba(60,200,255,.5);background:rgba(8,14,24,.9);color:#fff;font:600 14px Heebo,sans-serif;cursor:pointer}
+#pfsBack,#pfsDoor{right:12px}#pfsLab{left:12px}#pfsCb{display:none}
+.pfsInfo{position:absolute;z-index:3;right:12px;bottom:66px;width:min(330px,calc(100% - 24px));padding:12px 14px;border-radius:12px;background:rgba(8,14,24,.94);border:1px solid rgba(60,200,255,.4);color:#e9f3ff;font:400 14.5px/1.55 Heebo,sans-serif;cursor:auto}
+.pfsInfo b{display:block;font-size:16px;padding-inline-end:40px}.pfsInfo p{margin:4px 0 0;color:#d3e2f2}
+.pfsInfo button,.pfsP .x{position:absolute;left:4px;top:2px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:17px;cursor:pointer}
+.pfsLoad{position:absolute;inset:0;margin:auto;height:2em;text-align:center;color:#fff;max-width:none;pointer-events:none}.pfsLoad[hidden]{display:none}
+.pfsSide{display:flex;flex-direction:column;border-inline-start:1px solid var(--line)}
+.pfsP{position:relative;padding:12px 16px 14px;border-radius:0;outline:2px solid transparent;outline-offset:-4px;transition:outline-color .3s}
+.pfsP+.pfsP{border-top:1px solid var(--line);flex:1}
+.pfsP.hit{outline-color:#3cc8ff}
+.pfsP header{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.pfsP header b{font-size:16px;color:#fff}.pfsP header span{font-size:13px;color:var(--mut)}
+.pfsP .x{display:none}
+.pfsP canvas{display:block;width:100%;height:auto}
+#pfsMet{border-radius:8px;border:5px solid #1a2028}
+.pfsBez{background:linear-gradient(160deg,#343b42,#20262b);border:1px solid #454e56;border-radius:12px;padding:14px 18px 12px;box-shadow:inset 0 0 0 6px #181d21;direction:ltr}
+#pfsLcd{border-radius:5px;background:var(--lcd);max-width:300px;margin:0 auto}
+.pfsKeys{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:10px}
+.pfsKeys span{display:grid;gap:4px}
+.pfsKeys button{min-width:72px;height:46px;border-radius:10px;border:1px solid #59636c;background:linear-gradient(#454e57,#2a3137);color:#f1f5f8;font:700 15px Heebo,sans-serif;cursor:pointer;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.pfsKeys span button{height:44px;line-height:1}
+.pfsKeys button.dn,.pfsKeys button:active{background:#1f8f5a;border-color:#39e6a0}
+.pfsim .pfsSt{padding-top:0;border-top:0}
+.pfsim .tg.lock{border-color:#ffc247;color:#ffd98a}.pfsim .tg.lock i{background:#ffc247}
+.pfsim #pfsRst i{display:none}.pfsim .tg{white-space:nowrap}.pfsim .ctl2 input[type=range]{direction:ltr}
+.pfsim .msg{margin:0;max-width:none;min-height:3.9em}
+.pfsSay{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#pfsC{padding:6px 0}
+.pfsScene button:focus-visible,.pfsim .tg:focus-visible{outline:2px solid #3cc8ff;outline-offset:2px}
+@media(min-width:901px) and (max-width:1120px){.pfsScene{grid-template-columns:minmax(0,1fr) 330px}}
+@media(max-width:900px){
+ .pfsScene{display:block;position:relative;height:auto}
+ .pfsV{height:clamp(420px,132vw,740px);max-height:calc(100svh - 96px);min-height:440px}
+ #pfsL button{font-size:11.5px;padding:2px 6px}
+ .pfsSide{border:0}
+ #pfsCtl{display:none;position:absolute;z-index:5;inset:auto 8px 8px;padding:10px 12px 12px;background:rgba(8,14,24,.97);border:1px solid rgba(60,200,255,.5);border-radius:14px}
+ #pfsCtl.open{display:block}#pfsWav{border:0;padding:10px 12px 12px}#pfsWav .x{display:none}#pfsWav header{padding:0}
+ .pfsV{z-index:0}#pfsCtl{bottom:auto;top:var(--ctop,60px)}#pfsCb{display:block;top:8px;bottom:auto;left:8px}
+ .pfsP header{padding-left:40px;flex-wrap:wrap;gap:0 10px}.pfsP .x{display:block}
+ .pfsBez{padding:12px}#pfsLcd{max-width:250px}.pfsKeys{margin-top:8px}
+ .pfsInfo{right:8px;left:8px;width:auto;bottom:62px;font-size:14px}
+ .pfsF{bottom:8px;padding:0 12px;font-size:13px}#pfsBack{right:8px}#pfsLab{left:8px}
+ .pfsSlow{top:8px;right:8px;left:8px;justify-content:space-between}.pfsV.ov .pfsSlow{top:auto;bottom:60px}
+ .pfsim .ctl2 input[type=range]{min-width:0;flex:1 1 100%;order:9;min-height:44px}
+}
+@media(max-width:600px){.pfsim .msg{min-height:6.4em}.pfsim .ctl2{padding:10px;gap:7px}.pfsim .ctl2 .tg{flex:1 1 40%;justify-content:center;font-size:14px;padding:8px}.pfsim .clock{flex:1 1 40%}.pfsim .pfsSt{padding-top:0}.pfsim .pfsSt .tg{flex:1 1 28%}.pfsim #pfsAuto{flex:1 1 100%}}
+</style>
   <div class="pfsim" id="pfs">
-   <div class="scn">
-    <svg id="pfsA" viewBox="0 0 560 330" role="img" aria-label="ארון סוללת הקבלים והבקר"></svg>
-    <div class="pan"><svg id="pfsB" viewBox="0 0 380 330" role="img" aria-label="מד מקדם הספק ומשולש הספקים"></svg></div>
+   <div class="pfsScene" id="pfsScene">
+    <div class="pfsV" id="pfsV">
+     <canvas id="pfsCv" role="img" aria-label="ארון סוללת הקבלים. על הדלת בקר ומסך גלים, ובפנים מפסקים, מגענים ושלושה קבלים"></canvas>
+     <div id="pfsG" aria-hidden="true"></div>
+     <div id="pfsL"></div>
+     <div class="pfsSlow" id="pfsSlow" hidden><span><b id="pfsSlowA"></b><small id="pfsSlowB"></small></span><button type="button" id="pfsSkip">דלג</button></div>
+     <button type="button" class="pfsF" id="pfsBack" hidden>↩ חזרה לכל הארון</button>
+     <button type="button" class="pfsF" id="pfsDoor" hidden>פתח דלת</button>
+     <button type="button" class="pfsF" id="pfsCb" hidden>הבקר</button>
+     <button type="button" class="pfsF" id="pfsLab" aria-pressed="true">הסתר תוויות</button>
+     <div class="pfsInfo" id="pfsInfo" hidden></div>
+     <p class="pfsLoad" id="pfsLoad">טוען את הארון…</p>
+    </div>
+    <div class="pfsSide" id="pfsSide">
+     <section class="pfsP" id="pfsCtl" aria-label="הבקר בהגדלה">
+      <header><b>הבקר</b><span id="pfsHint">לחיצה ארוכה על OK עוברת לידני</span><button type="button" class="x" aria-label="סגור">✕</button></header>
+      <div class="pfsBez"><canvas id="pfsLcd" width="640" height="320" role="img" aria-label="צג הבקר"></canvas>
+       <div class="pfsKeys"><button type="button" data-k="esc" aria-label="ESC, חזרה">ESC</button><span><button type="button" data-k="up" aria-label="למעלה">▲</button><button type="button" data-k="down" aria-label="למטה">▼</button></span><button type="button" data-k="ok" aria-label="OK, אישור. לחיצה של 3 שניות עוברת למצב ידני">OK</button></div>
+      </div>
+     </section>
+     <section class="pfsP" id="pfsWav" aria-label="מסך הגלים בהגדלה">
+      <header><b>מתח וזרם</b><span>הקו המקווקו: הזרם בלי הסוללה</span><button type="button" class="x" aria-label="סגור">✕</button></header>
+      <canvas id="pfsMet" width="900" height="510" role="img" aria-label="גל המתח, גל הזרם, מקדם ההספק, זרם השנאי וההספק ההיגבי"></canvas>
+     </section>
+    </div>
    </div>
-   <svg id="pfsC" viewBox="0 0 940 170" role="img" aria-label="מקדם ההספק לאורך היממה"></svg>
    <div class="ctl2">
-    <button class="tg" id="pfsPlay" aria-pressed="false"><i></i>▶ הפעל</button>
-    <span class="clock" id="pfsClk">00:00</span>
+    <button class="tg" id="pfsPlay" aria-pressed="false"><i></i>▶ הפעל יממה</button>
+    <span class="clock" id="pfsClk">02:00</span>
     <input type="range" id="pfsT" min="0" max="1439" value="120" aria-label="שעה ביממה">
-    <button class="tg" id="pfsSpd" aria-pressed="false"><i></i>מהירות ×1</button>
+    <button class="tg" id="pfsSpd" aria-pressed="false"><i></i>מהירות ⁦×1⁩</button>
+    <button class="tg" id="pfsSlo" aria-pressed="true"><i></i>הילוך איטי ⁦×10⁩</button>
+    <button class="tg" id="pfsRst"><i></i>התחל מחדש</button>
+   </div>
+   <div class="ctl2 pfsSt">
     <button class="tg" id="pfsAuto" aria-pressed="true"><i></i>בקר אוטומטי</button>
     <button class="tg" id="pfsS1" aria-pressed="false"><i></i>דרגה 1</button>
     <button class="tg" id="pfsS2" aria-pressed="false"><i></i>דרגה 2</button>
     <button class="tg" id="pfsS3" aria-pressed="false"><i></i>דרגה 3</button>
    </div>
-   <div class="read" id="pfsR"></div>
    <p class="msg" id="pfsM"></p>
+   <div class="read" id="pfsR"></div>
+   <svg id="pfsC" viewBox="0 0 940 222" role="img" aria-label="מקדם ההספק והדרגות המחוברות לאורך היממה"></svg>
+   <p class="pfsSay" id="pfsSay" aria-live="polite"></p>
   </div>
   <p class="note">פרופיל העומס להמחשה: בלילה (22:00–06:00) פועל רק הקירור (P = 36.091 kW, Q = 22.778 kVAr), ובשיא הצהריים כל ההספק המחובר (P = 812.424 kW, Q = 163.709 kVAr). הבקר מחבר דרגה אחרי השהיה של כ־30 שניות ומנתק דרגה כשהיא כבר לא נחוצה, כדי למנוע קיזוז יתר.</p>
+  <p class="note">הארון המוצג הוא ארון כללי. מידות הבקר, המגענים והקבלים לקוחות מנתוני Schneider, וההשהיות מיועדות להמחשה.</p>
   <h2 id="p-5">הציוד שייבחר</h2>
   <div class="gal">
    <figure><img loading="lazy" decoding="async" src="img/capacitor.jpg" alt="קבל"><figcaption><b>קבלים:</b> 3 יחידות Schneider EasyCan BLRCS025A030B40, 2.5 קוור, 400 V, 50 Hz. זרם קו נקוב לדרגה: I<sub>c</sub> = 2500 / (√3 × 400) = 3.61 A</figcaption></figure>
@@ -2902,114 +2994,212 @@ function buildT3D(){
   const w=v.clientWidth,h=v.clientHeight;labels.forEach((l,i)=>{tmp.copy(l.p);if(i<3){tmp.z+=e*.85;tmp.y+=e*.2}else if(i<7){tmp.y+=e*.9;tmp.z-=e*.4}
    tmp.project(cam);const el=lel[i];if(tmp.z>1){el.style.display='none';return}el.style.display='';el.style.left=((tmp.x+1)/2*w)+'px';el.style.top=((1-tmp.y)/2*h)+'px'})}
  requestAnimationFrame(loop)}
-/* ===== 24h capacitor bank simulator ===== */
+/* ===== capacitor bank cabinet: 24 h simulator on one rendered scene =====
+   One canvas: base picture, a small layer per contactor and lamp (img/cap/, listed in LY), live LCD and wave screen warped into the picture.
+   The bank runs in steps of one second, so the result does not depend on the speed or on the slow motion. */
 let pfs=null;
 function initPFS(){if(pfs)return;pfs={};
- const A=$('#pfsA'),B=$('#pfsB'),C=$('#pfsC'),NS='http://www.w3.org/2000/svg';
- const Pn=36.091,Qn=22.778,Pd=812.424,Qd=163.709,STEP=2.5,TGT=.92;
- const prof=h=>{const bump=(c,w,a)=>a*Math.exp(-(((h-c)/w)**2));return Math.min(1,bump(8,1.1,.45)+bump(12.5,1.6,1)+bump(18.5,1.3,.6))*(h>=5.5&&h<=22?1:0)};
- const load=m=>{const f=prof(m/60);return[Pn+f*(Pd-Pn),Qn+f*(Qd-Qn),f]};
- const pf=(P,Q)=>P/Math.hypot(P,Q);
- let t=120,play=false,fast=false,auto=true,st=[0,0,0],timer=0,anim=0,hist=new Array(1440).fill(null),hist0=new Array(1440).fill(null);
- const el=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);(par||A).appendChild(e);return e};
- const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
- // ---- cabinet scene ----
- el('rect',{x:20,y:20,width:370,height:290,rx:10,fill:'#d9dde1',stroke:'#8b939b','stroke-width':2});
- el('rect',{x:34,y:34,width:342,height:262,rx:6,fill:'#eef1f3',stroke:'#b8c0c7'});
- el('text',{x:205,y:56,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#2b333b'}).textContent='ארון סוללת קבלים';
- // busbars
- ['#d6392b','#c98a00','#1f5fc4'].forEach((c,i)=>el('rect',{x:50,y:70+i*9,width:310,height:5,rx:2,fill:c}));
- const cans=[],ctc=[],leds=[],arcs=[];
- for(let i=0;i<3;i++){const x=70+i*105;
-  for(let j=0;j<3;j++)el('line',{x1:x+20+j*14,y1:72+j*9,x2:x+20+j*14,y2:112,stroke:'#555','stroke-width':2});
-  const fu=el('rect',{x:x+8,y:112,width:62,height:22,rx:3,fill:'#2b333b'});el('text',{x:x+39,y:127,'text-anchor':'middle','font-size':10,fill:'#fff'}).textContent='נתיכים';
-  const cc=el('rect',{x:x+6,y:142,width:66,height:44,rx:4,fill:'#3a4148',stroke:'#20262c'});ctc.push(cc);
-  el('text',{x:x+39,y:160,'text-anchor':'middle','font-size':9,fill:'#cfd6dc',direction:'ltr'}).textContent='LC1DFKP7';
-  const ld=el('circle',{cx:x+39,cy:174,r:5,fill:'#555'});leds.push(ld);
-  const can=el('rect',{x:x+14,y:198,width:50,height:82,rx:12,fill:'#c9d0d6',stroke:'#7d868e','stroke-width':2});cans.push(can);
-  el('text',{x:x+39,y:236,'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#2b333b'}).textContent='2.5';
-  el('text',{x:x+39,y:250,'text-anchor':'middle','font-size':10,fill:'#2b333b'}).textContent='kVAr';
-  el('text',{x:x+39,y:296,'text-anchor':'middle','font-size':11,fill:'#5b6670'}).textContent='דרגה '+(i+1);
-  const ar=el('path',{d:`M${x+39} 186 v12`,stroke:'#2f8cff','stroke-width':3,'stroke-dasharray':'3 4',opacity:0});arcs.push(ar)}
- // controller
- el('rect',{x:405,y:40,width:140,height:150,rx:10,fill:'#1d2329',stroke:'#0c1014'});
- el('text',{x:475,y:62,'text-anchor':'middle','font-size':12,fill:'#9fb0bf'}).textContent='VarPlus Logic';
- el('rect',{x:420,y:72,width:110,height:62,rx:4,fill:'#a8d8b0'});
- const lcd1=el('text',{x:475,y:100,'text-anchor':'middle','font-size':22,'font-weight':800,fill:'#14301b','font-family':'monospace',direction:'ltr'});
- const lcd2=el('text',{x:475,y:124,'text-anchor':'middle','font-size':13,fill:'#14301b','font-family':'monospace',direction:'ltr'});
- const cled=[0,1,2].map(i=>el('circle',{cx:445+i*30,cy:154,r:7,fill:'#444'}));
- el('text',{x:475,y:180,'text-anchor':'middle','font-size':10,fill:'#9fb0bf'}).textContent='יעד 0.92';
- // CT + feeder
- el('rect',{x:405,y:210,width:140,height:100,rx:10,fill:'none',stroke:'#b8c0c7','stroke-dasharray':'4 4'});
- el('text',{x:475,y:232,'text-anchor':'middle','font-size':12,fill:'#5b6670'}).textContent='שנאי זרם בכניסת לוח C';
- const flow=el('path',{d:'M420 270 H530',stroke:'#2f8cff','stroke-width':6,'stroke-dasharray':'2 10','stroke-linecap':'round'});
- const ldTxt=el('text',{x:475,y:298,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#2b333b',direction:'ltr'});
- // ---- gauge + triangle ----
- const g=(tag,at)=>el(tag,at,B);
- const cx=190,cy=150,R=118;
- const ang=p=>Math.PI*(1-(p-.7)/.3);   // 0.70 .. 1.00 across the half circle
- const arcP=(a0,a1,r)=>{const p0=[cx+r*Math.cos(a0),cy-r*Math.sin(a0)],p1=[cx+r*Math.cos(a1),cy-r*Math.sin(a1)];return`M${p0} A${r} ${r} 0 0 1 ${p1}`};
- g('path',{d:arcP(ang(.7),ang(.92),R),stroke:'#e5484d','stroke-width':16,fill:'none'});
- g('path',{d:arcP(ang(.92),ang(1),R),stroke:'#22a86a','stroke-width':16,fill:'none'});
- [.7,.8,.9,.92,1].forEach(v=>{const a=ang(v);g('text',{x:cx+(R+22)*Math.cos(a),y:cy-(R+22)*Math.sin(a)+4,'text-anchor':'middle','font-size':11,fill:css('--mut')||'#5b6670',direction:'ltr'}).textContent=v.toFixed(2)});
- const needle=g('line',{x1:cx,y1:cy,x2:cx,y2:cy-R+12,stroke:css('--ink')||'#141a21','stroke-width':4,'stroke-linecap':'round'});
- g('circle',{cx,cy,r:8,fill:css('--ink')||'#141a21'});
- const big=g('text',{x:cx,y:cy+40,'text-anchor':'middle','font-size':34,'font-weight':800,fill:css('--ink')||'#141a21',direction:'ltr'});
- g('text',{x:cx,y:cy+60,'text-anchor':'middle','font-size':12,fill:css('--mut')||'#5b6670'}).textContent='cosφ במדידה';
- // mini triangle
- const tri=g('path',{fill:'rgba(47,140,255,.12)',stroke:'#2f8cff','stroke-width':2});
- const triQc=g('line',{stroke:'#22a86a','stroke-width':4});
- const triL=g('text',{x:20,y:318,'font-size':12,fill:css('--mut')||'#5b6670',direction:'ltr'});
- // ---- 24h chart ----
- // phones: the same chart, drawn taller with bigger text so it stays readable at 340 px
- const NAR=innerWidth<640,FS=NAR?30:11,LW=NAR?2.6:1;if(NAR)C.setAttribute('viewBox','0 0 940 400');
- const c=(tag,at)=>el(tag,at,C);const X0=NAR?84:50,X1=920,Y0=NAR?60:20,Y1=NAR?330:140,yv=p=>Y1-(Math.max(.7,p)-.7)/.3*(Y1-Y0),xv=m=>X0+(X1-X0)*m/1440;
- c('rect',{x:X0,y:yv(1),width:X1-X0,height:yv(.92)-yv(1),fill:'rgba(34,168,106,.10)'});
- c('line',{x1:X0,x2:X1,y1:yv(.92),y2:yv(.92),stroke:'#22a86a','stroke-dasharray':'5 5','stroke-width':LW});
- c('text',{x:X0-6,y:yv(.92)+FS*.35,'text-anchor':'end','font-size':FS,fill:'#22a86a',direction:'ltr'}).textContent='0.92';
- for(let h=0;h<=24;h+=NAR?6:3)c('text',{x:xv(h*60)+(NAR&&h===24?14:0),y:Y1+FS*1.6,'text-anchor':NAR&&h===24?'end':'middle','font-size':FS,fill:css('--mut')||'#5b6670',direction:'ltr'}).textContent=String(h).padStart(2,'0')+':00';
- const l0=c('path',{fill:'none',stroke:'#e5484d','stroke-width':2*LW,'stroke-dasharray':NAR?'10 8':'4 3'}),l1=c('path',{fill:'none',stroke:'#2f8cff','stroke-width':2.5*LW});
- const cur=c('line',{y1:Y0,y2:Y1,stroke:css('--ink')||'#141a21','stroke-width':1.5*LW});
- c('text',{x:X1,y:NAR?32:14,'text-anchor':'end','font-size':FS,fill:'#2f8cff'}).textContent='── עם הסוללה';c('text',{x:X1-(NAR?300:120),y:NAR?32:14,'text-anchor':'end','font-size':FS,fill:'#e5484d'}).textContent='- - בלי הסוללה';
- // ---- logic ----
- function control(P,Q,dtMin){if(!auto)return;const on=st.reduce((a,b)=>a+b,0),Qn2=Q-on*STEP,p=pf(P,Qn2),Qt=P*Math.tan(Math.acos(TGT));
-  timer+=dtMin;if(timer<.5)return;
-  if(p<TGT&&on<3){st[st.indexOf(0)]=1;timer=0;anim=1}
-  else if(on>0&&(Qn2+STEP)<=Qt+.05){st[st.lastIndexOf(1)]=0;timer=0;anim=1}   // removing one step still keeps the target
-  else if(Qn2<0&&on>0){st[st.lastIndexOf(1)]=0;timer=0}}
- function draw(){const[P,Q,f]=load(t),on=st.reduce((a,b)=>a+b,0),Qc=on*STEP,Qnet=Q-Qc,p=pf(P,Qnet),p0=pf(P,Q),S=Math.hypot(P,Qnet),I=S*1000/(Math.sqrt(3)*400);
-  hist[t]=p;hist0[t]=p0;
-  const hh=String(Math.floor(t/60)).padStart(2,'0'),mm=String(t%60).padStart(2,'0');$('#pfsClk').textContent=hh+':'+mm;$('#pfsT').value=t;
-  st.forEach((v,i)=>{cans[i].setAttribute('fill',v?'#7fc4ff':'#c9d0d6');cans[i].setAttribute('stroke',v?'#1f6fd1':'#7d868e');leds[i].setAttribute('fill',v?'#3ddc84':'#555');cled[i].setAttribute('fill',v?'#3ddc84':'#444');
-   ctc[i].setAttribute('fill',v?'#2c5a3b':'#3a4148');arcs[i].setAttribute('opacity',v?1:0);$('#pfsS'+(i+1)).setAttribute('aria-pressed',!!v)});
-  lcd1.textContent=p.toFixed(3)+(Qnet<0?' C':' L');lcd2.textContent=`STEP ${st.map(v=>v?'■':'□').join('')}`;
-  ldTxt.textContent=`${P.toFixed(1)} kW · ${I.toFixed(0)} A`;flow.setAttribute('stroke-width',3+8*f);
-  const a=ang(Math.max(.7,Math.min(1,p)));needle.setAttribute('x2',cx+(R-12)*Math.cos(a));needle.setAttribute('y2',cy-(R-12)*Math.sin(a));
-  big.textContent=p.toFixed(4);big.setAttribute('fill',p>=TGT?'#22a86a':'#e5484d');
-  // triangle scaled to the current Q (night view zooms in)
-  const k=150/Math.max(P,Q*2.2),x0=30,y0=300;tri.setAttribute('d',`M${x0} ${y0} H${x0+P*k} V${y0-Q*k} Z`);
-  triQc.setAttribute('x1',x0+P*k+6);triQc.setAttribute('x2',x0+P*k+6);triQc.setAttribute('y1',y0-Q*k);triQc.setAttribute('y2',y0-Q*k+Qc*k);
-  triL.textContent=`P ${P.toFixed(1)} kW · Q ${Q.toFixed(1)} → ${Qnet.toFixed(1)} kVAr`;
-  let d0='',d1='';for(let m=0;m<1440;m+=4){if(hist0[m]!=null){d0+=(d0?'L':'M')+xv(m)+' '+yv(hist0[m])}if(hist[m]!=null){d1+=(d1?'L':'M')+xv(m)+' '+yv(hist[m])}}
-  l0.setAttribute('d',d0);l1.setAttribute('d',d1);cur.setAttribute('x1',xv(t));cur.setAttribute('x2',xv(t));
-  $('#pfsR').innerHTML=[[P.toFixed(1)+' kW','הספק פעיל'],[Q.toFixed(1)+' kVAr','היגבי של הצרכנים'],[Qc.toFixed(1)+' kVAr','קיזוז הסוללה'],[S.toFixed(1)+' kVA','הספק מדומה'],[p0.toFixed(3)+' → '+p.toFixed(3),'cosφ בלי / עם']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
-  const night=f<.02;
-  $('#pfsM').textContent=night?(p>=TGT?`לילה: רק הקירור עובד. בלי הסוללה cosφ היה ${p0.toFixed(3)}, מתחת לסף. ${on} דרגות מחוברות ומחזירות אותו מעל 0.92 ✓`:`לילה: רק הקירור עובד ו-cosφ ${p.toFixed(3)} מתחת ל-0.92. ${auto?'הבקר מחבר דרגות…':'חבר דרגות כדי לעבור את היעד.'}`)
-   :(on?`יום: המטבח פועל ו-cosφ גבוה ממילא. ${auto?'הבקר מנתק את הדרגות שכבר לא נחוצות.':'במצב ידני הדרגות נשארות מחוברות.'}`:`יום: המטבח פועל ו-cosφ ${p.toFixed(3)}, מעל היעד. הסוללה לא נדרשת.`)}
- let last=performance.now(),dm=0,seen=true,was='';new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting},{rootMargin:'100px'}).observe($('#pfs'));
- // ×1 = a simulated hour per second, ×5 = five hours per second, on every screen; redraws only while on screen and only when something changed
- function loop(now){requestAnimationFrame(loop);const dt=Math.min(.1,(now-last)/1000);last=now;if(!seen||document.hidden||!$('#pfs').offsetParent)return;
-  if(play){dm+=dt*(fast?300:60);for(;dm>=1;dm--){t=(t+1)%1440;const[P,Q]=load(t);control(P,Q,1)}}
-  const k=t+'|'+st.join()+'|'+auto;if(k===was)return;was=k;draw()}
- $('#pfsPlay').onclick=e=>{play=!play;e.currentTarget.setAttribute('aria-pressed',play);e.currentTarget.lastChild.textContent=play?'⏸ עצור':'▶ הפעל'};
- $('#pfsSpd').onclick=e=>{fast=!fast;e.currentTarget.setAttribute('aria-pressed',fast);e.currentTarget.lastChild.textContent=fast?'מהירות ×5':'מהירות ×1'};
- $('#pfsAuto').onclick=e=>{auto=!auto;e.currentTarget.setAttribute('aria-pressed',auto);e.currentTarget.lastChild.textContent=auto?'בקר אוטומטי':'מצב ידני'};
- [1,2,3].forEach(i=>$('#pfsS'+i).onclick=()=>{if(auto){auto=false;$('#pfsAuto').setAttribute('aria-pressed',false);$('#pfsAuto').lastChild.textContent='מצב ידני'}st[i-1]=st[i-1]?0:1});
- $('#pfsT').oninput=e=>{t=+e.target.value;if(auto){const[P,Q]=load(t);st=[0,0,0];for(let k=0;k<3;k++){timer=1;control(P,Q,1)}}};
- // initial: settle the controller at the start time
- {const[P,Q]=load(t);for(let k=0;k<3;k++){timer=1;control(P,Q,1)}}
- for(let m=0;m<1440;m+=4){const[P,Q]=load(m);hist0[m]=pf(P,Q)}
- requestAnimationFrame(loop)}
+const $=id=>document.getElementById(id),root=$('pfs'),v=$('pfsV'),cv=$('pfsCv'),cx=cv.getContext('2d',{alpha:false}),NS='http://www.w3.org/2000/svg';
+const G={"w":1440,"h":1080,"order":"tl tr br bl","lcd":[[0.43801,0.27062],[0.46655,0.27063],[0.46657,0.28949],[0.43805,0.28942]],"meter":[[0.55474,0.20618],[0.76634,0.20477],[0.76478,0.36651],[0.55443,0.36434]],"controller":[[0.41121,0.23121],[0.49021,0.23089],[0.49025,0.33962],[0.41155,0.33901]],"btn":{"esc":[0.43931,0.31009],"up":[0.45107,0.30451],"down":[0.45109,0.31579],"ok":[0.46287,0.3102]},"lamp":[[0.51084,0.23837],[0.51082,0.28542],[0.5108,0.33232]],"Q0":[0.47936,0.24224],"F4":[0.48057,0.36596],"X1":[0.48691,0.46563],"CT":[0.49574,0.66817],"bars":[0.67548,0.24007],"PE":[0.59815,0.77221],"step":[{"breaker":[[0.55742,0.29661],[0.58914,0.29671],[0.58891,0.36826],[0.55727,0.36792]],"contactor":[[0.55059,0.40208],[0.58484,0.40258],[0.58448,0.51792],[0.55038,0.51701]],"can":[[0.55318,0.576],[0.58492,0.57705],[0.58434,0.76409],[0.55282,0.76242]],"cap":[0.56984,0.60041]},{"breaker":[[0.63712,0.29686],[0.66939,0.29695],[0.66895,0.36911],[0.63677,0.36877]],"contactor":[[0.63127,0.40324],[0.66612,0.40374],[0.66542,0.52008],[0.63071,0.51916]],"can":[[0.63293,0.57863],[0.66521,0.5797],[0.66407,0.76832],[0.63201,0.76662]],"cap":[0.64957,0.60325]},{"breaker":[[0.71821,0.2971],[0.75103,0.2972],[0.75037,0.36998],[0.71763,0.36963]],"contactor":[[0.71336,0.40442],[0.74882,0.40493],[0.74776,0.52228],[0.71245,0.52134]],"can":[[0.71405,0.58131],[0.74689,0.5824],[0.74517,0.77261],[0.71256,0.77089]],"cap":[0.73067,0.60613]}],"cabinet":[[0.3985,0.1549],[0.80606,0.14988],[0.79794,0.88473],[0.40108,0.85917]]},LY={"dir":"img/cap/","d":[0,0,1,1],"m":[0.36,0.08,0.47,0.86],"k":[[0.5458333333333333,0.39814814814814814,0.043055555555555555,0.12407407407407407],[0.6263888888888889,0.4,0.043055555555555555,0.12407407407407407],[0.7083333333333334,0.4,0.044444444444444446,0.1259259259259259]],"lamp":[[0.4888888888888889,0.21666666666666667,0.044444444444444446,0.044444444444444446],[0.4888888888888889,0.26296296296296295,0.044444444444444446,0.044444444444444446],[0.4888888888888889,0.3111111111111111,0.044444444444444446,0.04259259259259259]]},W=1440,H=1080,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,PH=!matchMedia('(hover:hover) and (pointer:fine)').matches&&Math.min(screen.width,screen.height)<700;
+// ---- the same load profile and constants as in the chapter
+const Pn=36.091,Qn=22.778,Pd=812.424,Qd=163.709,STEP=2.5,TGT=.92,TAN=Math.tan(Math.acos(TGT));
+const DELAY=30,LOCK=60,V0=400*Math.SQRT2,TAU=LOCK/Math.log(V0/50);   // shown delay, reconnection lock, trapped peak voltage: 50 V after 60 s
+const prof=h=>{const b=(c,w,a)=>a*Math.exp(-(((h-c)/w)**2));return Math.min(1,b(8,1.1,.45)+b(12.5,1.6,1)+b(18.5,1.3,.6))*(h>=5.5&&h<=22?1:0)};
+const load=m=>{const f=prof(m/60);return[Pn+f*(Pd-Pn),Qn+f*(Qd-Qn),f]},pf=(P,Q)=>P/Math.hypot(P,Q),amp=(P,Q)=>Math.hypot(P,Q)*1000/(Math.sqrt(3)*400);
+// ---- simulation
+let T=7200,proc=0,play=false,fast=false,slow=1,auto=true,pend=0,cnt=0;   // slow: 1 = x10, 2 = real time, 0 = off
+const S=[0,1,2].map(i=>({on:0,lock:0,v:0,at:i-9}));   // at: when it last changed, for the rotation
+const hist=new Array(1440).fill(null),hist0=hist.map((_,m)=>{const[P,Q]=load(m);return pf(P,Q)}),histS=new Array(1440).fill(0);
+const nOn=()=>S[0].on+S[1].on+S[2].on,mask=()=>S[0].on|S[1].on<<1|S[2].on<<2;
+function need(){if(!auto)return 0;const[P,Q]=load(T/60),n=nOn(),q=Q-n*STEP,Qt=P*TAN;if(pf(P,q)<TGT&&n<3&&q>0)return 1;if(n&&(q+STEP<=Qt+.05||q<0))return -1;return 0}
+// rotation: the step that has rested longest goes in, the one that has worked longest goes out
+const pick=on=>S.map((s,i)=>i).filter(i=>S[i].on===on&&(on||!S[i].lock)).sort((a,b)=>S[a].at-S[b].at)[0];
+function rec(){const m=Math.floor(T/60)%1440,[P,Q]=load(m);hist[m]=pf(P,Q-nOn()*STEP);histS[m]=mask()}
+function put(i,on,quiet){const s=S[i];if(!!s.on===!!on)return;s.on=on?1:0;s.at=proc;if(on)s.v=0;else{s.v=V0;s.lock=LOCK}if(!quiet){fl[i]=1;click(on);say(on?`דרגה ${i+1} חוברה`:`דרגה ${i+1} נותקה. הקבל נפרק`)}rec();dirty()}
+function tick(day){proc++;if(day){T=(T+1)%86400;if(T%60===0)rec()}
+ for(const s of S)if(s.lock){s.lock--;s.v=s.lock?V0*Math.exp(-(LOCK-s.lock)/TAU):0}
+ if(!auto){pend=0;return}const n=need();if(n!==pend){pend=n;cnt=DELAY}else if(n){if(cnt>0)cnt--;if(cnt<=0){const i=pick(n>0?0:1);if(i!=null){put(i,n>0);pend=need();cnt=DELAY}}}}
+const busy=()=>!!(pend||S.some(s=>s.lock)||need());
+function settle(){S.forEach((s,i)=>{s.on=0;s.lock=0;s.v=0;s.at=proc-9+i});pend=0;for(let k=0;k<3;k++)if(need()>0)S[k].on=1;pend=0;rec()}
+function reset(){T=7200;auto=true;play=false;pend=0;proc=0;S.forEach((s,i)=>{s.on=0;s.lock=0;s.v=0;s.at=i-9});hist.fill(null);histS.fill(0);acc=0;mode='pf';sel=0;note='';rec();dirty()}
+let note='',noteT=0;const tell=(t,ms=5000)=>{note=t;noteT=performance.now()+ms;dirty()};
+const say=t=>{$('pfsSay').textContent=t};
+function toManual(){if(auto){auto=false;pend=0;dirty()}}
+function hand(i){toManual();const s=S[i];if(s.on)put(i,0);else if(s.lock)tell(`דרגה ${i+1} נעולה עוד ${s.lock} שניות. הקבל עדיין טעון (${s.v.toFixed(0)} V), והבקר לא מחבר אותו עד שהוא נפרק.`);else put(i,1)}
+// ---- sound: a short synthetic contactor click, only after a touch and only when the site is not muted
+let ac=null,ges=false,lastC=0;for(const e of['pointerup','keydown','click'])addEventListener(e,()=>{ges=true},{capture:true,once:true});
+function click(on){let mute=false;try{mute=localStorage.getItem('ronMute')==='1'}catch(e){}if(!ges||mute||document.hidden||!vis)return;const n=performance.now();if(n-lastC<90)return;lastC=n;
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime+.01;pfs.clicks=(pfs.clicks||0)+1;
+  const hit=(at,g,fr,len)=>{const L=Math.floor(ac.sampleRate*len),b=ac.createBuffer(1,L,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/L*7);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),a=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=fr;f.Q.value=.9;a.gain.value=g;s.connect(f).connect(a).connect(ac.destination);s.start(at);
+   const o=ac.createOscillator(),og=ac.createGain();o.frequency.setValueAtTime(fr/9,at);o.frequency.exponentialRampToValueAtTime(fr/22,at+len);og.gain.setValueAtTime(g*.5,at);og.gain.exponentialRampToValueAtTime(.001,at+len);o.connect(og).connect(ac.destination);o.start(at);o.stop(at+len)};
+  if(on){hit(t,.5,2300,.035);hit(t+.018,.7,1500,.07)}else hit(t,.4,1100,.06)}catch(e){}}
+// ---- controller: display and keys. The same drawing goes to the panel and into the picture
+let mode='pf',sel=0,hold=null;const MODES=['pf','U','I','P','Q'];
+const lcd=$('pfsLcd'),lx=lcd.getContext('2d'),met=$('pfsMet'),mx=met.getContext('2d'),LF='"Arial Narrow",Arial,"Liberation Sans",sans-serif';
+function now0(){const[P,Q]=load(T/60),q=Q-nOn()*STEP;return{P,Q,q,p:pf(P,q),p0:pf(P,Q),I:amp(P,q),I0:amp(P,Q)}}
+function drawLcd(){const x=lx,k='#141c17',off='#9db3a1',o=now0(),t=(s,a,b,f,al='left',c=k)=>{x.font=f;x.textAlign=al;x.fillStyle=c;x.fillText(s,a,b)};x.direction='ltr';x.textBaseline='alphabetic';
+ const g=x.createLinearGradient(0,0,640,320);g.addColorStop(0,'#c3d6c4');g.addColorStop(1,'#aabfae');x.fillStyle=g;x.fillRect(0,0,640,320);
+ const F=n=>`700 ${n}px ${LF}`,nm={pf:'cos φ',U:'U  L-L',I:'I',P:'P',Q:'Q'}[mode],val={pf:o.p.toFixed(3),U:'400',I:o.I.toFixed(o.I<100?1:0),P:o.P.toFixed(1),Q:o.q.toFixed(1)}[mode],un={pf:o.q<0?'cap':'ind',U:'V',I:'A',P:'kW',Q:'kvar'}[mode];
+ if(auto)t('AUTO',22,46,F(38));else{x.fillStyle=k;x.fillRect(14,10,172,46);t('MANUAL',22,46,F(38),'left','#c3d6c4')}
+ const lk=S.some(s=>s.lock);if(hold&&hold.k==='ok'&&auto){const u=Math.min(1,(performance.now()-hold.t)/3000);t('HOLD',400,46,F(36),'right');x.strokeStyle=k;x.lineWidth=4;x.strokeRect(416,18,202,30);x.fillStyle=k;x.fillRect(420,22,194*u,22)}
+ else if(pend)t((pend>0?'▲ ':'▼ ')+(cnt>0?cnt+' s':'LOCK'),618,48,F(44),'right');else t(nm,618,46,F(38),'right');
+ t(val,30,206,F(172));t(un,618,206,F(58),'right');if(pend||hold)t(nm,618,130,F(38),'right');
+ for(let i=0;i<6;i++){const a=18+i*102,s=S[i];x.lineWidth=5;x.strokeStyle=k;if(!s){x.globalAlpha=.28;x.strokeRect(a+3,247,86,58);t(''+(i+1),a+46,290,F(38),'center');x.globalAlpha=1;continue}
+  if(s.on){x.fillStyle=k;x.fillRect(a,244,92,64);t(''+(i+1),a+46,292,F(46),'center','#c3d6c4')}else{x.strokeRect(a+3,247,86,58);if(s.lock){x.fillStyle=k;x.fillRect(a+12,275,20,17);x.lineWidth=4;x.beginPath();x.arc(a+22,275,7,Math.PI,0);x.stroke();t(''+s.lock,a+60,290,F(38),'center')}else t(''+(i+1),a+46,292,F(46),'center',off==='x'?k:'#51645a')}
+  if(!auto&&sel===i){x.fillStyle=k;x.beginPath();x.moveTo(a+46,240);x.lineTo(a+32,222);x.lineTo(a+60,222);x.fill()}}}
+function key(k){if(k==='esc'){if(!auto){auto=true;tell('הבקר חזר למצב אוטומטי.')}mode='pf'}
+ else if(k==='up'||k==='down'){const d=k==='up'?1:-1;if(auto)mode=MODES[(MODES.indexOf(mode)+d+5)%5];else sel=(sel+d+3)%3}
+ else if(!auto)hand(sel);else tell('לחיצה קצרה על OK לא משנה דבר במצב אוטומטי. לחיצה של 3 שניות עוברת לידני.');dirty()}
+function press(k,el){release(false);hold={k,t:performance.now(),el,done:false};if(el)el.classList.add('dn');if(k==='ok'&&auto)hold.tm=setTimeout(()=>{if(!hold)return;hold.done=true;const h=hold;toManual();sel=0;tell('מצב ידני: החצים בוחרים דרגה, OK מחבר או מנתק, ESC חוזר לאוטומטי.',8000);if(h.el)h.el.classList.remove('dn');hold=null;dirty()},3000);dirty()}
+function release(ok){if(!hold)return;const h=hold;hold=null;clearTimeout(h.tm);if(h.el)h.el.classList.remove('dn');if(ok&&!h.done)key(h.k);dirty()}
+document.querySelectorAll('#pfsCtl [data-k]').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{if(e.button)return;try{b.setPointerCapture(e.pointerId)}catch(_){}press(k,b)});b.addEventListener('pointerup',()=>{if(hold&&hold.el===b)release(true)});b.addEventListener('pointercancel',()=>release(false));b.addEventListener('contextmenu',e=>e.preventDefault());
+ b.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();if(!e.repeat)press(k,b)});b.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(hold&&hold.el===b)release(true)}});b.addEventListener('blur',()=>{if(hold&&hold.el===b)release(false)});
+ b.addEventListener('click',e=>{if(e.detail===0&&!e.isTrusted)key(k);else if(e.detail===0&&performance.now()-lastKey>400)key(k)})});
+let lastKey=-1e9;addEventListener('keyup',()=>{lastKey=performance.now()},true);
+// ---- wave screen
+const es={f:0,r:1,q:0,i:0};{const o=now0();es.f=Math.acos(o.p);es.r=1;es.q=o.q;es.i=o.I}
+function drawMet(ms){const x=mx,o=now0(),X0=30,X1=572,Y=286,A=146,N='"Chakra Petch",Heebo,Arial,sans-serif',t=(s,a,b,z,c,al='left',d='ltr',w=700)=>{x.direction=d;x.font=`${w} ${z}px ${N}`;x.textAlign=al;x.fillStyle=c;x.fillText(s,a,b)};x.textBaseline='middle';
+ x.globalAlpha=1;x.setLineDash([]);x.fillStyle='#08101c';x.fillRect(0,0,900,510);x.fillStyle='#102034';x.fillRect(0,0,900,50);
+ const U='#5abeff',C='#40e8a0',D='#ff6a72';t('U',30,26,27,U);t('מתח',58,26,25,U,'left','ltr',600);t('I',150,26,27,C);t('זרם',170,26,25,C,'left','ltr',600);x.strokeStyle=D;x.lineWidth=4;x.setLineDash([12,8]);x.beginPath();x.moveTo(262,26);x.lineTo(312,26);x.stroke();x.setLineDash([]);t('בלי הסוללה',322,26,25,D,'left','ltr',600);t(hm(),874,26,28,'#dcebfa','right');
+ x.strokeStyle='#182a3e';x.lineWidth=1.5;x.beginPath();for(let i=0;i<=10;i++){const a=X0+(X1-X0)*i/10;x.moveTo(a,Y-190);x.lineTo(a,Y+190)}for(let i=-3;i<=3;i++){x.moveTo(X0,Y+i*58);x.lineTo(X1,Y+i*58)}x.stroke();x.strokeStyle='#4d6a88';x.lineWidth=2.5;x.beginPath();x.moveTo(X0,Y);x.lineTo(X1,Y);x.stroke();
+ const f0=Math.acos(o.p0),wv=(a,f,u)=>Y-a*Math.sin(3*Math.PI*u-f),line=(a,f,c,w)=>{x.strokeStyle=c;x.lineWidth=w;x.beginPath();for(let i=0;i<=150;i++)x.lineTo(X0+(X1-X0)*i/150,wv(a,f,i/150));x.stroke()};
+ // the gap between the two zero crossings is the angle φ
+ const z0=X0+(X1-X0)/3,z1=z0+(X1-X0)*es.f/(3*Math.PI);x.fillStyle='rgba(255,194,71,.28)';x.fillRect(z0,Y-26,z1-z0,52);x.fillStyle='rgba(255,194,71,.5)';x.fillRect(z0,Y+26,1.5,166);x.fillRect(z1,Y+26,1.5,166);
+ line(172,0,U,6);x.setLineDash([13,10]);line(A,f0,D,4);x.setLineDash([]);line(A*es.r,es.f,C,6);
+ t('φ '+(es.f*180/Math.PI).toFixed(1)+'°',(z0+z1)/2,Y+208,28,'#ffc247','center');
+ if(ms!=null){const u=(ms/5200)%1,a=X0+(X1-X0)*u;x.globalAlpha=Math.min(1,u*12,(1-u)*12);for(const[y,c]of[[wv(172,0,u),U],[wv(A*es.r,es.f,u),C]]){x.fillStyle=c;x.beginPath();x.arc(a,y,9,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(a,y,4,0,7);x.fill()}x.globalAlpha=1}
+ const ok=o.p>=TGT;[['cos φ',Math.cos(es.f).toFixed(3),'',ok?C:D],['זרם השנאי',es.i.toFixed(es.i<100?1:0),'A','#fff'],['Q מהרשת',es.q.toFixed(1),'kvar','#fff']].forEach(([n,q,u,c],i)=>{const y=62+i*148;x.fillStyle='#102034';x.beginPath();x.roundRect?x.roundRect(592,y,286,138,12):x.rect(592,y,286,138);x.fill();t(n,i?862:612,y+30,27,'#a9c2da',i?'right':'left',i?'rtl':'ltr',600);t(q,612,y+90,66,c);if(u)t(u,866,y+108,27,'#a9c2da','right','ltr',600)})}
+const hm=()=>String(Math.floor(T/3600)).padStart(2,'0')+':'+String(Math.floor(T/60)%60).padStart(2,'0');
+// ---- pictures
+const im={};let started=false,ready=false,vis=false;
+const pic=async n=>{for(let k=0;k<2;k++)try{const r=await fetch(LY.dir+(PH?'m':'d')+'-'+n+'.webp');if(!r.ok)continue;const b=await r.blob();if(self.createImageBitmap)try{return await createImageBitmap(b)}catch(e){}const g=new Image(),u=URL.createObjectURL(b);g.src=u;await g.decode();return g}catch(e){}return null};
+async function start(){if(started)return;started=true;im.d0=await pic('closed');im.base=im.d0;if(!im.base){$('pfsLoad').textContent='תמונת הארון לא נטענה. הבקר והשעון פועלים גם בלעדיה.'}else $('pfsLoad').hidden=true;ready=true;dirty();
+ Promise.all([pic('open'),...[1,2,3,4,5,6].map(i=>pic('swing'+i))]).then(a=>{im.d7=a[0];a.slice(1).forEach((m,i)=>{im['d'+(i+1)]=m});if(!im.d7)return;$('pfsDoor').hidden=false;setTimeout(()=>{if(!touched)door(1)},RM?0:900)});
+ for(const k of['k','lamp'])for(let i=0;i<3;i++)if(LY[k]&&LY[k][i])pic(k+(i+1)).then(m=>{im[k+i]=m;dirty()})}
+// ---- the door: controller and wave screen are on its outside, the equipment is behind it. dp: 0 closed .. 7 open
+let dp=0,dt7=0,touched=false;const isOpen=()=>dp===7,isShut=()=>dp===0,OUT=id=>id==='ctl'||id==='wav';
+function door(o){if(!im.d7)o=0;dt7=o?7:0;if(RM)dp=dt7;$('pfsDoor').textContent=o?'סגור דלת':'פתח דלת';$('pfsCb').hidden=!o;if(!part)home();dirty()}
+// ---- camera
+const st={w:1,h:1,d:1},BX=(PH?LY.m:LY.d).map((n,i)=>n*(i%2?H:W)),cam={x:867,y:555,w:640},to={...cam};let part=null,wake=true;
+const dirty=()=>{wake=true},wide=()=>innerWidth>900,sc=()=>st.w/cam.w;
+function fit(x,y,w){const a=st.w/st.h;w=Math.min(w,BX[2],BX[3]*a);const h=w/a;return[Math.min(BX[0]+BX[2]-w/2,Math.max(BX[0]+w/2,x)),Math.min(BX[1]+BX[3]-h/2,Math.max(BX[1]+h/2,y)),w]}
+function aim(x,y,w){[to.x,to.y,to.w]=fit(x,y,w);if(RM)Object.assign(cam,to);dirty()}
+function home(){const a=st.w/st.h;a>.95?(dt7?aim(672,556,Math.max(1050,925*a)):aim(867,556,Math.max(760,925*a))):aim(869,560,Math.max(632,860*a))}
+function back(){part=null;home();$('pfsDoor').hidden=!im.d7;$('pfsBack').hidden=true;$('pfsInfo').hidden=true;panel(null);dirty()}
+function panel(k){for(const[id,n]of[['pfsCtl','ctl'],['pfsWav','wav']]){const e=$(id);e.classList.toggle('open',k===n);if(k===n){e.classList.add('hit');setTimeout(()=>e.classList.remove('hit'),1300)}}}
+function resize(){const w=v.clientWidth,h=v.clientHeight;if(!w||!h)return;st.w=w;st.h=h;st.d=Math.min(PH?2.5:1.5,devicePixelRatio||1);cv.width=Math.round(w*st.d);cv.height=Math.round(h*st.d);if(part)frame(part);else home();Object.assign(cam,to);dirty()}
+// ---- parts and labels
+const pt=p=>[p[0]*W,p[1]*H],mid=q=>pt([(q[0][0]+q[2][0])/2,(q[0][1]+q[2][1])/2]),s3=k=>i=>G.step[i][k];
+const RSI=' בקבל אמיתי הנגדים סגורים בפנים, וכאן הם מוצגים גלויים.';
+const PARTS={ctl:{n:'בקר מקדם הספק',s:'בקר',at:mid(G.controller),w:290,t:'הבקר מודד מתח וזרם, מחשב את cosφ ומשווה ליעד 0.92. כשנדרש קיזוז הוא סופר 30 שניות ורק אז מחבר דרגה. אפשר ללחוץ על הכפתורים שלו.'},
+ wav:{n:'מסך הגלים',s:'מסך גלים',at:mid(G.meter),w:420,t:'כל דרגה שמתחברת מקרבת את גל הזרם אל גל המתח ומקטינה את הזרם מהשנאי. הקו המקווקו הוא הזרם בלי הסוללה.'},
+ Q0:{n:'מפסק ראשי של הארון',s:'מפסק ראשי',at:pt(G.Q0),w:270,t:'מפסק תלת־פאזי Q0 מנתק את כל הארון מההזנה. ממנו יוצאים שלושה מוליכים אל פסי הצבירה.'},
+ bar:{n:'פסי צבירה',s:'פסי צבירה',at:pt(G.bars),w:480,t:'שלושה פסי נחושת, L1, L2 ו־L3. כל אחת משלוש הדרגות מוזנת מהם בנפרד.'},
+ F4:{n:'מפסק פיקוד',s:'פיקוד',at:pt(G.F4),w:250,t:'מפסק F4 מגן על מעגל הפיקוד: הזנת הבקר וסלילי המגענים ב־230 V.'},
+ X1:{n:'מהדקים S1 ו־S2',s:'מהדקים',at:pt(G.X1),w:230,t:'למהדקים S1 ו־S2 מגיע הכבל משנאי הזרם שבכניסת הלוח הראשי. דרכם הבקר יודע כמה זרם מגיע מהשנאי. אסור לפתוח את המעגל הזה כשזורם בו זרם.'}};
+for(let i=0;i<3;i++){PARTS['Q'+(i+1)]={n:`מפסק דרגה ${i+1}`,s:'מפסקים',at:mid(G.step[i].breaker),w:230,i,t:'מפסק תלת־פאזי נפרד מגן על הדרגה הזו. תקלה בדרגה אחת לא משביתה את האחרות.'};
+ PARTS['K'+(i+1)]={n:`מגען דרגה ${i+1}`,s:'מגענים',at:mid(G.step[i].contactor),w:230,i,t:'מגען לקבלים. מגעים מוקדמים נסגרים ראשונים דרך הלולאות הלבנות, שהן נגדי ריסון. הן מגבילות את זרם הטעינה, ומיד אחר כך נסגרים המגעים הראשיים.'};
+ PARTS['C'+(i+1)]={n:`קבל דרגה ${i+1}`,s:'קבלים',at:mid(G.step[i].can),w:300,i,t:'קבל תלת־פאזי של 2.5 קוור. אחרי הניתוק נשארים בו עד 566 V, ונגדי הפריקה מורידים את המתח אל מתחת ל־50 V בתוך 60 שניות.'+RSI}}
+const LB=[['ctl','t'],['wav','t'],['Q0','l'],['bar','r'],['F4','l'],['Q3','r'],['X1','l'],['K3','r'],['C3','r'],['Q1','z'],['Q2','z'],['K1','z'],['K2','z'],['C1','z'],['C2','z']],lab=$('pfsL');
+const lel=LB.map(([id])=>{const b=document.createElement('button');b.type='button';b.dataset.p=id;b.addEventListener('click',e=>{e.stopPropagation();if(performance.now()-shown>450)show(id)});lab.appendChild(b);return b});
+const gel=S.map(()=>{const d=document.createElement('div');d.className='pfsGa';d.hidden=true;d.innerHTML='<span></span><i><em></em></i><small></small>';$('pfsG').appendChild(d);return d});
+let showLab=true;$('pfsLab').onclick=()=>{showLab=!showLab;lab.hidden=!showLab;$('pfsLab').setAttribute('aria-pressed',showLab);$('pfsLab').textContent=showLab?'הסתר תוויות':'הצג תוויות';dirty()};
+function frame(id){const p=PARTS[id],a=st.w/st.h,sheet=!wide(),w=Math.max(p.w,p.w*.62*a),h=w/a;   // on a phone the lower part of the picture is under the text
+ const dy=sheet?(id==='ctl'||id==='wav'?.27:.13)*h:.04*h;const x=p.at[0]+(sheet?0:.14*w);aim(x,p.at[1]+dy,w)}
+let shown=-1e9;function show(id){shown=performance.now();part=id;const p=PARTS[id];$('pfsBack').hidden=false;$('pfsDoor').hidden=true;const inst=OUT(id);if(!inst!==!!dt7)door(!inst);frame(id);panel(inst?id:null);const f=$('pfsInfo');f.hidden=inst&&!wide();f.innerHTML=`<button type="button" aria-label="סגור">✕</button><b>${p.n}</b><p>${p.t}</p>`;f.querySelector('button').onclick=()=>{f.hidden=true}}
+$('pfsDoor').onclick=()=>{touched=true;door(!dt7)};$('pfsCb').onclick=()=>{const o=!$('pfsCtl').classList.contains('open');panel(o?'ctl':null)};$('pfsBack').onclick=back;document.querySelectorAll('.pfsP .x').forEach(b=>b.onclick=()=>part?back():panel(null));
+// taps on the picture: near the controller its keys work, elsewhere the part comes closer
+const inQ=(q,x,y,m)=>{const a=q.map(pt),xs=a.map(p=>p[0]),ys=a.map(p=>p[1]);return x>=Math.min(...xs)-m&&x<=Math.max(...xs)+m&&y>=Math.min(...ys)-m&&y<=Math.max(...ys)+m};
+function hitAt(x,y){const m=10/sc();if(isShut())return inQ(G.controller,x,y,m)?'ctl':inQ(G.meter,x,y,0)?'wav':null;if(!isOpen())return null;for(let i=0;i<3;i++){if(inQ(G.step[i].breaker,x,y,m))return'Q'+(i+1);if(inQ(G.step[i].contactor,x,y,m+6))return'K'+(i+1);if(inQ(G.step[i].can,x,y,m+8))return'C'+(i+1)}
+ for(const[k,a,b]of[['Q0',42,52],['F4',26,38],['X1',48,30]]){const p=PARTS[k].at;if(Math.abs(x-p[0])<a&&Math.abs(y-p[1])<b)return k}if(x>800&&x<1150&&Math.abs(y-PARTS.bar.at[1])<34)return'bar';return null}
+const where=e=>{const r=v.getBoundingClientRect();return[cam.x+(e.clientX-r.left-st.w/2)/sc(),cam.y+(e.clientY-r.top-st.h/2)/sc()]};let dn=null;
+v.addEventListener('pointerdown',e=>{if(e.target.closest('button,.pfsInfo'))return;const[x,y]=where(e);dn={x:e.clientX,y:e.clientY};if(part==='ctl'){let b=null,bd=7.5;for(const k in G.btn){const p=pt(G.btn[k]),d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;b=k}}if(b){dn.k=b;try{v.setPointerCapture(e.pointerId)}catch(_){}press(b,document.querySelector(`#pfsCtl [data-k="${b}"]`))}}});
+v.addEventListener('pointercancel',()=>{if(dn&&dn.k)release(false);dn=null});
+v.addEventListener('pointerup',e=>{const d=dn;dn=null;if(!d)return;if(d.k){release(true);return}if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>10)return;const k=hitAt(...where(e));if(k)show(k);else if(part)back()});
+// ---- drawing
+const fl=[0,0,0],glow=[0,0,0],box=(m,b)=>cx.drawImage(m,b[0]*W,b[1]*H,b[2]*W,b[3]*H);
+function warp(src,q,n,M){const sw=src.width/n,sh=src.height,a=q.map(pt),L=(p,r,u)=>[p[0]+(r[0]-p[0])*u,p[1]+(r[1]-p[1])*u];
+ for(let i=0;i<n;i++){const A=L(a[0],a[1],i/n),B=L(a[0],a[1],(i+1)/n),C=L(a[3],a[2],i/n),o=i<n-1?1.5*src.width/(st.w*st.d):0,w=Math.min(sw+o,src.width-i*sw);cx.setTransform(M);cx.transform((B[0]-A[0])/sw,(B[1]-A[1])/sw,(C[0]-A[0])/sh,(C[1]-A[1])/sh,A[0],A[1]);cx.drawImage(src,i*sw,0,w,sh,0,0,w,sh)}cx.setTransform(M)}
+// the current of a step goes: busbar, breaker, contactor, capacitor
+const WAY=[0,1,2].map(i=>{const s=G.step[i],q=(k,u)=>{const a=s[k].map(pt);return[(a[0][0]+a[1][0]+a[2][0]+a[3][0])/4,a[0][1]+(a[3][1]-a[0][1])*u]},c=pt(s.cap);return[[q('breaker',0)[0],PARTS.bar.at[1]],q('breaker',0),q('breaker',1),q('contactor',0),q('contactor',1),[c[0]-3,c[1]-18],[c[0],c[1]+6]]});
+function draw(ms){const k=cv.width/cam.w;cx.setTransform(k,0,0,k,cv.width/2-cam.x*k,cv.height/2-cam.y*k);const M=cx.getTransform();cx.globalAlpha=1;cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';
+ const D=dp===7?im.d7:im['d'+Math.round(dp)]||(dt7?im.d0:im.d7);if(D)cx.drawImage(D,...BX);else{cx.fillStyle='#5b6166';cx.fillRect(0,0,W,H);cx.fillStyle='#c9cdd0';cx.fillRect(585,140,500,760);cx.fillStyle='#b8621c';cx.fillRect(640,350,425,340)}
+ if(im.base&&isShut()){warp(met,G.meter,12,M);warp(lcd,G.lcd,2,M)}
+ if(im.base&&!isShut()&&!isOpen())return;
+ for(let i=0;i<3;i++){const s=S[i],kq=G.step[i].contactor,kc=mid(kq),L=pt(G.lamp[i]);
+  if(!im.base||isOpen()){if(im['k'+i]){if(s.on)box(im['k'+i],LY.k[i])}else{const x=kc[0]+2,y=kc[1]+1;cx.fillStyle='#0c1013';cx.fillRect(x-5.4,y-3.4,10.8,6.8);cx.fillStyle=s.on?'#39d98a':'#5a646c';cx.fillRect(x-4.2,y-(s.on?1.6:2.6),8.4,s.on?3.4:4.4)}}
+  if(!im.base||isShut()){
+  if(im['lamp'+i]){if(glow[i]>0){cx.globalAlpha=glow[i];box(im['lamp'+i],LY.lamp[i]);cx.globalAlpha=1}}else{cx.fillStyle='#24382c';cx.beginPath();cx.arc(L[0],L[1],7.6,0,7);cx.fill();cx.fillStyle='rgba(255,255,255,.16)';cx.beginPath();cx.arc(L[0]-2,L[1]-2.4,2.6,0,7);cx.fill()}
+  if(glow[i]>.01){const f=im['lamp'+i]?.35:1,g=cx.createRadialGradient(...L,0,...L,21);g.addColorStop(0,`rgba(225,255,235,${f})`);g.addColorStop(.3,`rgba(74,240,150,${.9*f})`);g.addColorStop(.4,`rgba(60,235,140,${.3*f})`);g.addColorStop(1,'rgba(60,235,140,0)');cx.globalAlpha=glow[i];cx.fillStyle=g;cx.fillRect(L[0]-22,L[1]-22,44,44);cx.globalAlpha=1}}
+  if(!isOpen())continue;
+  if(glow[i]>.01&&!RM){cx.globalCompositeOperation='lighter';cx.lineCap='round';cx.lineJoin='round';cx.globalAlpha=glow[i]*.75;cx.strokeStyle='#4ac8ff';cx.lineWidth=4.4/Math.max(1.15,sc()**.8);cx.setLineDash([.1,13]);cx.lineDashOffset=-(ms*.022)%13.1;cx.beginPath();WAY[i].forEach(p=>cx.lineTo(...p));cx.stroke();cx.setLineDash([]);cx.globalAlpha=1;cx.globalCompositeOperation='source-over'}
+  // the damping loops work only at the first moment of closing
+  if(fl[i]>.01&&s.on){cx.globalCompositeOperation='lighter';for(const y of[pt(kq[0])[1]-4,pt(kq[3])[1]+0]){const g=cx.createRadialGradient(kc[0],y,0,kc[0],y,26);g.addColorStop(0,`rgba(255,150,40,${.75*fl[i]})`);g.addColorStop(1,'rgba(255,110,20,0)');cx.fillStyle=g;cx.fillRect(kc[0]-28,y-26,56,52)}cx.globalCompositeOperation='source-over'}
+  if(s.v>1){const c=pt(G.step[i].cap),a=(s.v/V0)**2;cx.globalCompositeOperation='lighter';const g=cx.createRadialGradient(...c,0,...c,17);g.addColorStop(0,`rgba(255,120,40,${.15+.65*a})`);g.addColorStop(1,'rgba(255,90,20,0)');cx.fillStyle=g;cx.fillRect(c[0]-18,c[1]-18,36,36);cx.globalCompositeOperation='source-over'}}
+ if(!im.base){warp(met,G.meter,12,M);warp(lcd,G.lcd,2,M)}
+ if(showLab&&im.base)lines()}
+const scrn=p=>[(p[0]-cam.x)*sc()+st.w/2,(p[1]-cam.y)*sc()+st.h/2];let lpos=[];
+function place(){const near=!!part,a=st.w/st.h,big=a>.95;lpos=[];const xl=scrn([560,0])[0],xr=scrn([1172,0])[0];
+ LB.forEach(([id,side],i)=>{const p=PARTS[id],el=lel[i];if(!(OUT(id)?isShut():isOpen())){el.style.display='none';return}const s=p.at,q=scrn(s),on=p.i!=null&&S[p.i].on;const tx=near||side==='z'?(p.i!=null?p.n:p.s):p.s;if(el.textContent!==tx)el.textContent=tx;el.classList.toggle('on',!!on&&near);
+  let hide=side==='z'&&!near||near&&(q[0]<20||q[0]>st.w-20||q[1]<30||q[1]>st.h-60||id===part&&!wide());if(near&&!wide()&&(part==='ctl'||part==='wav'))hide=true;el.style.display=hide?'none':'';if(hide)return;const w=el.offsetWidth,h=el.offsetHeight;let x,y;
+  if(near){const o={ctl:58,wav:86,Q0:52,bar:28,F4:38,X1:32}[id]||{Q:39,K:-88,C:-94}[id[0]];x=q[0]-w/2;y=q[1]-Math.abs(o)*sc()-h;if(y<4)y=q[1]+Math.abs(o)*sc()}
+  else if(side==='t'){x=q[0]-w/2;y=scrn([0,id==='ctl'?236:208])[1]-h/2}
+  else if(side==='l'){x=xl-w;y=q[1]-h/2;lpos.push([x+w,q[1],...scrn([s[0]-({Q0:34,F4:18,X1:42}[id]||0),s[1]])])}
+  else{x=xr;y=q[1]-h/2;lpos.push([x,q[1],...scrn([s[0]+({bar:172}[id]||20),s[1]])])}
+  x=Math.max(4,Math.min(st.w-w-4,x));el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`});
+ if(near){const seen=[];lel.forEach(el=>{if(el.style.display)return;const r=el.getBoundingClientRect();if(seen.some(o=>r.left<o.right+3&&r.right>o.left-3&&r.top<o.bottom+2&&r.bottom>o.top-2))el.style.display='none';else seen.push(r)})}
+ S.forEach((s,i)=>{const g=gel[i];g.hidden=!s.lock||!isOpen();if(g.hidden)return;const bigG=part==='C'+(i+1);g.classList.toggle('big',bigG);const q=scrn(mid(G.step[i].can));g.style.transform=`translate(${(q[0]-(bigG?46+110:26)).toFixed(1)}px,${(q[1]-(bigG?86:wide()?48:92)).toFixed(1)}px)`})}
+function lines(){cx.setTransform(st.d,0,0,st.d,0,0);cx.strokeStyle='rgba(190,230,255,.9)';cx.fillStyle='#fff';cx.lineWidth=1.3;for(const l of lpos){cx.beginPath();cx.moveTo(l[0],l[1]);cx.lineTo(l[2],l[3]);cx.stroke();cx.beginPath();cx.arc(l[2],l[3],2.6,0,7);cx.fill()}}
+// ---- 24 h chart, taller on phones
+const C=$('pfsC'),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(),NAR=innerWidth<640,FS=NAR?30:12,LW=NAR?2.6:1;if(NAR)C.setAttribute('viewBox','0 0 940 540');
+const c=(tag,at,tx)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(tx!=null)e.textContent=tx;C.appendChild(e);return e},X0=NAR?84:54,X1=924,Y0=NAR?60:24,Y1=NAR?320:140,yv=p=>Y1-(Math.max(.7,p)-.7)/.3*(Y1-Y0),xv=m=>X0+(X1-X0)*m/1440,MU=css('--mut')||'#8ea6c2',LN=NAR?38:15,LY0=Y1+(NAR?14:10);
+c('rect',{x:X0,y:yv(1),width:X1-X0,height:yv(.92)-yv(1),fill:'rgba(34,168,106,.12)'});c('line',{x1:X0,x2:X1,y1:yv(.92),y2:yv(.92),stroke:'#39e6a0','stroke-dasharray':'5 5','stroke-width':LW});c('text',{x:X0-6,y:yv(.92)+FS*.35,'text-anchor':'end','font-size':FS,fill:'#39e6a0',direction:'ltr'},'0.92');
+for(let i=0;i<3;i++){c('rect',{x:X0,y:LY0+i*LN,width:X1-X0,height:LN-(NAR?8:4),rx:2,fill:'rgba(120,180,255,.08)'});c('text',{x:X0-6,y:LY0+i*LN+LN*.5+FS*.18,'text-anchor':'end','font-size':FS*(NAR?.9:.95),fill:MU,direction:'ltr'},'C'+(i+1))}
+for(let h=0;h<=24;h+=NAR?6:3)c('text',{x:xv(h*60)+(h===24?4:0),y:LY0+3*LN+FS*1.15,'text-anchor':h===24?'end':'middle','font-size':FS,fill:MU,direction:'ltr'},String(h).padStart(2,'0')+':00');
+const lan=[0,1,2].map(()=>c('path',{fill:'#39e6a0'})),l0=c('path',{fill:'none',stroke:'#ff6a72','stroke-width':2*LW,'stroke-dasharray':NAR?'10 8':'4 3'}),l1=c('path',{fill:'none',stroke:'#3cc8ff','stroke-width':2.5*LW}),cur=c('line',{y1:Y0,y2:LY0+3*LN,stroke:'#fff','stroke-width':1.5*LW});
+c('text',{x:X1,y:NAR?34:14,'text-anchor':'end','font-size':FS,fill:'#3cc8ff'},'── עם הסוללה');c('text',{x:X1-(NAR?300:130),y:NAR?34:14,'text-anchor':'end','font-size':FS,fill:'#ff6a72'},'- - בלי הסוללה');
+{let d='';for(let m=0;m<1440;m+=4)d+=(d?'L':'M')+xv(m).toFixed(1)+' '+yv(hist0[m]).toFixed(1);l0.setAttribute('d',d)}
+function chart(){let d='',gap=true;const b=['','',''],run=[-1,-1,-1];for(let m=0;m<=1440;m++){const h=m<1440?hist[m]:null;if(m<1440&&m%2===0||h==null){if(h!=null){d+=(gap?'M':'L')+xv(m).toFixed(1)+' '+yv(h).toFixed(1);gap=false}else gap=true}
+  for(let i=0;i<3;i++){const on=h!=null&&histS[m]>>i&1;if(on&&run[i]<0)run[i]=m;else if(!on&&run[i]>=0){b[i]+=`M${xv(run[i]).toFixed(1)} ${LY0+i*LN}H${Math.max(xv(m),xv(run[i])+1.5).toFixed(1)}v${LN-(NAR?8:4)}H${xv(run[i]).toFixed(1)}z`;run[i]=-1}}}
+ l1.setAttribute('d',d);b.forEach((q,i)=>lan[i].setAttribute('d',q));const x=xv(T/60);cur.setAttribute('x1',x);cur.setAttribute('x2',x)}
+// ---- texts and buttons
+const tx=(e,s)=>{if(e.lastChild.textContent!==s)e.lastChild.textContent=s},ap=(id,x)=>$(id).setAttribute('aria-pressed',!!x);
+function message(o){if(note&&performance.now()<noteT)return note;note='';const n=nOn(),lk=S.map((s,i)=>s.lock?i+1:0).filter(Boolean),f=load(T/60)[2];
+ if(pend>0)return cnt>0?`cosφ הוא ${o.p.toFixed(3)}, מתחת ליעד 0.92. הבקר סופר לאחור ${cnt} שניות, כדי לא לחבר דרגה בגלל שינוי רגעי.`:'הבקר צריך עוד דרגה, אבל הקבל עדיין נפרק. הוא ממתין לסוף הנעילה.';
+ if(pend<0)return`הדרגה כבר לא נחוצה. הבקר סופר לאחור ${cnt} שניות ואז מנתק אותה, כדי למנוע קיזוז יתר.`;
+ if(lk.length)return`קבל ${lk.join(', ')} נפרק דרך נגדי הפריקה. עד סוף 60 השניות הבקר לא מחבר אותו שוב.`;
+ if(f<.02)return o.p>=TGT?`לילה: רק הקירור עובד. בלי הסוללה cosφ היה ${o.p0.toFixed(3)}, מתחת לסף. ${n} דרגות מחוברות ומעלות אותו ל־${o.p.toFixed(3)} ✓`:`לילה: רק הקירור עובד ו־cosφ הוא ${o.p.toFixed(3)}, מתחת ל־0.92. ${auto?'הבקר יחבר דרגות.':'חבר דרגות כדי לעבור את היעד.'}`;
+ return n?`יום: המטבח פועל ו־cosφ גבוה ממילא. ${auto?'הבקר משאיר רק את הדרגות שעדיין נחוצות.':'במצב ידני הדרגות נשארות מחוברות.'}`:`יום: המטבח פועל ו־cosφ הוא ${o.p.toFixed(3)}. ${o.p>=TGT?'הסוללה לא נדרשת.':'חבר דרגות כדי לעבור את היעד.'}`}
+let rdk='';function read(){const o=now0(),n=nOn();$('pfsClk').textContent=hm();$('pfsT').value=Math.floor(T/60);$('pfsT').setAttribute('aria-valuetext',hm());
+ ap('pfsPlay',play);tx($('pfsPlay'),play?'⏸ עצור':'▶ הפעל יממה');ap('pfsSpd',fast);tx($('pfsSpd'),fast?'מהירות \u2066×5\u2069':'מהירות \u2066×1\u2069');ap('pfsSlo',slow);tx($('pfsSlo'),['הילוך איטי כבוי','הילוך איטי \u2066×10\u2069','הילוך איטי: זמן אמת'][slow]);ap('pfsAuto',auto);tx($('pfsAuto'),auto?'בקר אוטומטי':'מצב ידני');
+ S.forEach((s,i)=>{const b=$('pfsS'+(i+1));b.setAttribute('aria-pressed',!!s.on);b.classList.toggle('lock',!!s.lock);tx(b,s.lock?`דרגה ${i+1}: ${s.lock}`:`דרגה ${i+1}`);b.setAttribute('aria-label',s.lock?`דרגה ${i+1} נעולה, עוד ${s.lock} שניות`:`דרגה ${i+1}`);const g=gel[i];if(s.lock){g.children[0].textContent=s.v.toFixed(0)+' V';g.children[1].firstChild.style.height=s.v/V0*100+'%';g.children[2].textContent=`נעול ${s.lock} שנ׳`}});
+ $('pfsM').textContent=message(o);$('pfsHint').textContent=auto?'לחיצה ארוכה על OK עוברת לידני':'▲▼ בוחר דרגה, OK מפעיל, ESC יוצא';
+ const h=[[o.P.toFixed(1)+' kW','הספק פעיל'],[o.Q.toFixed(1)+' kvar','היגבי של הצרכנים'],[(n*STEP).toFixed(1)+' kvar','קיזוז הסוללה'],[o.I0.toFixed(1)+' → '+o.I.toFixed(1)+' A','זרם השנאי בלי / עם'],[o.p0.toFixed(3)+' → '+o.p.toFixed(3),'cosφ בלי / עם']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');if(h!==rdk){rdk=h;$('pfsR').innerHTML=h}
+ v.classList.toggle('ov',!part);const b=busy(),e=$('pfsSlow');e.hidden=!(b&&(slow||!play));v.classList.toggle('ev',!e.hidden);if(b){const lk=Math.max(...S.map(s=>s.lock));$('pfsSlowA').textContent=!slow?'אירוע מיתוג':slow===2?'הילוך איטי: זמן אמת':'הילוך איטי \u2066×10\u2069';$('pfsSlowB').textContent=pend&&cnt>0?`${pend>0?'חיבור':'ניתוק'} בעוד ${cnt} שניות`:`הקבל נפרק, עוד ${lk} שניות`}}
+$('pfsPlay').onclick=()=>{play=!play;dirty()};$('pfsSpd').onclick=()=>{fast=!fast;dirty()};$('pfsSlo').onclick=()=>{slow=(slow+1)%3;dirty()};$('pfsRst').onclick=()=>{reset();back()};
+$('pfsAuto').onclick=()=>{if(auto)toManual();else{auto=true;note='';dirty()}};[0,1,2].forEach(i=>$('pfsS'+(i+1)).onclick=()=>hand(i));
+$('pfsT').oninput=e=>{T=+e.target.value*60;note='';if(auto)settle();else rec();dirty()};
+$('pfsSkip').onclick=()=>{for(let k=0;k<900&&busy();k++)tick(play);acc=0;dirty()};
+// ---- loop: runs only while the cabinet is on the screen, draws only when something moves
+let acc=0,last=0,raf=0,tCh=0,tDr=0,k0='',kc='';
+function adv(dt){const b=busy(),run=b&&slow?(slow===2?1:10):play?(fast?18000:3600):b?30:0;acc=run?acc+dt*run:0;while(acc>=1){acc--;const w=busy();tick(play);if(slow&&!w&&busy()){acc=0;break}}}
+function loop(now){raf=0;if(!vis||document.hidden){last=0;return}raf=requestAnimationFrame(loop);const dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(!ready||!v.offsetParent)return;adv(dt);
+ const o=now0(),E=(k,t,e)=>{const d=t-es[k];if(Math.abs(d)<e)es[k]=t;else{es[k]+=d*(RM?1:1-Math.exp(-dt*(play&&!busy()?14:5)));wake=true}};E('f',Math.acos(o.p),.0005);E('r',o.I/o.I0,.0005);E('q',o.q,.03);E('i',o.I,.03);
+ S.forEach((s,i)=>{const t=s.on?1:0,d=t-glow[i];if(d){glow[i]=Math.abs(d)<.02||RM?t:glow[i]+d*Math.min(1,dt*12);wake=true}if(fl[i]>0){fl[i]=Math.max(0,fl[i]-dt*1.4);wake=true}});
+ if(dp!==dt7){dp=dt7>dp?Math.min(7,dp+dt*6.5):Math.max(0,dp-dt*6.5);wake=true;if(dp===dt7)k0=''}
+ const mv=Math.abs(cam.x-to.x)+Math.abs(cam.y-to.y)+Math.abs(cam.w-to.w)>.4;if(mv){const s=1-Math.exp(-dt*5);cam.x+=(to.x-cam.x)*s;cam.y+=(to.y-cam.y)*s;cam.w+=(to.w-cam.w)*s;wake=true}else Object.assign(cam,to);
+ const k=[Math.floor(T/60),proc,mask(),pend,auto,play].join();if(k!==k0){k0=k;wake=true}if(note&&now>noteT||hold)wake=true;
+ const idle=!RM&&now-tDr>=32;if(!wake&&!idle)return;const w=wake;wake=false;tDr=now;
+ if(w){drawLcd();read();place()}drawMet(RM?null:now);draw(now);
+ if(now-tCh>120){const q=[Math.floor(T/60),mask()].join();if(q!==kc||pfs.redo){kc=q;pfs.redo=0;tCh=now;chart()}}}
+const go=()=>{if(vis&&!document.hidden&&!raf){last=0;wake=true;raf=requestAnimationFrame(loop)}};
+new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;if(!vis)release(false);go()}).observe(root);document.addEventListener('visibilitychange',go);
+// nothing is downloaded while the opening is on the screen
+const lio=new IntersectionObserver(e=>{if(!e[e.length-1].isIntersecting)return;lio.disconnect();(function w(){if($('intro'))setTimeout(w,400);else start()})()},{rootMargin:'700px'});lio.observe(v);
+new ResizeObserver(resize).observe(v);
+if(document.fonts&&document.fonts.load)document.fonts.load('700 40px "Chakra Petch"').then(dirty,()=>{});
+Object.defineProperties(pfs,Object.getOwnPropertyDescriptors({redo:1,S,hist,hist0,histS,tick,put,busy,settle,reset,now0,cam,G,PARTS,scrn,get T(){return T},set T(x){T=x;dirty()},get auto(){return auto},get pend(){return pend},get cnt(){return cnt},get mode(){return mode},door,get dp(){return dp},get part(){return part},get ready(){return ready}}));
+root.sim=pfs;if(RM)settle();else rec();resize();drawLcd();drawMet(null);read();chart()}
 /* ===== zoomable drawings ===== */
 document.querySelectorAll('figure img').forEach(i=>{i.classList.add('zoomable');if(!i.title)i.title='לחץ להגדלה'});
 (function(){const zv=document.getElementById('zv'),im=document.getElementById('zimg');let sc=1,tx=0,ty=0,fit=1;const ptr=new Map();let pinch=0;
