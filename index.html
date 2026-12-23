@@ -3619,7 +3619,7 @@ droneCam=function(t){const c=droneCamRaw(t);let d=yawAt(t+.12)-yawAt(t-.12);d=Ma
   function setT(){if(VM){T_SCAN=18.5;T_SCAN_END=21.6;T_RISE=21;RISE_D=3.2;T_HUB=24.2}else{T_SCAN=RE?19.4:12.5;T_SCAN_END=T_RISE=RE?21:14.1;RISE_D=RE?3.4:4.4;T_HUB=T_RISE+RISE_D}}const rv=el.querySelector('.rvid');
   function mk3d(){try{RE=real3d(rcv)}catch(err){console.error('3d film',err);RE=null}rcv.style.display=RE?'':'none';setT()}
   const vOK=!RM&&!/novid/.test(location.search)&&rv.canPlayType&&rv.canPlayType('video/mp4; codecs="avc1.640033"');
-  if(vOK){VM=true;RE={vid:1,size(){},frame(){}};rcv.style.display='none';const pw=innerWidth*(devicePixelRatio||1);const cn=navigator.connection||{},PC=matchMedia('(hover:hover) and (pointer:fine)').matches,slow=cn.saveData||/(^|-)2g$/.test(cn.effectiveType||'')||(!PC&&(cn.effectiveType==='3g'||(cn.downlink&&cn.downlink<5)));rv.src=TALL&&PHONE?'img/opening-xray-phone.mp4':slow||innerWidth<700||(!PC&&Math.min(screen.width,screen.height)<700)?'img/opening-xray-720.mp4':'img/opening-xray-1440.mp4';
+  if(vOK){VM=true;RE={vid:1,size(){},frame(){}};rcv.style.display='none';const pw=innerWidth*(devicePixelRatio||1);const cn=navigator.connection||{},PC=matchMedia('(hover:hover) and (pointer:fine)').matches,slow=cn.saveData||/(^|-)2g$/.test(cn.effectiveType||'')||(!PC&&(cn.effectiveType==='3g'||(cn.downlink&&cn.downlink<5)));rv.src=TALL&&PHONE?'img/opening-xray-phone.mp4':slow||innerWidth<700||(!PC&&Math.min(screen.width,screen.height)<700)?'img/opening-xray-720.mp4':'img/opening-xray-1440b.mp4';
    rv.addEventListener('error',()=>{if(!VM)return;VM=false;rv.remove();mk3d();size()});rv.load()}else{rv.remove();mk3d()}
   const vEl=()=>VM?rv:rcv;
   setT();
