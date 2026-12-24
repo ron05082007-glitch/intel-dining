@@ -21,7 +21,26 @@ async function gunzip(buf) {
   return await new Response(s).arrayBuffer();
 }
 
-function img(u) { return new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => ok(i); i.onerror = () => no(new Error(u)); i.src = u }) }
+const early = {};      // pictures asked for while the building is still on its way
+const warm = u => { (early[u] = load(u)).catch(() => 0) };
+// packed arrays (made by website-speed/loading/pack.py): header, gzip of the arrays, and what follows them (a picture)
+async function unpack(url) {
+  const r = await fetch(url); if (!r.ok) throw new Error(r.status);
+  const buf = await r.arrayBuffer(), m = 4 + new DataView(buf).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, m - 4)));
+  const src = new Uint8Array(await gunzip(new Uint8Array(buf, m, h.gz))), bin = new ArrayBuffer(h.n);
+  for (const k in h.b) {
+    const [o, l] = h.b[k], [es, st, mode] = h.f[k], s = src.subarray(o, o + l);
+    if (!mode) { new Uint8Array(bin, o, l).set(s); continue }
+    const out = new (es === 4 ? Uint32Array : es === 2 ? Uint16Array : Uint8Array)(bin, o, l / es), n = out.length, a = n / st;
+    const at = es === 4 ? i => s[i] | s[i + n] << 8 | s[i + 2 * n] << 16 | s[i + 3 * n] << 24 : i => s[i] | s[i + n] << 8;
+    if (mode === 2) for (let i = 0, next = 0; i < n; i++) { const d = at(i); out[i] = next - d; if (!d) next++ }      // counted back from the next new vertex
+    else for (let c = 0, i = 0; c < st; c++) for (let v = 0, p = 0, j = c; v < a; v++, i++, j += st) { const d = es === 1 ? s[i] : at(i); p = p + (es === 1 ? d : d >>> 1 ^ -(d & 1)) | 0; out[j] = p }      // differences
+  }
+  return {h, bin, rest: new Uint8Array(buf, m + h.gz)};
+}
+
+function img(u) { const p = early[u] || load(u); delete early[u]; return p }
+function load(u) { return new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => ok(i); i.onerror = () => no(new Error(u)); i.src = u }) }
 
 // ---------- GL
 function sh(t, s) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o }
@@ -61,8 +80,8 @@ function build() {
 
 function buf(kind, data) { const b = gl.createBuffer(); gl.bindBuffer(kind, b); gl.bufferData(kind, data, gl.STATIC_DRAW); return b }
 
-function geo(bin) {
-  const G = J.geo, view = (n, T) => { const [o, l] = G[n]; return new T(bin, o, l / T.BYTES_PER_ELEMENT) };
+function geo(bin, B) {
+  const view = (n, T) => { const [o, l] = B[n]; return new T(bin, o, l / T.BYTES_PER_ELEMENT) };
   // big
   vao.big = gl.createVertexArray(); gl.bindVertexArray(vao.big);
   buf(gl.ARRAY_BUFFER, view('big_pos', Int16Array)); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.SHORT, false, 0, 0);
@@ -85,14 +104,15 @@ function geo(bin) {
   gl.bindVertexArray(null);
 }
 
+const pic = f => DIR + (PH ? 'm_' : '') + f + '.jpg?b=5';
 async function textures(progress) {
-  const pre = PH ? 'm_' : '', S = PH ? 1024 : 2048;
+  const S = PH ? 1024 : 2048;
   tex.lm = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D_ARRAY, tex.lm);
   gl.texStorage3D(gl.TEXTURE_2D_ARRAY, Math.log2(S) + 1, gl.R8, S, S, NL);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
   let n = 0;
   await Promise.all(J.layers.map(async (L, i) => {
-    const im = await img(DIR + pre + 'lm_' + L + '.jpg?b=5');
+    const im = await img(pic('lm_' + L));
     gl.bindTexture(gl.TEXTURE_2D_ARRAY, tex.lm);
     gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, S, S, 1, gl.RED, gl.UNSIGNED_BYTE, im);
     progress(++n / (NL + 2));
@@ -103,7 +123,7 @@ async function textures(progress) {
   gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  const a = await img(DIR + pre + 'albedo.jpg?b=5');
+  const a = await img(pic('albedo'));
   tex.al = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex.al);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, a);
   gl.generateMipmap(gl.TEXTURE_2D);
@@ -397,12 +417,13 @@ async function open() {
   try {
     gl = cv.getContext('webgl2', {antialias: !PH, alpha: false, powerPreference: 'high-performance'});
     if (!gl) throw new Error('webgl2');
-    const [j, d, bin] = await Promise.all([
-      fetch(DIR + 'walk.json?b=5').then(r => r.json()), fetch(DIR + '../data.json').then(r => r.json()),
-      fetch(DIR + 'geo.json?b=5').then(r => { if (!r.ok) throw new Error(r.status); return r.json() }).then(g => { const s = atob(g.gz), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return gunzip(u) })]);
+    warm(pic('albedo'));
+    const [j, d, g] = await Promise.all([
+      fetch(DIR + 'walk.json?b=5').then(r => r.json()).then(j => { j.layers.forEach(L => warm(pic('lm_' + L))); return j }), fetch(DIR + '../data.json').then(r => r.json()),
+      unpack(DIR + 'geo.bin?b=6')]);
     J = j; D = d;
     const raw = atob(J.grid.bits); grid = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) grid[i] = raw.charCodeAt(i);
-    build(); geo(bin);
+    build(); geo(g.bin, g.h.b);
     await textures(p => L.textContent = Math.round(p * 100) + '%');
     if (!opened) return;
     P.x = (1300 - D.map[0]) / D.map[2]; P.y = -(590 - D.map[1]) / D.map[2]; P.yaw = -0.85; P.pitch = -0.14;

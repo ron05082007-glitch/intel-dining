@@ -21,10 +21,28 @@ const $ = (s, r = root) => r.querySelector(s);
 const ES = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const store = {get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} }};
 function el(tag, cls, html, par) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (par) par.appendChild(e); return e }
-function img(u) { return new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => no(new Error(u)); i.src = u }) }
+const early = {};      // pictures asked for while the building is still on its way
+const warm = u => { (early[u] = load(u)).catch(() => 0) };
+function img(u) { const p = early[u] || load(u); delete early[u]; return p }
+function load(u) { return new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => no(new Error(u)); i.src = u }) }
 async function gunzip(buf) {
   if (!('DecompressionStream' in window)) throw new Error('ds');
   return await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+}
+// packed arrays (made by website-speed/loading/pack.py): header, gzip of the arrays, and what follows them (a picture)
+async function unpack(url) {
+  const r = await fetch(url); if (!r.ok) throw new Error(r.status);
+  const buf = await r.arrayBuffer(), m = 4 + new DataView(buf).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, m - 4)));
+  const src = new Uint8Array(await gunzip(new Uint8Array(buf, m, h.gz))), bin = new ArrayBuffer(h.n);
+  for (const k in h.b) {
+    const [o, l] = h.b[k], [es, st, mode] = h.f[k], s = src.subarray(o, o + l);
+    if (!mode) { new Uint8Array(bin, o, l).set(s); continue }
+    const out = new (es === 4 ? Uint32Array : es === 2 ? Uint16Array : Uint8Array)(bin, o, l / es), n = out.length, a = n / st;
+    const at = es === 4 ? i => s[i] | s[i + n] << 8 | s[i + 2 * n] << 16 | s[i + 3 * n] << 24 : i => s[i] | s[i + n] << 8;
+    if (mode === 2) for (let i = 0, next = 0; i < n; i++) { const d = at(i); out[i] = next - d; if (!d) next++ }      // counted back from the next new vertex
+    else for (let c = 0, i = 0; c < st; c++) for (let v = 0, p = 0, j = c; v < a; v++, i++, j += st) { const d = es === 1 ? s[i] : at(i); p = p + (es === 1 ? d : d >>> 1 ^ -(d & 1)) | 0; out[j] = p }      // differences
+  }
+  return {h, bin, rest: new Uint8Array(buf, m + h.gz)};
 }
 function b64(s) { const r = atob(s), u = new Uint8Array(r.length); for (let i = 0; i < r.length; i++) u[i] = r.charCodeAt(i); return u }
 function script(u) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = () => no(new Error(u)); document.head.appendChild(s) }) }
@@ -127,7 +145,7 @@ function build() {
       c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/160.;o=vec4(c,1.);}`, []);
 }
 function buf(kind, data, dyn) { const b = gl.createBuffer(); gl.bindBuffer(kind, b); gl.bufferData(kind, data, dyn ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); return b }
-let H = null;      // header of hq/geo.json
+let H = null;      // header of hq/geo.bin
 const CL = {};     // the building in 8 m cells: {o: first index, n, b: box, d: distance}, so what is out of sight is not drawn
 function cells(k, idx, pos, nf, m) {     // sorts the triangles by cell; the last nf indices are floor (cells of their own), what lies under the floor goes
   const Q = H.q, C = 8 / Q[3], n = idx.length, id = new Uint8Array(n / 3), M = new Map(), out = new Uint32Array(n), low = (-.003 - Q[2]) / Q[3];
@@ -198,12 +216,13 @@ function probeTex() {
 }
 const mip = (t, lv) => { gl.texParameteri(t, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(t, gl.TEXTURE_MAG_FILTER, gl.LINEAR); if (lv != null) gl.texParameteri(t, gl.TEXTURE_MAX_LEVEL, lv); gl.texParameteri(t, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(t, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE) };
 const HD = DIR + 'hq/', HV = '?b=1';
+const PICS = ['l0.jpg', 'l1.jpg', 'l2.jpg', 'l3.jpg', 'l4.jpg', 'l5.jpg', 'mat_a.jpg', 'mat_n.jpg'], pic = f => HD + (LITE ? 'm_' : '') + f + HV;
 let LITE = PH;     // small pictures: phones and weak computers
 async function textures(progress) {
-  const pre = LITE ? 'm_' : '', T2 = gl.TEXTURE_2D, TA = gl.TEXTURE_2D_ARRAY, an = gl.getExtension('EXT_texture_filter_anisotropic'), af = t => { if (an) gl.texParameterf(t, an.TEXTURE_MAX_ANISOTROPY_EXT, LITE ? 4 : 8) };
+  const T2 = gl.TEXTURE_2D, TA = gl.TEXTURE_2D_ARRAY, an = gl.getExtension('EXT_texture_filter_anisotropic'), af = t => { if (an) gl.texParameterf(t, an.TEXTURE_MAX_ANISOTROPY_EXT, LITE ? 4 : 8) };
   tex.hf = !!gl.getExtension('EXT_color_buffer_float'); gl.getExtension('OES_texture_float_linear'); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-  let n = 0; const tick = x => { progress(++n / 10); return x }, get = f => img(HD + pre + f + HV).then(tick);
-  const ims = [0, 1, 2, 3, 4, 5].map(i => get(`l${i}.jpg`)), ma = get('mat_a.jpg'), mn = get('mat_n.jpg'), mu = img(HD + 'mural.jpg' + HV).then(tick).catch(() => null);
+  let n = 0; const tick = x => { progress(++n / 10); return x }, get = f => img(pic(f)).then(tick);
+  const ims = PICS.map(get), mn = ims.pop(), ma = ims.pop(), mu = img(HD + 'mural.jpg' + HV).then(tick).catch(() => null);
   // four grey light pictures become the channels of one texture
   const packTex = async (list, S) => {
     const t = gl.createTexture(); gl.bindTexture(T2, t); gl.texStorage2D(T2, 2, gl.RGBA8, S, S); mip(T2, 1); af(T2);
@@ -423,19 +442,15 @@ void main(){vec3 a=pow(texture2D(map,vUv).rgb,vec3(2.2));vec3 n=normalize(vN);ve
  #include <tonemapping_fragment>
  #include <encodings_fragment>
 }`;
-// all avatars ship in one pack: {name: {h: mesh+animations, t: base64 jpg texture}}
-let PACK = null;
-function peoplePack() {
-  return PACK || (PACK = fetch(DIR + (PH ? 'm_' : '') + 'people.json' + ((SRC.match(/\?[^#]*/) || [''])[0]))
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json() })
-    .catch(e => { PACK = null; throw e }));
+// one file per avatar: mesh, animations and a jpg texture
+const PACK = {};
+function avatarFile(name) {
+  return PACK[name] || (PACK[name] = unpack(DIR + 'people/' + (PH ? 'm_' : '') + name + '.bin?b=1').finally(() => { delete PACK[name] }));
 }
 async function loadAvatar(name) {
   if (AV[name]) return AV[name];
-  const e = (await peoplePack())[name]; if (!e) throw new Error('avatar ' + name);
-  const h = e.h;
-  const bin = await gunzip(b64(h.gz));
-  const v = (k, Ty) => { const [o, l] = h.offs[k]; return new Ty(bin, o, l / Ty.BYTES_PER_ELEMENT) };
+  const {h, bin, rest} = await avatarFile(name);
+  const v = (k, Ty) => { const [o, l] = h.b[k]; return new Ty(bin, o, l / Ty.BYTES_PER_ELEMENT) };
   const g = new T.BufferGeometry();
   g.setAttribute('position', new T.BufferAttribute(v('pos', Float32Array), 3));
   g.setAttribute('normal', new T.BufferAttribute(v('nrm', Int8Array), 3, true));
@@ -451,7 +466,7 @@ async function loadAvatar(name) {
     anims[k] = {tex: t, n: a.n, ping: a.ping, fps: a.fps, nb: h.bones};
   }
   const TL = new T.TextureLoader();
-  const url = URL.createObjectURL(new Blob([b64(e.t)], {type: 'image/jpeg'}));
+  const url = URL.createObjectURL(new Blob([rest], {type: 'image/jpeg'}));
   const map = TL.load(url, () => URL.revokeObjectURL(url));
   map.flipY = false;     // uv rows were written bottom-up like the images
   map.anisotropy = PH ? 4 : 8; map.generateMipmaps = true; map.minFilter = T.LinearMipmapLinearFilter;
@@ -855,14 +870,14 @@ function buildBasement() {
 // the transformer room modelled and light-baked in Blender Cycles (loads_game/bsm_bake.py): one mesh, one texture
 function loadBakedRoom(g0, stand) {
   const sc0 = scene;
-  fetch(DIR + 'basement.json' + ((SRC.match(/\?[^#]*/) || [''])[0])).then(r => r.ok ? r.json() : null).then(B => {
-    if (!B || scene !== sc0) return;
+  unpack(DIR + 'basement.bin?b=1').then(({h, bin}) => {
+    if (scene !== sc0) return;
+    const v = (k, Ty) => { const [o, l] = h.b[k]; return new Ty(bin, o, l / Ty.BYTES_PER_ELEMENT) };
     const geo = new T.BufferGeometry();
-    geo.setAttribute('position', new T.BufferAttribute(new Float32Array(b64(B.pos).buffer), 3));
-    geo.setAttribute('uv', new T.BufferAttribute(new Uint16Array(b64(B.uv).buffer), 2, true));
-    geo.setIndex(new T.BufferAttribute(B.i16 ? new Uint16Array(b64(B.idx).buffer) : new Uint32Array(b64(B.idx).buffer), 1));
-    const url = URL.createObjectURL(new Blob([b64(PH ? B.mtex : B.tex)], {type: 'image/jpeg'}));
-    const tx = new T.TextureLoader().load(url, () => { URL.revokeObjectURL(url); if (scene !== sc0) return; stand.visible = false; g0.add(mesh) });
+    geo.setAttribute('position', new T.BufferAttribute(v('pos', Float32Array), 3));
+    geo.setAttribute('uv', new T.BufferAttribute(v('uv', Uint16Array), 2, true));
+    geo.setIndex(new T.BufferAttribute(v('idx', h.i16 ? Uint16Array : Uint32Array), 1));
+    const tx = new T.TextureLoader().load(DIR + (PH ? 'm_' : '') + 'basement.jpg?b=1', () => { if (scene !== sc0) return; stand.visible = false; g0.add(mesh) });
     tx.encoding = T.sRGBEncoding; tx.anisotropy = PH ? 4 : 8;
     const mesh = new T.Mesh(geo, new T.MeshBasicMaterial({map: tx, toneMapped: false})); mesh.frustumCulled = false;
   }).catch(e => console.warn('basement', e));
@@ -1549,11 +1564,12 @@ async function open(mode, host) {
     gl = cv.getContext('webgl2', {antialias: !QUAL, alpha: false, powerPreference: 'high-performance', stencil: false});
     if (!gl) throw new Error('webgl2');
     DYN.ext = gl.getExtension('EXT_disjoint_timer_query_webgl2'); DYN.q = null; DYN.rs = 1;
-    if (!window.THREE) await script(THREE_URL);
-    T = window.THREE;
+    // everything the first picture needs is asked for at once; the pictures wait in img() until the building is up
+    PICS.forEach(f => warm(pic(f))); warm(HD + 'mural.jpg' + HV); avatarFile('Chef_Female_01').catch(() => 0);
     const [j, d, g, bin] = await Promise.all([
       fetch(WDIR + 'walk.json' + BV).then(r => r.json()), fetch(WDIR + '../data.json').then(r => r.json()), fetch(DIR + 'game.json?v=10').then(r => r.json()),
-      fetch(HD + 'geo.json' + HV).then(r => { if (!r.ok) throw new Error(r.status); return r.json() }).then(x => { H = x; const b = gunzip(b64(x.gz)); x.gz = null; return b })]);
+      unpack(HD + 'geo.bin' + HV).then(x => { H = x.h; return x.bin }), window.THREE || script(THREE_URL)]);
+    T = window.THREE;
     J = j; D = d; G = g;
     grid = b64(J.grid.bits); freeDoorCells();
     Object.assign(BC, G.bc);
@@ -1605,6 +1621,7 @@ async function loadPeople() {
     const ds = G.diners.filter((_, i) => !PH || i % 3 === 0).slice(0, PH ? 40 : 120);
     for (let k = 0; k < DINERS.length; k++) {
       const name = DINERS[k];
+      for (const next of DINERS.slice(k + 1, k + 3)) if (!AV[next]) avatarFile(next).catch(() => 0);
       await loadAvatar(name); if (!opened) return;
       ds.forEach(([x, y, rot, fy], i) => { if (i % DINERS.length !== k) return; const p = person(name, 'sit', x, y, Math.atan2(fy, 0) + (Math.random() - .5) * .15); if (p) p.t = Math.random() * 100 });
       if (name === 'Male_Adult_04') {   // a kitchen porter walking the corridor
