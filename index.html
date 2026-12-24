@@ -963,6 +963,40 @@ html.jr-land .jr-st.idle .jr-ctl{opacity:0;pointer-events:none}
 .fsWt{margin:0 0 6px;font-size:13.5px;color:var(--mut);max-width:none}#fsWv{display:block;width:100%;height:232px}
 .fsV button:focus-visible{outline:3px solid var(--T);outline-offset:2px}
 @media(max-width:820px){.fsCams button,.fsLbB{padding:0 10px;font-size:13px}.fsCams{left:7px;bottom:7px}.fsLbB{right:7px;bottom:7px}.sm .smg>.smp:nth-child(2){order:-1}.fsV{aspect-ratio:1/.98;margin-inline:-4px}#fsLb button{font-size:12px;padding:2px 7px}.fsCap{font-size:13.5px}.fsInfo{font-size:14px}}
+.fsFx{display:flex;flex-wrap:wrap;gap:6px}.fsFx:not(:has(button:not([hidden]))){display:none}.fsFx{margin-bottom:14px}
+/* computer: controls, picture, curve and readings together in one screen */
+@media(min-width:900px){
+.sm#fsim{--fsTop:134px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ctl ctl" "act msg" "main main" "chk chk" "knd knd" "det det";gap:8px 12px;padding:10px 12px}
+#fsim>*{margin:0!important}
+#fsim .smc{grid-area:ctl;grid-template-columns:minmax(0,1.25fr) auto minmax(0,1fr) auto;gap:14px;align-items:end}
+#fsim label,#fsim .lb{font-size:12.5px;line-height:16px;margin-bottom:3px;white-space:nowrap}#fsim input[type=range]{display:block}
+#fsim select{min-height:38px;padding:4px 10px;font-size:15px}
+#fsim .smb button{min-height:38px;padding:4px 11px;font-size:14px}#fsim .smb button.go{padding-inline:18px}
+#fsim input[type=range]{height:38px}#fsSo{display:block;line-height:38px}
+#fsAct{grid-area:act;align-content:center;flex-wrap:nowrap}
+#fsim .smr{grid-area:msg;min-height:44px;padding:3px 12px;font-size:14px;line-height:1.35;display:flow-root;align-content:center}
+.fsMain{grid-area:main;display:grid;height:clamp(230px,calc(100vh - var(--fsTop) - 164px - var(--fsK,0px) - var(--fsN,0px)),440px);height:clamp(230px,calc(100svh - var(--fsTop) - 164px - var(--fsK,0px) - var(--fsN,0px)),440px);grid-template-columns:minmax(0,1.12fr) minmax(0,.5fr) minmax(0,.5fr);grid-template-rows:auto minmax(0,1fr);gap:8px}
+.fsMain .fsV{grid-row:1/3;grid-column:1;aspect-ratio:auto;margin:0;min-height:0}
+.fsMain .smg,.fsMain .smp:nth-child(2){display:contents}
+.fsMain .smm{grid-row:1;grid-column:2/4;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0!important}
+.fsMain .smm>div{padding:3px 8px 5px}.fsMain .smm span{font-size:12px;white-space:nowrap}.fsMain .smm b{font-size:17px}.fsMain .smm b.he{font-size:15.5px;line-height:23px}.fsMain .smm i{height:3px;margin-top:0}
+.fsMain .smp:nth-child(1),.fsWp{grid-row:2;min-height:0;min-width:0;overflow:hidden;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:6px}
+.fsMain .smp:nth-child(1){grid-column:2}#fsG{height:100%}
+.fsWp{grid-column:3;display:flex;flex-direction:column}.fsWp .fsWt{font-size:12px;line-height:1.35;margin:0 0 4px}#fsWv{flex:1;min-height:0;height:0}
+.fsFx{grid-area:main;align-self:start;justify-self:start;z-index:2;padding:8px}
+#fsim .fsFx button{background:rgba(8,14,24,.92);border-color:#ffc247;color:#ffe3a6}
+#fsim .smk{grid-area:chk;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:2px 14px}
+#fsim .smk li{font-size:12.5px;line-height:1.35;grid-template-columns:auto minmax(0,1fr);gap:5px}
+#fsKind{grid-area:knd;font-size:12.5px}#fsim details{grid-area:det}
+.fsMain #fsLb button{font-size:12px;padding:1px 7px}.fsMain .fsCams button,.fsMain .fsLbB{min-height:34px;padding:0 11px;font-size:13px}.fsMain .fsInfo{bottom:52px;font-size:13.5px;line-height:1.45}.fsMain .fsCap{font-size:13.5px;padding:5px 11px;top:8px;right:8px}}
+@media(min-width:900px) and (max-height:760px){.sm#fsim{--fsTop:74px}html.fsOn #v-protection .toc{position:static}
+/* a link to this section stops with the simulation itself under the top bar (the page adds 170px of scroll padding) */
+#r-sim{scroll-margin-top:-195px}}
+@media(min-width:900px) and (max-width:1099px){#fsim .smc{gap:10px;grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr) auto}#fsim label,#fsim .lb{font-size:11.5px}#fsim .smb button{padding-inline:8px;font-size:13px}
+.fsMain .smm span{font-size:11px;overflow:hidden;text-overflow:ellipsis}.fsMain .smm>div{padding-inline:6px}.fsWp .fsWt{display:none}#fsim .smk li{font-size:12px}#fsG text{font-size:11px}}
+/* a note or a longer check takes its height from the picture row, so all of it still fits */
+@media(min-width:900px){#fsim:has(#fsKind:not([hidden])){--fsN:26px}#fsim:has(.smk .x){--fsK:28px}}
+@media(min-width:900px) and (max-width:1099px){#fsim{--fsK:16px}#fsim:has(.smk .x){--fsK:32px}}
 </style>
 <style id="srcs-css">
 .srcs{display:grid;grid-template-columns:1fr 1fr;gap:18px 48px;margin:20px 0 28px}
@@ -1599,8 +1633,10 @@ body.chbg #fxBg{visibility:hidden}
     <div id="fsSw"><span class="lb">זרם הקצר המחושב בסוף הקו</span><output id="fsSo" dir="ltr" style="font-size:22px"></output></div>
     <div><span class="lb">חתך הכבל</span><div class="smb" id="fsS"></div></div>
    </div>
-   <div class="smb" style="margin-bottom:14px"><button class="go" id="fsGo">צור תקלה</button><button id="fsR">איפוס</button><button class="dg" id="fsN" aria-pressed="false">בלי מבטח</button><button id="fsFix" hidden>תקן את התקלה</button><button id="fsUp" hidden>הרם את הידית</button></div>
+   <div class="smb" id="fsAct" style="margin-bottom:14px"><button class="go" id="fsGo">צור תקלה</button><button id="fsR">איפוס</button><button class="dg" id="fsN" aria-pressed="false">בלי מבטח</button></div>
+   <div class="smb fsFx"><button id="fsFix" hidden>תקן את התקלה</button><button id="fsUp" hidden>הרם את הידית</button></div>
    <p class="fsWt" id="fsKind" hidden>החתך מציג מא״ז. במפסק הזה המבנה הפנימי שונה, אבל עקרון הפעולה זהה, והזמנים מחושבים לפי האופיין שלו.</p>
+   <div class="fsMain" id="fsMain">
    <div class="fsV" id="fsV">
     <canvas id="fsCv" role="img" aria-label="מא״ז בחתך וכבל שמחובר אליו: דו־מתכת, סליל, מגעים, תא כיבוי, מוליך ובידוד"></canvas>
     <div id="fsLb"></div>
@@ -1613,7 +1649,8 @@ body.chbg #fxBg{visibility:hidden}
    <div class="smg">
     <div class="smp"><svg id="fsG" height="390" role="img" aria-label="אופיין הניתוק של המבטח מול גבול הכבל, זרם מול זמן"></svg></div>
     <div class="smp"><div class="smm" style="margin:0 0 10px"><div><span>זרם</span><b id="fsI"></b></div><div><span>זמן מתחילת התקלה</span><b id="fsT"></b></div><div><span>טמפרטורת המוליך</span><b id="fsH"></b><i><em id="fsHb"></em></i></div><div><span>המבטח</span><b class="he" id="fsB"></b></div></div>
-     <p class="fsWt" id="fsWt"></p><canvas id="fsWv" role="img" aria-label="גרף לאורך זמן התקלה"></canvas></div>
+     <div class="fsWp"><p class="fsWt" id="fsWt"></p><canvas id="fsWv" role="img" aria-label="גרף לאורך זמן התקלה"></canvas></div></div>
+   </div>
    </div>
    <p class="smr" id="fsX" aria-live="polite"></p>
    <ul class="smk" id="fsK"></ul>
@@ -4874,15 +4911,15 @@ function shortWave(c,Isc,opts){
 
 /* ---------- chart ---------- */
 var COL={T:'#3cc8ff',S:'#ffc247',R:'#ff5266',G:'#39e6a0',m:'#8ea6c2',i:'#e9f3ff',l:'rgba(120,180,255,.16)',l2:'rgba(120,180,255,.07)'},uid=0;
-/* chart(svg, {height:390, colors:{...}, text:{breaker,cable,x,y}}). The svg fills its CSS width; 1 unit = 1 px.
+/* chart(svg, {height:390 or a function, colors:{...}, text:{breaker,cable,x,y}}). The svg fills its CSS width; 1 unit = 1 px.
    draw({c, cable(I)->s, Ib, Iz, Isc, noBreaker, xmax}) redraws the static part and clears the dot; Isc may be left out.
    moveDot(I, t) moves the dot and extends its trail (cheap: 3 attributes). moveDot(null) hides it. clearTrail() starts a new trail.
    Call draw again on resize. */
 function chart(svg,opts){
  var o=opts||{},C=Object.assign({},COL,o.colors),X=Object.assign({breaker:'המבטח',cable:'הכבל ב־250°C',x:'זרם (A)',y:'זמן ניתוק ↑'},o.text),
-  H=o.height||390,T0=.001*(o.tminMs||5),T1=2e4,l=50,rr=10,tt=26,bb=44,gx,gy,dot,tr,trail=[],id='tcc'+(++uid),last;
+  H=390,T0=.001*(o.tminMs||5),T1=2e4,l=50,rr=10,tt=26,bb=44,gx,gy,dot,tr,trail=[],id='tcc'+(++uid),last;
  var f1=function(v){return v.toFixed(1)};
- function draw(s){last=s;var c=s.c,W=svg.clientWidth||340,B=band(c.ty,c.In,letter(c)),Ir=c.Ir,mg=c.mg,b=H-bb,right=W-rr;
+ function draw(s){last=s;var c=s.c,W=svg.clientWidth||340,B=band(c.ty,c.In,letter(c)),Ir=c.Ir,mg=c.mg,b,right=W-rr;H=(typeof o.height==='function'?o.height():o.height)||390;b=H-bb;
   svg.style.direction='ltr';svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('height',H);
   var x0=Math.min(s.Ib||Ir,Ir)*.7,x1=s.xmax||Math.max((s.Isc||0)*1.6,mg[1]*2.2),lx=ln(x1/x0),ly=ln(T1/T0);
   gx=function(v){return l+(right-l)*ln(Math.min(Math.max(v,x0),x1)/x0)/lx};
@@ -4975,7 +5012,7 @@ const tmH=t=>t<1?`${bd(Math.round(t*1000))} אלפיות שנייה`:t<60?`${bd(
 const hot=T=>T<=90?C.G:T<250?C.S:C.R;
 
 /* ---- trip curve and cable limit (curves.js) */
-const ch=TRIP.chart($('fsG')),chart=()=>{const h0=T0();ch.draw({c,cable:I=>heat(I,h0,S).to(250),Ib:c.Ib,Iz:iz(S),Isc:isc(S),noBreaker:noB})};
+const ch=TRIP.chart($('fsG'),{height:()=>innerWidth<900?390:Math.max(190,$('fsG').clientHeight)}),chart=()=>{const h0=T0();ch.draw({c,cable:I=>heat(I,h0,S).to(250),Ib:c.Ib,Iz:iz(S),Isc:isc(S),noBreaker:noB})};
 /* ---- picture: rendered layers of one fixed camera, listed in LY. ps = what the breaker shows now */
 const LY={"dir":"img/brk/","box":{"bend":[0.36,0.26074,0.12667,0.47407],"mech":[0.22333,0.0,0.26333,0.70519],"arc":[0.04333,0.0,0.60333,0.97778],"cable":[0.54667,0.27259,0.45333,0.72741]},"layer":{"base":null,"bend00":"bend","bend01":"bend","bend02":"bend","bend03":"bend","bend04":"bend","bend05":"bend","bend06":"bend","bend07":"bend","bend08":"bend","bend09":"bend","openS0":"mech","openS1":"mech","openS2":"mech","openS3":"mech","openS4":"mech","openS5":"mech","openS6":"mech","openS7":"mech","openT0":"mech","openT1":"mech","openT2":"mech","openT3":"mech","openT4":"mech","openT5":"mech","openT6":"mech","openT7":"mech","cool0":"mech","cool1":"mech","cool2":"mech","cool3":"mech","cool4":"mech","reset0":"mech","reset1":"mech","reset2":"mech","reset3":"mech","reset4":"mech","arc0":"arc","arc1":"arc","arc2":"arc","arc3":"arc","arc4":"arc","arc5":"arc","cable90":"cable","cable160":"cable","cable250":"cable","cableM":"cable"}},PO={"part":{"handle":[0.2732,0.1176],"handle_tripped":[0.3687,0.0978],"handle_axle":[0.3298,0.25],"terminal_supply":[0.1216,0.5838],"terminal_load":[0.542,0.5748],"coil":[0.245,0.4414],"plunger":[0.3196,0.4309],"plunger_struck":[0.3449,0.4304],"fixed_contact":[0.3351,0.5591],"moving_contact":[0.3471,0.5593],"moving_contact_open":[0.3876,0.5625],"arm":[0.3641,0.4712],"arm_open":[0.3873,0.4695],"pivot":[0.3728,0.3551],"latch":[0.4047,0.3107],"trip_lever":[0.4356,0.3645],"opening_spring":[0.4076,0.4161],"braid":[0.4097,0.5593],"bimetal":[0.4657,0.5716],"bimetal_tip":[0.4648,0.4173],"bimetal_tip_bent":[0.4405,0.4177],"adjusting_screw":[0.5386,0.7422],"arc_runner_fixed":[0.2734,0.6288],"arc_runner_moving":[0.4212,0.6276],"arc_chute":[0.3362,0.7315],"housing":[0.1493,0.7332],"din_rail":[0.3309,0.9445],"rail_clip":[0.5374,0.8455],"supply_wire":[0.0558,0.5918],"conductor":[0.8488,0.5742],"insulation":[0.652,0.5836],"sheath":[0.6945,0.5876],"insulation_cut":[0.8498,0.513]},"current_path":[[-0.0149,0.5934],[0.1216,0.5838],[0.1761,0.5119],[0.2074,0.4913],[0.245,0.4414],[0.2843,0.4898],[0.3105,0.5302],[0.3311,0.5639],[0.3522,0.5592],[0.3643,0.4987],[0.4097,0.5593],[0.4559,0.4711],[0.4664,0.5934],[0.4685,0.7663],[0.479,0.6908],[0.5003,0.647],[0.5003,0.538],[0.542,0.5748],[0.6068,0.5799],[0.756,0.5762],[1.0024,0.5709]],"current_path_arc":[[-0.0149,0.5934],[0.1216,0.5838],[0.1761,0.5119],[0.2074,0.4913],[0.245,0.4414],[0.2843,0.4898],[0.3105,0.5302],[0.3311,0.5639],[0.3113,0.6126],[0.2545,0.6358],[0.2431,0.7296],[0.3362,0.7315],[0.4316,0.7249],[0.4356,0.7967],[0.4755,0.7945],[0.479,0.6908],[0.5003,0.647],[0.5003,0.538],[0.542,0.5748],[0.6068,0.5799],[0.756,0.5762],[1.0024,0.5709]],"breaker_box":[[0.048,0.0492],[0.6311,0.9017]]},v=$('fsV'),cv=$('fsCv'),cx=cv.getContext('2d',{alpha:false}),PH=!matchMedia('(hover:hover) and (pointer:fine)').matches&&Math.min(screen.width,screen.height)<700,im={};
 const pic=async n=>{for(let k=0;k<2;k++)try{const r=await fetch(LY.dir+(PH?'m-':'d-')+n+'.webp');if(!r.ok)continue;const b=await r.blob();if(self.createImageBitmap)try{return await createImageBitmap(b)}catch(e){}const g=new Image(),u=URL.createObjectURL(b);g.src=u;await g.decode();return g}catch(e){}return null};
@@ -4985,7 +5022,7 @@ async function load(){if(started)return;started=true;im.base=await pic('base');i
 const ps={mech:null,arc:0,cut:false,bend:0};   // mech: name of the breaker layer, arc: 0..1 glow, cut: contacts apart
 const near=n=>{if(!n||im[n])return n;return null};
 /* views as [centre x, centre y, width] of the picture; the height follows the frame */
-const wide=()=>v.clientWidth>620,VW={all:()=>[.5,.5,1],brk:()=>[.335,.49,wide()?.8:.62],cab:()=>[.79,.55,wide()?.6:.44],bim:()=>[.42,.48,wide()?.52:.42],arc:()=>[.335,.56,wide()?.56:.44]};
+const wide=()=>innerWidth>700,VW={all:()=>[.5,.5,1],brk:()=>[.335,.49,wide()?.8:.62],cab:()=>[.79,.55,wide()?.6:.44],bim:()=>[.42,.48,wide()?.52:.42],arc:()=>[.335,.56,wide()?.56:.44]};
 const cam={x:.5,y:.5,w:1},to={x:.5,y:.5,w:1};let view='all',auto=true,sz={w:1,h:1,d:1};
 function aim(n){view=n;const a=sz.w/sz.h,V=VW[n]();let w=Math.min(V[2],1,a*9/16);const h=w/a*16/9;to.w=w;to.x=Math.min(1-w/2,Math.max(w/2,V[0]));to.y=Math.min(1-h/2,Math.max(h/2,V[1]));press($('fsCam'),b=>b.dataset.v===n);if(RM)Object.assign(cam,to);wake=true}
 const follow=n=>{if(auto)aim(n)},rest=()=>wide()?'all':noB?'cab':'brk';
@@ -5014,7 +5051,7 @@ function labelsAt(){cx.setTransform(sz.d,0,0,sz.d,0,0);const seen=[];for(const[k
   const ex=Math.max(a,Math.min(a+w,x)),ey=Math.max(d,Math.min(d+h,y));if(Math.hypot(ex-x,ey-y)>6){cx.strokeStyle='rgba(200,232,255,.9)';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(ex,ey);cx.lineTo(x,y);cx.stroke()}cx.fillStyle='#fff';cx.beginPath();cx.arc(x,y,2.8,0,7);cx.fill()}}
 /* ---- second graph: temperature of the conductor (overload) or the short-circuit wave */
 const wv=$('fsWv'),wx=wv.getContext('2d');let wave=null;
-function graph(){const W=wv.clientWidth,H=wv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!W)return;if(wv.width!==Math.round(W*d)){wv.width=Math.round(W*d);wv.height=Math.round(H*d)}const g=wx;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);g.font='600 12px Heebo,Arial,sans-serif';g.textBaseline='middle';g.direction='ltr';const l=44,r=10,t=10,b=24,tx=(s,x,y,col,al='left')=>{g.fillStyle=col;g.textAlign=al;g.fillText(s,x,y)},ln=(x0,y0,x1,y1,col,w=1,ds=[])=>{g.strokeStyle=col;g.lineWidth=w;g.setLineDash(ds);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([])};
+function graph(){const W=wv.clientWidth,H=wv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!W)return;if(wv.width!==Math.round(W*d)||wv.height!==Math.round(H*d)){wv.width=Math.round(W*d);wv.height=Math.round(H*d)}const g=wx;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);g.font='600 12px Heebo,Arial,sans-serif';g.textBaseline='middle';g.direction='ltr';const l=44,r=10,t=10,b=24,tx=(s,x,y,col,al='left')=>{g.fillStyle=col;g.textAlign=al;g.fillText(s,x,y)},ln=(x0,y0,x1,y1,col,w=1,ds=[])=>{g.strokeStyle=col;g.lineWidth=w;g.setLineDash(ds);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([])};
  if(f==='short'){const w=wave,m=1.12*Math.max(w.ipPeak,w.iPeak),gx=q=>l+(W-l-r)*(q+.002)/.022,mid=(H-b+t)/2,gy=q=>mid-q/m*(H-b-t)/2,now=st.on?st.t:-.002;
   const kA=m>1500?1e3:1,step=[.05,.1,.2,.5,1,2,5,10,20,50,100,200,500,1e3].find(q=>m/kA/q<3.2);for(let q=-3;q<=3;q++){const y=gy(q*step*kA);if(y<t||y>H-b)continue;ln(l,y,W-r,y,q?C.l:'rgba(142,166,194,.6)');tx((q*step).toFixed(step<1?1:0),l-6,y,C.m,'right')}tx(kA>1?'kA':'A',4,t+4,C.m);
   for(const q of[0,5,10,15,20]){ln(gx(q/1e3),t,gx(q/1e3),H-b,C.l);tx(q+(q===20?'':' ms'),gx(q/1e3),H-10,C.m,q===20?'right':'center')}
@@ -5095,11 +5132,15 @@ $('fsF').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset
 $('fsS').onclick=e=>{const b=e.target.closest('button');if(!b)return;S=+b.dataset.s;press($('fsS'),x=>x===b);all()};
 $('fsM').oninput=()=>{labels();if(st.on){idle();paint()}};
 $('fsN').onclick=()=>{noB=!noB;$('fsN').setAttribute('aria-pressed',noB);auto=true;all()};
-$('fsGo').onclick=()=>{auto=true;$('fsInfo').hidden=true;begin();if(!wide())v.scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('fsGo').onclick=()=>{auto=true;$('fsInfo').hidden=true;begin();if(!wide())return v.scrollIntoView({block:'nearest',behavior:'smooth'});
+ // computer: everything fits one screen, so bring all of it into view
+ const r=$('fsMain').getBoundingClientRect(),q=$('fsim').getBoundingClientRect();if(innerWidth>=900&&(q.top<64||r.bottom>innerHeight))scrollTo({top:scrollY+q.top-parseFloat(getComputedStyle($('fsim')).getPropertyValue('--fsTop')),behavior:RM?'auto':'smooth'})};
 $('fsUp').onclick=()=>{if(!st.trip||run)return;auto=true;follow('brk');$('fsUp').hidden=$('fsFix').hidden=true;if(RM){const F=fixed;F?idle():begin();return paint()}tail={k:'up',e:0,again:!fixed};wake=true};
 $('fsFix').onclick=()=>{fixed=true;fixB();msg('ok','התקלה תוקנה. עכשיו אפשר להרים את הידית של המא״ז.')};
 $('fsR').onclick=()=>{S=c.S;noB=false;f='over';$('fsM').value=35;auto=true;$('fsN').setAttribute('aria-pressed',false);press($('fsF'),b=>b.dataset.f==='over');sizes();all()};
-size();$('fsLab').textContent=lbT();$('fsLab').setAttribute('aria-label','תוויות');sizes();typ();all();let pw=0;new ResizeObserver(()=>{const w=$('fsG').clientWidth;if(w&&w!==pw){pw=w;chart();size();paint()}}).observe($('fsG'));
+size();$('fsLab').textContent=lbT();$('fsLab').setAttribute('aria-label','תוויות');sizes();typ();all();let pw='';const ro=new ResizeObserver(()=>{const w=$('fsG').clientWidth,k=[w,innerWidth<900?0:$('fsG').clientHeight,v.clientWidth,v.clientHeight,wv.clientHeight].join();if(w&&k!==pw){pw=k;chart();size();$('fsLab').textContent=lbT();paint()}});for(const e of[$('fsG'),v,wv])ro.observe(e);
+// short windows: the row of section buttons gives its place to the simulation while it is on the screen
+new IntersectionObserver(e=>document.documentElement.classList.toggle('fsOn',e[e.length-1].isIntersecting),{rootMargin:'-64px 0px -45% 0px'}).observe($('fsim'));
 new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;go()}).observe(v);document.addEventListener('visibilitychange',go);
 const lio=new IntersectionObserver(e=>{if(!e[e.length-1].isIntersecting)return;lio.disconnect();(function w(){if($('intro'))setTimeout(w,400);else load()})()},{rootMargin:'700px'});lio.observe(v);
 $('fsim').sim={get st(){return st},get run(){return run},get tail(){return tail},ps,im,get ready(){return ready},get wave(){return wave},cam,ff(){while(run)stepRun(.05);while(tail)stepTail(.05)}};
