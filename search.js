@@ -30,7 +30,7 @@ function textOf(root,stop){ // text after a heading, up to the next one
  const walk=e=>{for(const c of e.childNodes){if(n>6000)return true;
   if(c===root){on=true;continue}
   if(c.nodeType===3){if(on&&c.nodeValue.trim()){out.push(c.nodeValue);n+=c.nodeValue.length}}
-  else if(c.nodeType===1){if(on&&stop.has(c))return true;if(c.matches(SKIP))continue;if(walk(c))return true;if(on)out.push(' ')}}
+  else if(c.nodeType===1){if(on&&stop.has(c))return true;if(c.matches(SKIP))continue;if(walk(c))return true;if(on&&!c.matches('.tm'))out.push(' ')}}
   return false};
  walk(root.closest('.view'));return out.join('').replace(/\s+/g,' ').trim()}
 function build(){
