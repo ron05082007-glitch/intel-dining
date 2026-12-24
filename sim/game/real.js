@@ -445,7 +445,7 @@ void main(){vec3 a=pow(texture2D(map,vUv).rgb,vec3(2.2));vec3 n=normalize(vN);ve
 // one file per avatar: mesh, animations and a jpg texture
 const PACK = {};
 function avatarFile(name) {
-  return PACK[name] || (PACK[name] = unpack(DIR + 'people/' + (PH ? 'm_' : '') + name + '.bin?b=1').finally(() => { delete PACK[name] }));
+  return PACK[name] || (PACK[name] = unpack(DIR + 'people/' + (PH ? 'm_' : '') + name + '.bin?b=1').catch(e => { delete PACK[name]; throw e }));
 }
 async function loadAvatar(name) {
   if (AV[name]) return AV[name];
@@ -470,6 +470,7 @@ async function loadAvatar(name) {
   const map = TL.load(url, () => URL.revokeObjectURL(url));
   map.flipY = false;     // uv rows were written bottom-up like the images
   map.anisotropy = PH ? 4 : 8; map.generateMipmaps = true; map.minFilter = T.LinearMipmapLinearFilter;
+  delete PACK[name];
   return (AV[name] = {geo: g, anims, map, h: h.height});
 }
 function frameOf(a, t) {
