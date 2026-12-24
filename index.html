@@ -934,6 +934,22 @@ html.jr-land .jr-st.idle .jr-ctl{opacity:0;pointer-events:none}
 .sm details{margin-top:12px;font-size:14px;color:var(--mut)}.sm summary{cursor:pointer;min-height:32px;color:var(--ink)}
 .sm [hidden]{display:none!important}
 @media(max-width:820px){.smg,.smc{grid-template-columns:minmax(0,1fr)}.sm{padding:12px}.smm b{font-size:18px}.smm b.he{font-size:16px}}
+.fsV{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#5d666e;aspect-ratio:16/8.4;margin-bottom:14px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.fsV canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fsLb{position:absolute;inset:0;pointer-events:none}#fsLb[hidden]{display:none}
+#fsLb button{position:absolute;left:0;top:0;pointer-events:auto;border:1px solid rgba(120,200,255,.5);background:rgba(8,14,24,.86);color:#fff;border-radius:7px;padding:3px 9px;font:600 13px/1.45 Heebo,sans-serif;white-space:nowrap;cursor:pointer;will-change:transform}
+#fsLb button::after{content:"";position:absolute;inset:-9px -3px}
+.fsCap{position:absolute;top:10px;right:10px;padding:7px 13px;border-radius:11px;background:rgba(8,14,24,.92);border:1px solid #ffc247;color:#ffe3a6;font:700 14.5px/1.4 Heebo,sans-serif;max-width:calc(100% - 20px)}
+.fsCams{position:absolute;left:10px;bottom:10px;display:flex;gap:5px}
+.fsCams button,.fsLbB{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(60,200,255,.45);background:rgba(8,14,24,.88);color:#fff;font:600 14px Heebo,sans-serif;cursor:pointer}
+.fsCams button[aria-pressed=true]{background:#14506e;border-color:#3cc8ff}
+.fsLbB{position:absolute;right:10px;bottom:10px}
+.fsInfo{position:absolute;right:10px;bottom:62px;width:min(330px,calc(100% - 20px));padding:11px 14px;border-radius:12px;background:rgba(8,14,24,.95);border:1px solid rgba(60,200,255,.4);color:#d3e2f2;font:400 14.5px/1.55 Heebo,sans-serif}
+.fsInfo b{display:block;font-size:16px;color:#fff;padding-inline-end:40px}.fsInfo button{position:absolute;left:3px;top:1px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:17px;cursor:pointer}
+.fsLoad{position:absolute;inset:0;margin:auto;height:2em;text-align:center;color:#fff;max-width:none;pointer-events:none}
+.fsWt{margin:0 0 6px;font-size:13.5px;color:var(--mut);max-width:none}#fsWv{display:block;width:100%;height:232px}
+.fsV button:focus-visible{outline:3px solid var(--T);outline-offset:2px}
+@media(max-width:820px){.fsCams button,.fsLbB{padding:0 10px;font-size:13px}.fsCams{left:7px;bottom:7px}.fsLbB{right:7px;bottom:7px}.sm .smg>.smp:nth-child(2){order:-1}.fsV{aspect-ratio:1/.98;margin-inline:-4px}#fsLb button{font-size:12px;padding:2px 7px}.fsCap{font-size:13.5px}.fsInfo{font-size:14px}}
 </style>
 <style id="srcs-css">
 .srcs{display:grid;grid-template-columns:1fr 1fr;gap:18px 48px;margin:20px 0 28px}
@@ -1569,17 +1585,29 @@ body.chbg #fxBg{visibility:hidden}
     <div id="fsSw"><span class="lb">זרם הקצר המחושב בסוף הקו</span><output id="fsSo" dir="ltr" style="font-size:22px"></output></div>
     <div><span class="lb">חתך הכבל</span><div class="smb" id="fsS"></div></div>
    </div>
-   <div class="smb" style="margin-bottom:14px"><button class="go" id="fsGo">צור תקלה</button><button id="fsR">איפוס</button><button class="dg" id="fsN" aria-pressed="false">בלי מבטח</button></div>
+   <div class="smb" style="margin-bottom:14px"><button class="go" id="fsGo">צור תקלה</button><button id="fsR">איפוס</button><button class="dg" id="fsN" aria-pressed="false">בלי מבטח</button><button id="fsFix" hidden>תקן את התקלה</button><button id="fsUp" hidden>הרם את הידית</button></div>
+   <p class="fsWt" id="fsKind" hidden>החתך מציג מא״ז. במפסק הזה המבנה הפנימי שונה, אבל עקרון הפעולה זהה, והזמנים מחושבים לפי האופיין שלו.</p>
+   <div class="fsV" id="fsV">
+    <canvas id="fsCv" role="img" aria-label="מא״ז בחתך וכבל שמחובר אליו: דו־מתכת, סליל, מגעים, תא כיבוי, מוליך ובידוד"></canvas>
+    <div id="fsLb"></div>
+    <div class="fsCap" id="fsCap" hidden></div>
+    <div class="fsCams" id="fsCam"><button type="button" data-v="all" aria-pressed="true">הכל</button><button type="button" data-v="brk" aria-pressed="false">המא״ז</button><button type="button" data-v="cab" aria-pressed="false">הכבל</button></div>
+    <button type="button" class="fsLbB" id="fsLab" aria-pressed="true">הסתר תוויות</button>
+    <div class="fsInfo" id="fsInfo" hidden></div>
+    <p class="fsLoad" id="fsLoad">טוען את המא״ז…</p>
+   </div>
    <div class="smg">
-    <div class="smp"><svg id="fsV" height="190" role="img" aria-label="המעגל: לוח, מבטח, כבל וצרכן"></svg>
-     <div class="smm"><div><span>זרם</span><b id="fsI"></b></div><div><span>זמן מתחילת התקלה</span><b id="fsT"></b></div><div><span>טמפרטורת המוליך</span><b id="fsH"></b><i><em id="fsHb"></em></i></div><div><span>המבטח</span><b class="he" id="fsB"></b></div></div></div>
     <div class="smp"><svg id="fsG" height="390" role="img" aria-label="אופיין הניתוק של המבטח מול גבול הכבל, זרם מול זמן"></svg></div>
+    <div class="smp"><div class="smm" style="margin:0 0 10px"><div><span>זרם</span><b id="fsI"></b></div><div><span>זמן מתחילת התקלה</span><b id="fsT"></b></div><div><span>טמפרטורת המוליך</span><b id="fsH"></b><i><em id="fsHb"></em></i></div><div><span>המבטח</span><b class="he" id="fsB"></b></div></div>
+     <p class="fsWt" id="fsWt"></p><canvas id="fsWv" role="img" aria-label="גרף לאורך זמן התקלה"></canvas></div>
    </div>
    <p class="smr" id="fsX" aria-live="polite"></p>
    <ul class="smk" id="fsK"></ul>
    <details><summary>הנחות החישוב</summary>
     <p>זרם הקצר מחושב מעכבות השנאי (U<sub>k</sub> = 6%), קו ההזנה והכבל הסופי, לפי האורכים של פרק 7. במעגל תלת־מופעי זהו קצר בין שלוש הפאזות, ובמעגל חד־מופעי קצר בין פאזה לאפס. קצר קרוב ללוח חזק יותר, ואותו בודקים מול כושר הניתוק של המבטח.</p>
-    <p>אופיין הניתוק הוא רצועה עקרונית שעוברת בנקודות הבדיקה שבתקנים, למשל 1.13, 1.45 ו־2.55 מהזרם הנקוב במאמ״ת. בין הנקודות זהו קירוב, ולא עקומת היצרן. הסימולציה מנתקת באמצע הרצועה.</p>
+    <p>אופייני הניתוק נקראו מהעקומות שפרסמה Schneider: iC60 ב־30°C, ComPacT NSX100 TM-D ב־40°C ו־TeSys GV2ME ב־20°C, ממצב קר. ל־GV2 היצרן מפרסם זמנים ממוצעים בלבד, ולכן הרצועה שלו מקורבת. הסימולציה מנתקת באמצע הרצועה.</p>
+    <p>שיא הזרם והאנרגיה בקצר הם לפי עקומות ההגבלה של היצרן. רגע פתיחת המגעים וצורת הקשת שוחזרו מהן. במעגלים החד־מופעיים זרם הקצר נמוך מתחום העקומות, ולכן הערכים הוערכו.</p>
+    <p>המבנה הפנימי של המא״ז טיפוסי ואינו דגם מסוים. כיפוף הדו־מתכת הוגזם כדי שאפשר יהיה לראות אותו.</p>
     <p>הטמפרטורה מחושבת למוליך הנחושת בלבד, בלי הבידוד והמעטפת שסופגים חלק מהחום, ולכן כבל אמיתי מתחמם לאט יותר בעומס יתר. הגבולות: 90°C בעבודה רצופה ו־250°C בקצר, עם k = 143 לנחושת ו־XLPE. זרמי הנשיאה של חתכים שאינם בטבלאות הפרק חושבו לפי IEC 60364-5-52 באותם תנאים.</p></details>
   </div>
   <h2 id="r-7">סוללת הקבלים</h2>
@@ -1792,7 +1820,7 @@ function filmFS(v,box,btn){if(!v||!btn||!matchMedia('(pointer:coarse)').matches|
    belt with racks (48 pictures, one rack pitch = one B6 cycle of the ladder), tank by level and heat, booster, dryer, sprays, covers.
    Pictures: img/dw/d-*.webp for computers, m-*.webp for phones. Belt pictures are stacked 4 in a strip and decoded ahead off the main thread. */
 (()=>{const v=document.getElementById('d3v');if(!v)return;const $=id=>document.getElementById(id),msgEl=$('d3msg'),cv=$('d3c'),cx=cv.getContext('2d',{alpha:false}),lab=$('d3l'),info=$('d3info');
-const L=()=>window.__ld,G={"w": 2880, "h": 1440, "nb": 48, "nl": 12, "eye": 0.8500000000000005, "box": {"band": [0, 576, 2880, 880], "tank": [928, 808, 1496, 1184], "boost": [1472, 816, 1816, 1176], "dry": [1760, 312, 2288, 512], "wash": [920, 552, 1512, 928], "rinse": [1464, 568, 1832, 984], "fill": [968, 864, 1088, 1072], "clean": [920, 528, 1504, 896], "cover": [480, 280, 2320, 1232]}, "pt": {"K0": [790.9, 495.9], "Y1": [860.2, 1009.2], "K2": [1182.0, 980.2], "K3": [1634.0, 922.8], "K5": [1200.1, 1071.4], "K4": [2535.4, 918.6], "Y2": [1747.5, 909.6], "K6": [2022.2, 347.7], "K8": [763.9, 404.3], "K8b": [1884.6, 928.6], "K9": [2129.4, 944.4], "B1": [989.9, 992.3], "B2": [988.8, 912.2], "B3": [1409.7, 861.8], "B4": [1633.1, 1086.7], "B5": [2681.0, 773.8], "B6": [1635.3, 736.1], "S4": [1210.0, 532.2], "H1": [700.1, 529.1], "H2": [729.7, 529.1], "H3": [759.2, 529.0], "H4": [788.7, 529.0], "bS1": [703.4, 571.5], "bS2": [739.1, 571.4], "bS5": [774.8, 571.3], "bS3": [817.5, 571.2], "bS0": [868.3, 555.0], "ledY2": [1749.5, 926.6], "ledB6": [1635.5, 746.7], "vent": [764.0, 413.1], "m": [1499.8, 796.5], "m1": [1949.5, 792.9], "door0": [924.5, 801.1], "door1": [919.7, 467.4], "airA": [1917.1, 589.4], "airB": [2097.5, 588.8]}, "tk": {"fl0": [973.2, 1053.2], "fr0": [1450.9, 1046.7], "fl1": [971.4, 917.1], "fr1": [1450.9, 912.0], "bl0": [995.9, 995.3], "br0": [1428.8, 990.0], "bl1": [994.4, 871.9], "br1": [1428.7, 867.7]}},PH=Math.min(screen.width,screen.height)<700,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,B=G.box,PT=G.pt,NB=G.nb,PER=4,NS=NB/PER,CUT=880;
+const L=()=>window.__ld,G={"w": 2880, "h": 1440, "nb": 48, "nl": 12, "eye": 0.8500000000000005, "box": {"band": [0, 576, 2880, 880], "tank": [928, 808, 1496, 1184], "boost": [1472, 816, 1816, 1176], "dry": [1760, 312, 2288, 512], "wash": [920, 552, 1512, 928], "rinse": [1464, 568, 1832, 984], "fill": [968, 864, 1088, 1072], "clean": [920, 528, 1504, 896], "cover": [480, 280, 2320, 1232]}, "pt": {"K0": [790.9, 495.9], "Y1": [860.2, 1009.2], "K2": [1182.0, 980.2], "K3": [1634.0, 922.8], "K5": [1200.1, 1071.4], "K4": [2535.4, 918.6], "Y2": [1747.5, 909.6], "K6": [2022.2, 347.7], "K8": [763.9, 404.3], "K8b": [1884.6, 928.6], "K9": [2129.4, 944.4], "B1": [989.9, 992.3], "B2": [988.8, 912.2], "B3": [1409.7, 861.8], "B4": [1633.1, 1086.7], "B5": [2681.0, 773.8], "B6": [1635.3, 736.1], "S4": [1210.0, 532.2], "H1": [700.1, 529.1], "H2": [729.7, 529.1], "H3": [759.2, 529.0], "H4": [788.7, 529.0], "bS1": [703.4, 571.5], "bS2": [739.1, 571.4], "bS5": [774.8, 571.3], "bS3": [817.5, 571.2], "bS0": [868.3, 555.0], "ledY2": [1749.5, 926.6], "ledB6": [1635.5, 746.7], "vent": [764.0, 413.1], "m": [1499.8, 796.5], "m1": [1949.5, 792.9], "door0": [924.5, 801.1], "door1": [919.7, 467.4], "airA": [1917.1, 589.4], "airB": [2097.5, 588.8]}, "tk": {"fl0": [973.2, 1053.2], "fr0": [1450.9, 1046.7], "fl1": [971.4, 917.1], "fr1": [1450.9, 912.0], "bl0": [995.9, 995.3], "br0": [1428.8, 990.0], "bl1": [994.4, 871.9], "br1": [1428.7, 867.7]}},PH=!matchMedia('(hover:hover) and (pointer:fine)').matches&&Math.min(screen.width,screen.height)<700,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,B=G.box,PT=G.pt,NB=G.nb,PER=4,NS=NB/PER,CUT=880;
 const press=k=>{const b=document.querySelector(`#ldw [data-pb="${k}"]`);if(!b)return;let e;try{e=new PointerEvent('pointerdown',{bubbles:true})}catch(_){e=new Event('pointerdown',{bubbles:true})}b.dispatchEvent(e)};
 const tog=k=>{const b=document.querySelector(`#ldw [data-sw="${k}"]`);if(b)b.click()};
 const INFO={
@@ -4705,6 +4733,189 @@ scan(0,true);ui();requestAnimationFrame(loop);window.__ld={IN,Q,TM,ui,get lv(){r
 })();
 </script>
 <script id="sim6js">
+/* Trip curves, trip logic, time-current chart and short-circuit wave. Plain browser script, no dependencies.
+   All numbers below are our own readings of points on the data-sheet curves listed in TRIP.src.
+
+   TRIP.band(type, In, letter) -> {lo(m), hi(m), mid(m), mag:[lo,hi]|null, sure}   m = I/Ir, result in seconds.
+        type 'mcb' | 'tmd' | 'mot'.  Infinity below the asymptote. sure = multiple from which the standard demands a trip.
+   TRIP.trip(c, I)             -> {t, kind:'thermal'|'magnetic'|'none', sure, tMin, tMax}   c = one entry of CR.
+        kind 'none' = the middle curve gives no trip within 2 hours (t still holds the value, may be Infinity).
+   TRIP.tMag(c, I)             -> {lo, hi} seconds, instantaneous trip; hi = longest total breaking time.
+   TRIP.net(c, S)              -> {R, X, Isc, cos}   same network as isc() of the page, plus the power factor.
+   TRIP.shortWave(c, Isc, opts)-> see the function.
+   TRIP.chart(svg, opts)       -> {draw(state), moveDot(I,t), clearTrail(), x(I), y(t)}   see the function. */
+(function(){'use strict';
+var ln=Math.log,ex=Math.exp;
+
+/* ---------- monotone cubic (Fritsch-Carlson) through [x,y] points, in log-log ---------- */
+function curve(P){
+ var n=P.length,X=P.map(function(p){return ln(p[0])}),Y=P.map(function(p){return ln(p[1])}),d=[],s=[],i;
+ for(i=0;i<n-1;i++)d.push((Y[i+1]-Y[i])/(X[i+1]-X[i]));
+ s[0]=d[0];s[n-1]=d[n-2];
+ for(i=1;i<n-1;i++){if(d[i-1]*d[i]<=0)s[i]=0;else{var a=X[i]-X[i-1],b=X[i+1]-X[i],w1=2*b+a,w2=b+2*a;s[i]=(w1+w2)/(w1/d[i-1]+w2/d[i])}}
+ function f(v,below){var x=ln(v);if(x<X[0])return below===undefined?ex(Y[0]+s[0]*(x-X[0])):below;if(x>=X[n-1])return ex(Y[n-1]+s[n-1]*(x-X[n-1]));
+  var l=0,h=n-1;while(h-l>1){var k=(l+h)>>1;X[k]<=x?l=k:h=k}
+  var H=X[h]-X[l],t=(x-X[l])/H,u=1-t;return ex(Y[l]*(1+2*t)*u*u+s[l]*H*t*u*u+Y[h]*t*t*(3-2*t)-s[h]*H*t*t*u)}
+ f.x0=P[0][0];return f}
+/* inverse of a falling curve, by bisection */
+function inv(f,t){var a=ln(f.x0),b=ln(200);for(var i=0;i<46;i++){var m=(a+b)/2;f(ex(m))>t?a=m:b=m}return ex((a+b)/2)}
+
+/* ---------- digitised points: [I/Ir, seconds] ---------- */
+/* GV2: the drawing puts the asymptote of both curves at 1.22 x Ir. The product standard asks for no trip at 1.05 and a trip
+   at 1.2 within 2 h, so the part near the asymptote is shifted (not published data): full shift at 1.22, none from 1.6 up. */
+function shift(P,to){return P.map(function(p){var m=p[0],k=m<1.6?(1.6-m)/.38:0;return[m-(1.22-to)*k*k,p[1]]})}
+var PTS={
+ /* iC60, 6 to 63 A, 30 degC, cold. Below 3.2 x In the lower limit is common to curves B and C. First point of each: extrapolated */
+ mcb:{lo:[[1.132,3e4],[1.144,7849],[1.158,4435],[1.195,1500],[1.264,386.7],[1.375,110.5],[1.52,38.55],[1.739,14.36],[2.18,4.706],[2.36,3.429],[2.684,2.178],[3.203,1.274],[4.8,.5],[6.393,.2997]],
+      hi:[[1.368,3e4],[1.386,7849],[1.418,4643],[1.504,1720],[1.674,478.9],[1.969,137.2],[2.505,42.24],[3.393,14.61],[5.201,5.29],[6.731,3.238],[9.183,1.977],[13.98,1.14]]},
+ /* NSX100 TM100D, 40 degC, cold (drawn for Ir = 100 A). The time at 1.05 raised 5% (6960 to 7300 s) to respect the 2 h test point */
+ tmd:{lo:[[1.012,3e4],[1.028,1.15e4],[1.05,7300],[1.075,4847],[1.124,2617],[1.222,1071],[1.369,410],[1.468,244.2],[1.663,127.2],[1.96,68.68],[2.448,32.43],[2.941,19.67],[3.927,9.37],[4.906,5.915],[6.283,3.667]],
+      hi:[[1.18,3e4],[1.222,9642],[1.369,3391],[1.468,2084],[1.663,1166],[1.96,632.4],[2.448,302.6],[2.941,176.3],[3.927,79.24],[4.906,44.14],[5.894,27.49],[7.849,14.78],[9.43,10.86]]},
+ /* GV2ME, 20 degC, average times of three poles. lo = from hot state, hi = from cold state (no tolerance band is published) */
+ mot:{lo:shift([[1.2,3e4],[1.222,8000],[1.25,3000],[1.3,1050],[1.38,290],[1.46,81.7],[1.503,52],[1.589,32.8],[1.759,19.26],[2.065,11.3],[2.604,7.075],[3.434,4.75],[4.587,3.138],[6.447,1.934],[9.188,1.175],[12.79,.7443]],1.055),
+      hi:shift([[1.2,3e4],[1.221,9000],[1.233,3021],[1.294,975.7],[1.444,278.6],[1.754,84.99],[2.377,33.51],[3.01,21.84],[3.934,13.7],[5.541,7.722],[8.258,4.096],[12.78,2.141]],1.185)}};
+var SURE={mcb:1.45,tmd:1.3,mot:1.2},cache={};
+function base(ty){if(cache[ty])return cache[ty];
+ var lo=curve(PTS[ty].lo),hi=curve(PTS[ty].hi),M=[],N=70,a=ln(2.9e4),b=ln(.35);
+ /* middle curve: at every time, the geometric mean of the two limits' currents */
+ for(var i=0;i<=N;i++){var t=ex(a+(b-a)*i/N);M.push([Math.sqrt(inv(lo,t)*inv(hi,t)),t])}
+ return cache[ty]={lo:lo,hi:hi,mid:curve(M)}}
+function band(ty,In,letter){var b=base(ty),w=function(f){var g=function(m){return f(m,Infinity)};g.x0=f.x0;return g};
+ return{lo:w(b.lo),hi:w(b.hi),mid:w(b.mid),sure:SURE[ty],
+  mag:ty==='mcb'?(letter==='B'?[3,5]:letter==='D'?[10,14]:[5,10]):ty==='tmd'?[6.4,9.6]:[9.905,14.857]}}
+
+/* ---------- magnetic part ---------- */
+/* NSX100 TM100D: published limits [A, s]; GV2: published average curve [x Ir, s] */
+var NLO=curve([[628,.055],[635,.0501],[706,.0211],[785,.0136],[983,.00706],[1178,.00454],[1573,.00303],[1965,.00253],[4537,.00202],[8089,.00101]]),
+ NHI1=curve([[943,.06],[951,.0551],[1022,.0421],[1102,.0382],[1573,.0331],[3152,.0311],[4823,.0301]]),
+ NHI2=curve([[4823,.0169],[7890,.015],[11840,.0136],[24670,.0113],[49430,.0095],[148700,.00725]]),
+ GVM=curve([[12.83,.0195],[13.01,.0163],[13.51,.0132],[14.5,.0106],[16.27,.0087],[19.25,.0077],[28.2,.0071],[59.6,.0062],[99,.006],[400,.0059]]);
+function tMag(c,I){
+ if(c.ty==='tmd')return{lo:NLO(Math.max(I,628)),hi:I<943?.06:I<4823?NHI1(I):NHI2(I)};
+ if(c.ty==='mot'){var t=GVM(12.83*Math.max(I/Math.sqrt(c.mg[0]*c.mg[1]),1));return{lo:GVM(12.83*Math.max(I/c.mg[0],1)),hi:GVM(12.83*Math.max(I/c.mg[1],1)),avg:t}}   /* same curve moved to a sample at each end of the threshold tolerance */
+ return{lo:.004,hi:.01}}   /* iC60: catalogue states only "less than 10 ms" */
+function letter(c){var m=/([BCD])\d/.exec(c.br||'');return m?m[1]:'C'}
+function trip(c,I){
+ var m=I/c.Ir,B=band(c.ty,c.In,letter(c)),mm=Math.sqrt(c.mg[0]*c.mg[1]);
+ if(I>=mm){var q=tMag(c,I);return{t:q.avg||q.hi,kind:'magnetic',sure:I>=c.mg[1],tMin:q.lo,tMax:I>=c.mg[1]?q.hi:B.hi(m)}}
+ var t=B.mid(m);
+ return{t:t,kind:t<=7200?'thermal':'none',sure:m>=B.sure,tMin:I>=c.mg[0]?tMag(c,I).lo:B.lo(m),tMax:B.hi(m)}}
+
+/* ---------- network up to the end of the line (same data as the page) ---------- */
+var X0={1.5:.1,2.5:.095,4:.088,6:.083,10:.079,16:.076,25:.074,35:.068,50:.065,120:.0609,185:.0625,240:.0623},
+ FD={C:[240,5,10],A:[120,2,65],B:[185,1,45],Dish:[35,1,25],Cold:[4,1,40]};
+function net(c,S){S=S||c.S;var L=[FD.C];if(c.b!=='C')L.push(FD[c.b]);L.push([S,1,c.L]);
+ var w=c.ph===3?1:2,R=0,X=400*400/1.25e6*.06;L.forEach(function(q){R+=w*q[2]/(56*q[0]*q[1]);X+=w*X0[q[0]]*q[2]/q[1]/1000});
+ var Z=Math.hypot(R,X);return{R:R,X:X,Isc:400/Math.sqrt(3)/Z,cos:R/Z}}
+
+/* ---------- short-circuit wave ---------- */
+/* published limitation: [prospective kA rms, peak kA] and [prospective kA rms, let-through A2s] */
+var LIM={
+ mcb50:{pk:[[2.2,2.33],[2.7,2.71],[3.5,3.26],[4.4,3.9],[5.5,4.46],[7.5,5.4],[9.7,6.24]],e:[[1.25,7380],[1.6,9890],[2.2,13800],[2.7,17100],[3.5,22400],[4.4,28000],[5.5,34400],[7.5,45900],[9.7,57500]]},
+ mcb25:{pk:[[1.6,1.67],[2.2,2.11],[2.7,2.44],[3.5,2.9],[4.4,3.37],[5.5,3.84],[7.5,4.62],[9.7,5.29]],e:[[.45,1390],[.55,1840],[.75,2760],[.95,3720],[1.25,5140],[1.6,6810],[2.2,9530],[2.7,11700],[3.5,15200],[4.4,18600],[5.5,22600],[7.5,29000],[9.7,35500]]},
+ mcb16:{pk:[[.95,1.01],[1.25,1.26],[1.6,1.5],[2.2,1.88],[2.7,2.14],[3.5,2.53],[4.4,2.93],[5.5,3.32],[7.5,3.92],[9.7,4.49]],e:[[.35,697],[.45,994],[.55,1260],[.75,1850],[.95,2460],[1.25,3350],[1.6,4360],[2.2,6070],[2.7,7470],[3.5,9830],[4.4,11900],[5.5,14400],[7.5,18800],[9.7,23100]]},
+ mcb10:{pk:[[.75,.762],[.95,.912],[1.25,1.12],[1.6,1.33],[2.2,1.64],[2.7,1.87],[3.5,2.19],[4.4,2.5],[5.5,2.84],[7.5,3.35],[9.7,3.84]],e:[[.25,309],[.35,480],[.45,660],[.55,832],[.75,1190],[.95,1560],[1.25,2120],[1.6,2740],[2.2,3810],[2.7,4690],[3.5,6070],[4.4,7470],[5.5,9190],[7.5,12100],[9.7,15100]]},
+ tmd:{pk:[[3.01,4.288],[4.01,5.41],[6,7.575],[8,9.36],[9.99,10.78],[13,12.46],[16,13.75],[25,16.44],[36,18.64]],e:[[2.265,1.021e5],[3,1.68e5],[4,2.393e5],[6,3.277e5],[8,3.967e5],[10,4.5e5],[13,5.08e5],[16,5.48e5],[25,6.06e5],[36,6.27e5]]},
+ mot:{pk:[[.147,.215],[.218,.289],[.463,.509],[.845,.782],[1.643,1.217],[2.587,1.608],[4.11,2.08],[6.24,2.513],[10.36,3.1],[15.1,3.52],[48,4.26]],e:[[.146,234],[.345,611],[.785,1505],[1.854,3770],[3.842,7872],[6.17,11660],[9.25,14390],[13.7,16210],[48,18430]]}};
+Object.keys(LIM).forEach(function(k){var q=LIM[k];q.r=[Math.max(q.pk[0][0],q.e[0][0]),Math.min(q.pk[q.pk.length-1][0],q.e[q.e.length-1][0])];q.pk=curve(q.pk);q.e=curve(q.e)});
+
+/* shortWave(c, Isc, opts): one pole, slow-motion data.
+   opts: cos (power factor of the fault loop, default from net(c)), alpha (voltage angle at the fault, rad, default 0),
+         pre (load current shown before the fault, s, .002), end (s, .02), dt (s, 2e-5), noBreaker (bool)
+   returns {t[], ip[] prospective, i[] real, ua[] arc voltage,          t = 0 is the start of the fault, amperes and volts
+     tSense (current passes the magnetic threshold), tOpen (contacts part, arc starts), tPeak, tZero (arc out, current zero) or null,
+     ipPeak, iPeak, i2t (of the drawn wave), i2tPros (without a breaker until 10 ms), i2tPub, iPeakPub (published), cos, trips, approx}
+   Method: L di/dt + R i + u_arc = e(t). u_arc starts when the contacts part and climbs evenly; the opening time and the rate
+   of climb are solved so that the drawn peak and I2t equal the published let-through values. So peak and I2t are data-sheet
+   values, while tOpen and the shape of the arc voltage are a reconstruction. */
+function shortWave(c,Isc,opts){
+ var o=opts||{},n=net(c),cos=Math.min(.9995,o.cos||n.cos),al=o.alpha||0,pre=o.pre===undefined?.002:o.pre,end=o.end||.02,dt=o.dt||2e-5,w=100*Math.PI,
+  Z=400/Math.sqrt(3)/Isc,R=Z*cos,tau=Math.tan(Math.acos(cos))/w,E=Math.SQRT2*Z*Isc,i0=Math.SQRT2*c.Ib*Math.sin(al),N=Math.round(end/dt),k=ex(-dt/tau),sg=1;
+ var src=function(j){return E*Math.sin(w*(j+.5)*dt+al)};
+ /* prospective current: exact steady state plus decaying DC offset */
+ var ph=Math.acos(cos),pros=function(t){return Math.SQRT2*Isc*(Math.sin(w*t+al-ph)-Math.sin(al-ph)*ex(-t/tau))+i0*ex(-t/tau)};
+ var ipPeak=0,e10=0,first=0;for(var j=0;j<=N;j++){var v=pros(j*dt);if(Math.abs(v)>ipPeak&&j*dt<=.02)ipPeak=Math.abs(v);if(j*dt<=.01)e10+=v*v*dt;if(!first&&Math.abs(v)>.3*Isc)first=v>0?1:-1}
+ sg=first||1;
+ var mm=Math.sqrt(c.mg[0]*c.mg[1]),trips=!o.noBreaker&&Isc>=mm,U0=25;
+ function run(to,Um,out){var i=i0,pk=0,tp=0,e=0,z=null,s=null;
+  for(var j=0;j<N;j++){var t=j*dt,u=t>=to?U0+Um*(t-to):0,g=(src(j)-sg*u)/R,x=g+(i-g)*k;
+   if(s===null&&Math.abs(i)>=mm)s=t;
+   if(out){out.i.push(i);out.ua.push(t>=to?sg*u:0)}
+   e+=i*i*dt;if(Math.abs(i)>pk){pk=Math.abs(i);tp=t}
+   if(t>=to&&x*sg<=0){z=t+dt;break}i=x}
+  return{pk:pk,tp:tp,e:e,z:z,s:s}}
+ var r={t:[],ip:[],i:[],ua:[],cos:cos,trips:trips,ipPeak:ipPeak,i2tPros:e10,approx:true},out={i:[],ua:[]},q,to=1,Um=0;
+ if(trips){
+  var L=LIM[c.ty==='mcb'?(c.In>=32?'mcb50':c.In>=20?'mcb25':c.In>=16?'mcb16':'mcb10'):c.ty],kA=Isc/1e3,ref=function(x){return Math.abs(run(1,0).pk)};
+  var free=ref(),P=Math.min(L.pk(kA)*1e3,free*.985),En=Math.min(L.e(kA),e10*.98);
+  r.iPeakPub=L.pk(kA)*1e3;r.i2tPub=L.e(kA);r.extrapolated=kA<L.r[0]||kA>L.r[1];
+  var solve=function(U){var a=1e-4,b=.0095;for(var n=0;n<22;n++){var m=(a+b)/2;run(m,U).pk<P?a=m:b=m}return(a+b)/2};
+  var ua=2e3,ub=3e6;for(var n1=0;n1<20;n1++){Um=Math.sqrt(ua*ub);to=solve(Um);run(to,Um).e>En?ua=Um:ub=Um}
+  q=run(to,Um,out);r.tSense=q.s;r.tOpen=to;r.tPeak=q.tp;r.tZero=q.z;r.iPeak=q.pk;r.i2t=q.e;r.uArc=Math.max.apply(null,out.ua.map(Math.abs));r.approx=r.extrapolated||Math.abs(q.e/r.i2tPub-1)>.05||Math.abs(q.pk/r.iPeakPub-1)>.05}
+ else{q=run(1,0,out);r.tSense=q.s;r.tOpen=r.tZero=null;r.tPeak=q.tp;r.iPeak=q.pk;r.i2t=q.e}
+ for(var a1=Math.round(pre/dt);a1>0;a1--){var lp=Math.SQRT2*c.Ib*Math.sin(al-w*a1*dt);r.t.push(-a1*dt);r.ip.push(lp);r.i.push(lp);r.ua.push(0)}
+ for(j=0;j<N;j++){r.t.push(j*dt);r.ip.push(pros(j*dt));r.i.push(j<out.i.length?out.i[j]:0);r.ua.push(j<out.ua.length?out.ua[j]:0)}
+ return r}
+
+/* ---------- chart ---------- */
+var COL={T:'#3cc8ff',S:'#ffc247',R:'#ff5266',G:'#39e6a0',m:'#8ea6c2',i:'#e9f3ff',l:'rgba(120,180,255,.16)',l2:'rgba(120,180,255,.07)'},uid=0;
+/* chart(svg, {height:390, colors:{...}, text:{breaker,cable,x,y}}). The svg fills its CSS width; 1 unit = 1 px.
+   draw({c, cable(I)->s, Ib, Iz, Isc, noBreaker, xmax}) redraws the static part and clears the dot; Isc may be left out.
+   moveDot(I, t) moves the dot and extends its trail (cheap: 3 attributes). moveDot(null) hides it. clearTrail() starts a new trail.
+   Call draw again on resize. */
+function chart(svg,opts){
+ var o=opts||{},C=Object.assign({},COL,o.colors),X=Object.assign({breaker:'המבטח',cable:'הכבל ב־250°C',x:'זרם (A)',y:'זמן ניתוק ↑'},o.text),
+  H=o.height||390,T0=.001*(o.tminMs||5),T1=2e4,l=50,rr=10,tt=26,bb=44,gx,gy,dot,tr,trail=[],id='tcc'+(++uid),last;
+ var f1=function(v){return v.toFixed(1)};
+ function draw(s){last=s;var c=s.c,W=svg.clientWidth||340,B=band(c.ty,c.In,letter(c)),Ir=c.Ir,mg=c.mg,b=H-bb,right=W-rr;
+  svg.style.direction='ltr';svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('height',H);
+  var x0=Math.min(s.Ib||Ir,Ir)*.7,x1=s.xmax||Math.max((s.Isc||0)*1.6,mg[1]*2.2),lx=ln(x1/x0),ly=ln(T1/T0);
+  gx=function(v){return l+(right-l)*ln(Math.min(Math.max(v,x0),x1)/x0)/lx};
+  gy=function(v){return tt+(b-tt)*(1-ln(Math.min(Math.max(v,T0),T1)/T0)/ly)};
+  var h='<defs><clipPath id="'+id+'"><rect x="'+l+'" y="'+tt+'" width="'+(right-l)+'" height="'+(b-tt)+'"/></clipPath></defs>';
+  /* grid */
+  for(var e=-3;e<=4;e++)for(var k=2;k<10;k++){var v=k*Math.pow(10,e);if(v>T0&&v<T1)h+='<path d="M'+l+' '+f1(gy(v))+'H'+right+'" stroke="'+C.l2+'"/>'}
+  [[.01,'10 ms'],[.1,'0.1 s'],[1,'1 s'],[10,'10 s'],[60,'1 min'],[600,'10 min'],[3600,'1 h']].forEach(function(q){var y=gy(q[0]);
+   h+='<path d="M'+l+' '+f1(y)+'H'+right+'" stroke="'+C.l+'"/><text x="'+(l-6)+'" y="'+f1(y+4)+'" text-anchor="end" font-size="12" fill="'+C.m+'">'+q[1]+'</text>'});
+  var lastX=-99;for(e=-1;e<6;e++)for(k=1;k<10;k++){v=k*Math.pow(10,e);if(v<=x0||v>=x1)continue;var x=gx(v);h+='<path d="M'+f1(x)+' '+tt+'V'+b+'" stroke="'+(k===1?C.l:C.l2)+'"/>';
+   var nn=k>1&&Math.pow(10,e+1)<x1?gx(Math.pow(10,e+1)):1e9;if((k===1||(k===2||k===5)&&nn-x>30)&&x-lastX>30&&x<right-8){lastX=x;h+='<text x="'+f1(x)+'" y="'+(b+16)+'" text-anchor="middle" font-size="12" fill="'+C.m+'">'+(v>=1000?v/1000+'k':+v.toFixed(1))+'</text>'}}
+  h+='<text x="'+(l+right)/2+'" y="'+(H-8)+'" text-anchor="middle" font-size="13" direction="rtl" fill="'+C.m+'">'+X.x+'</text>';
+  h+='<text x="'+right+'" y="17" text-anchor="start" font-size="13" direction="rtl" fill="'+C.m+'">'+X.y+'</text>';
+  /* band: lower limit down, magnetic step, along the instantaneous part, back up the upper limit */
+  var lo=[],hi=[],p=function(A,i,t){A.push(f1(gx(i))+' '+f1(gy(t)))},N=90,j,a,q;
+  var top=inv(base(c.ty).lo,T1),toph=inv(base(c.ty).hi,T1);
+  for(j=0;j<=N;j++){a=j/N;a=a*a;q=top*Ir*Math.pow(mg[0]/(top*Ir),a);p(lo,q,B.lo(q/Ir))}
+  for(j=0;j<=40;j++){q=mg[0]*1.0001*Math.pow(x1/mg[0],j/40);p(lo,q,tMag(c,q).lo)}
+  for(j=0;j<=N;j++){a=j/N;a=a*a;q=toph*Ir*Math.pow(mg[1]/(toph*Ir),a);p(hi,q,B.hi(q/Ir))}
+  for(j=0;j<=60;j++){q=mg[1]*1.0001*Math.pow(x1/mg[1],j/60);p(hi,q,tMag(c,q).hi)}
+  var dim=s.noBreaker?' opacity=".25"':'';
+  h+='<g clip-path="url(#'+id+')"'+dim+'><path d="M'+lo.join('L')+'L'+hi.slice().reverse().join('L')+'Z" fill="'+C.T+'" fill-opacity=".2"/><path d="M'+lo.join('L')+'M'+hi.join('L')+'" fill="none" stroke="'+C.T+'" stroke-width="1.8" stroke-linejoin="round"/></g>';
+  /* cable */
+  var cl=[];if(s.cable){for(j=0;j<=140;j++){q=x0*Math.pow(x1/x0,j/140);a=s.cable(q);if(a<T1&&a>T0)cl.push([gx(q),gy(a)])}
+   if(cl.length)h+='<path d="M'+cl.map(function(z){return f1(z[0])+' '+f1(z[1])}).join('L')+'" fill="none" stroke="'+C.S+'" stroke-width="2.6" stroke-linejoin="round"/>'}
+  /* Ib and I'z */
+  var vl=function(v,col,n,end){if(!v)return'';var x=gx(v);return'<path d="M'+f1(x)+' '+tt+'V'+b+'" stroke="'+col+'" stroke-width="1.5" stroke-dasharray="5 4"/><text x="'+f1(x+(end?-3:3))+'" y="17" text-anchor="'+(end?'end':'start')+'" font-size="13" font-weight="700" fill="'+col+'">'+n+'</text>'},sw=s.Iz&&s.Iz<s.Ib;
+  h+=vl(s.Ib,C.G,'Ib',!sw)+vl(s.Iz,C.S,'I′z',sw);
+  /* labels in the free areas */
+  var halo=' stroke="#070d16" stroke-width="4" paint-order="stroke" font-size="13" font-weight="700" direction="rtl"';
+  if(!s.noBreaker){var mm=Math.sqrt(mg[0]*mg[1]),yl=gy(Math.sqrt(.03*Math.max(.3,B.lo(mg[0]/Ir))));h+='<text x="'+f1(Math.min(gx(mm),right-24))+'" y="'+f1(yl)+'" text-anchor="middle" fill="'+C.T+'"'+halo+'>'+X.breaker+'</text>'}
+  if(cl.length>4){q=cl[Math.floor(cl.length*.45)];h+='<text x="'+f1(Math.min(q[0]+54,right-46))+'" y="'+f1(q[1]-10)+'" text-anchor="middle" fill="'+C.S+'"'+halo+'>'+X.cable+'</text>'}
+  h+='<path class="tr" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/><circle class="dt" r="7" fill="#fff" stroke="#04070d" stroke-width="2" style="display:none"/>';
+  svg.innerHTML=h;dot=svg.querySelector('.dt');tr=svg.querySelector('.tr');trail=[]}
+ function moveDot(I,t){if(!dot)return;if(I===null){dot.style.display='none';return}
+  var x=+f1(gx(I)),y=+f1(gy(t||T0)),n=trail.length,A=trail[n-1],B=trail[n-2];
+  /* the dot moves along one axis at a time, so points on a straight run are merged */
+  if(!A||A[0]!==x||A[1]!==y){if(B&&((A[0]===x&&B[0]===x)||(A[1]===y&&B[1]===y)))trail[n-1]=[x,y];else trail.push([x,y])}
+  dot.style.display='';dot.setAttribute('cx',x);dot.setAttribute('cy',y);tr.setAttribute('d',trail.length>1?'M'+trail.map(function(q){return q.join(' ')}).join('L'):'')}
+ return{draw:draw,moveDot:moveDot,clearTrail:function(){trail=[];if(tr)tr.setAttribute('d','')},x:function(I){return gx(I)},y:function(t){return gy(t)}}}
+
+var DL='https://download.schneider-electric.com/files?p_Doc_Ref=';
+var TRIP={band:band,trip:trip,tMag:tMag,net:net,shortWave:shortWave,chart:chart,mag:function(c){return[c.mg[0]/c.Ir,c.mg[1]/c.Ir]},src:{
+ mcb:{url:DL+'Acti9F8K_Cat&p_enDocType=Catalog&p_File_Name=ACTI9-F8-FOR-EDIT-converted.pdf',title:'Acti9 catalogue: iC60 tripping curves, 6 to 63 A, 30°C; iC60N limitation curves',page:'PDF 68, 81',approx:false},
+ tmd:{url:DL+'LVPED221001EN',title:'ComPacT NSX & NSXm catalogue: NSX100 TM100D tripping curve, 40°C; limiting curves 415 V',page:'H-17, H-44',approx:false},
+ mot:{url:DL+'1_10809_1194488743&p_enDocType=Catalog&p_File_Name=1_10809_1194488743.pdf',title:'TeSys GV2 ME and GV2 P: average operating times, 20°C; current limitation; thermal limit',page:'PDF 26 to 28',approx:true}}};
+if(typeof window!=='undefined')window.TRIP=TRIP;if(typeof module!=='undefined'&&module.exports)module.exports=TRIP;
+})();
 /* ===== chapter 6 simulation ===== */
 (()=>{const $=i=>document.getElementById(i);if(!$('fsim'))return;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,S3=Math.sqrt(3),GAM=56,HE='direction="rtl"';
@@ -4730,14 +4941,8 @@ const CR=[
  {n:'A-6 · תאורת אזור הגשת האוכל',b:'A',ph:1,Ib:.96,br:'iC60N 1P B10',ty:'mcb',In:10,Ir:10,mg:[30,50],S:1.5,L:35,CT:1}];
 /* current-carrying capacity: copper, XLPE, tray, 35 degC (table 90.7) */
 const IZ={3:{1.5:22,2.5:31,4:40,6:52,10:72,16:96,25:122,35:152,50:184},1:{1.5:25,2.5:35,4:47,6:60}};
-/* time bands as [multiple of Ir, seconds]; end points are the test points of the standards */
-const band=c=>{const h=c.In>32?120:60;return{
- mcb:{lo:[[1.13,3600],[2.55,1]],hi:[[1.45,3600],[2.55,h]],mid:[[1.28,3600],[2.55,Math.sqrt(h)]]},
- tmd:{lo:[[1.05,7200],[2,50],[6,5]],hi:[[1.3,7200],[2,400],[6,25]],mid:[[1.17,7200],[2,141],[6,11.2]]},
- mot:{lo:[[1.05,7200],[1.5,50],[7.2,4]],hi:[[1.2,7200],[1.5,240],[7.2,10]],mid:[[1.12,7200],[1.5,110],[7.2,6.3]]}}[c.ty]};
-const tAt=(p,m)=>{if(m<p[0][0])return Infinity;for(let i=1;i<p.length;i++)if(m<=p[i][0]){const a=p[i-1],b=p[i];return a[1]*Math.pow(m/a[0],Math.log(b[1]/a[1])/Math.log(b[0]/a[0]))}const e=p[p.length-1];return e[1]*(e[0]/m)**2};
 const TMAG=.01,TMAX=7200,TMIN=.005,BE=234.5,K2=226*226;
-let c=CR[0],S=c.S,f='over',noB=false,run=null,raf=0,st;
+let c=CR[0],S=c.S,f='over',noB=false,run=null,raf=0,st,fixed=false;
 const iz=s=>IZ[c.ph][s]*c.CT,amb=()=>c.CT===1?35:40;
 const mult=()=>.8*Math.pow(10,$('fsM').value/100);
 function isc(s){const fd=[FD.C];if(c.b!=='C')fd.push(FD[c.b]);const w=c.ph===3?1:2;let r=0,x=400*400/1.25e6*.06;
@@ -4749,49 +4954,69 @@ function heat(I,T0,s){const a=1/(K2*s*s),A=amb(),h=a*iz(s)**2*(BE+90)/(90-A),l=a
 const T0=()=>Math.min(heat(c.Ib,amb(),S).inf,250);
 const fault=()=>f==='short'?isc(S):mult()*c.Ir;
 const magMid=()=>Math.sqrt(c.mg[0]*c.mg[1]);
-const trip=I=>I>=magMid()?TMAG:tAt(band(c).mid,I/c.Ir);
+const trip=I=>TRIP.trip(c,I).t;
 const tm=t=>t<1?Math.round(t*1000)+' ms':t<60?t.toFixed(1)+' s':t<3600?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')+' min':(t/3600).toFixed(1)+' h';
 const tmH=t=>t<1?`${bd(Math.round(t*1000))} אלפיות שנייה`:t<60?`${bd(t.toFixed(1))} שניות`:t<90?'כדקה':t<3600?`כ־${bd(Math.round(t/60))} דקות`:`כ־${bd((t/3600).toFixed(1))} שעות`;
 const hot=T=>T<=90?C.G:T<250?C.S:C.R;
-/* chart */
-let gx,gy;
-function chart(){const g=$('fsG'),W=g.clientWidth||340,H=390,l=46,r=10,t=26,b=44;g.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const x0=Math.min(c.Ib,c.Ir)*.7,x1=Math.max(isc(S)*1.6,c.mg[1]*2.2),lx=Math.log(x1/x0),y0=TMIN,y1=2e4,ly=Math.log(y1/y0);
- gx=v=>l+(W-l-r)*Math.log(Math.min(Math.max(v,x0),x1)/x0)/lx;gy=v=>t+(H-t-b)*(1-Math.log(Math.min(Math.max(v,y0),y1)/y0)/ly);
- let o='';for(const[v,n]of[[.01,'10 ms'],[.1,'0.1 s'],[1,'1 s'],[10,'10 s'],[60,'1 min'],[600,'10 min'],[3600,'1 h']])o+=`<path d="M${l} ${gy(v)}H${W-r}" stroke="${C.l}"/><text x="${l-6}" y="${gy(v)+4}" text-anchor="end" font-size="11.5" fill="${C.m}">${n}</text>`;
- let px=-99;for(let d=Math.floor(Math.log10(x0));d<6;d++)for(const k of[1,2,5]){const v=k*10**d;if(v<x0||v>x1)continue;const x=gx(v);o+=`<path d="M${x} ${t}V${H-b}" stroke="${C.l}"/>`;if(x-px>38&&x<W-r-12){o+=`<text x="${x}" y="${H-b+16}" text-anchor="middle" font-size="11.5" fill="${C.m}">${v>=1000?v/1000+'k':v}</text>`;px=x}}
- o+=`<text x="${(W+l)/2}" y="${H-6}" text-anchor="middle" font-size="12.5" fill="${C.m}">I [A]</text>`;
- const B=band(c),P=[],push=(i,s)=>P.push(gx(i).toFixed(1)+' '+gy(s).toFixed(1)),N=40;
- push(B.lo[0][0]*c.Ir,y1);for(let i=0;i<=N;i++){const v=B.lo[0][0]*c.Ir*Math.pow(c.mg[0]/(B.lo[0][0]*c.Ir),i/N);push(v,tAt(B.lo,v/c.Ir))}
- push(c.mg[0],y0);push(x1,y0);push(x1,.02);push(c.mg[1],.02);
- for(let i=N;i>=0;i--){const v=B.hi[0][0]*c.Ir*Math.pow(c.mg[1]/(B.hi[0][0]*c.Ir),i/N);push(v,tAt(B.hi,v/c.Ir))}push(B.hi[0][0]*c.Ir,y1);
- o+=`<path d="M${P.join('L')}Z" fill="rgba(60,200,255,.2)" stroke="${C.T}" stroke-width="1.4" ${noB?'opacity=".25"':''}/>`;
- const q=[],h0=T0();for(let i=0;i<=120;i++){const v=x0*Math.pow(x1/x0,i/120),s=heat(v,h0,S).to(250);if(s<y1&&s>y0)q.push(gx(v).toFixed(1)+' '+gy(s).toFixed(1))}
- if(q.length)o+=`<path d="M${q.join('L')}" fill="none" stroke="${C.S}" stroke-width="2.6"/>`;
- const vl=(v,col,n,y,a)=>`<path d="M${gx(v)} ${t}V${H-b}" stroke="${col}" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${gx(v)+(a==='end'?-4:4)}" y="${y}" text-anchor="${a}" font-size="12.5" font-weight="700" fill="${col}">${n}</text>`;
- o+=vl(c.Ib,C.G,'Ib',16,iz(S)<c.Ib?'start':'end')+vl(iz(S),C.S,'I′z',16,iz(S)<c.Ib?'end':'start');
- const mx=gx(Math.sqrt(c.mg[1]*x1));o+=`<text ${HE} x="${gx(magMid())}" y="${gy(.0072)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${C.T}">${noB?'':'המבטח'}</text>`;
- const ci=Math.floor(q.length*.42);if(q[ci]){const[a,d]=q[ci].split(' ').map(Number);const lx2=Math.min(a+46,W-r-46);o+=`<text ${HE} x="${lx2}" y="${d-8}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${C.S}" stroke="#070d16" stroke-width="4" paint-order="stroke">הכבל ב־250°C</text>`}
- o+=`<path id="fsTr" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/><circle id="fsD" r="7" fill="#fff" stroke="#04070d" stroke-width="2"/>`;g.innerHTML=o}
-/* circuit picture */
-let vw;
-function scene(){const g=$('fsV'),W=vw=g.clientWidth||340,H=190;g.setAttribute('viewBox',`0 0 ${W} ${H}`);const y=96,bx=Math.max(W*.3,112),ex=W-62,th=3+Math.sqrt(S)*1.35;
- g.innerHTML=`<rect x="8" y="${y-46}" width="50" height="92" rx="7" fill="#0c1522" stroke="${C.m}"/><path d="M33 ${y-24}l-9 26h9l-4 20 14-28h-9l5-18z" fill="${C.S}"/><text ${HE} x="33" y="${y+66}" text-anchor="middle" font-size="13" fill="${C.i}">${FD[c.b].n}</text>
- <path d="M58 ${y}H${bx-22}M${bx+22} ${y}H${bx+34}" stroke="${C.m}" stroke-width="4"/>
- <rect x="${bx-24}" y="${y-34}" width="48" height="68" rx="6" fill="#dfe6ee" ${noB?'opacity=".25"':''}/><rect x="${bx-10}" y="${y-17}" width="20" height="34" rx="4" fill="#55636f" ${noB?'opacity=".25"':''}/><rect id="fsLv" x="${bx-8}" y="${y-15}" width="16" height="15" rx="3" fill="${C.G}" ${noB?'opacity="0"':''}/>${noB?`<path d="M${bx-24} ${y}H${bx+24}" stroke="${C.R}" stroke-width="4"/>`:''}
- <text x="${bx}" y="${y-44}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${noB?C.R:C.i}">${noB?'<tspan direction="rtl">בלי מבטח</tspan>':c.br}</text>
- <path d="M${bx+34} ${y}H${ex}" stroke="#26313d" stroke-width="${th+9}" stroke-linecap="round"/><path id="fsW" d="M${bx+34} ${y}H${ex}" stroke-width="${th}" stroke-linecap="round"/><path id="fsE" d="M58 ${y}H${ex}" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 15" fill="none"/>
- <text x="${(bx+34+ex)/2}" y="${y+40}" text-anchor="middle" font-size="13" fill="${C.i}">${S} mm² · ${c.L} m</text><g id="fsSm" opacity="0">${[0,1,2,3].map(i=>`<circle cx="${bx+60+i*(ex-bx-80)/3}" cy="${y-24-(i%2)*10}" r="${9+i%2*4}" fill="#8b98a5" opacity=".55"/>`).join('')}</g>
- <rect x="${ex}" y="${y-34}" width="50" height="68" rx="8" fill="#0c1522" stroke="${C.m}"/><circle id="fsLd" cx="${ex+25}" cy="${y}" r="13" fill="${C.S}"/><text ${HE} x="${ex+25}" y="${y+54}" text-anchor="middle" font-size="13" fill="${C.i}">צרכן</text>
- <path id="fsZ" d="M${ex-4} ${y-32}l-12 26 13-3-9 34 26-38-13 3 9-22z" fill="${C.R}" stroke="#fff" stroke-width="1.5" opacity="0"/>`}
-function paint(){const I=st.I,T=st.T;$('fsI').textContent=amp(I);$('fsT').textContent=st.on?tm(st.t):'—';$('fsH').textContent=T>=250?'≥ 250°C':Math.round(T)+'°C';$('fsHb').style.cssText=`width:${Math.min(100,T/2.5)}%;background:${hot(T)}`;
- const B=$('fsB');B.textContent=noB?'לא במעגל':st.trip?'ניתק':'מחובר';B.style.color=noB||st.trip?C.R:C.G;
- $('fsW').setAttribute('stroke',T<=90?`color-mix(in srgb,#c9793d ${100-Math.max(0,T-40)}%,#e8913f)`:hot(T));$('fsSm').setAttribute('opacity',T>=250?1:0);
- $('fsLv').setAttribute('y',st.trip?98:81);$('fsLv').setAttribute('fill',st.trip?C.R:C.G);
- const dead=I===0;$('fsE').style.display=dead?'none':'';$('fsZ').setAttribute('opacity',st.on&&f==='short'&&!dead?1:0);$('fsLd').setAttribute('fill',dead||(st.on&&f==='short')?'#2a3743':C.S);
- const D=$('fsD');D.setAttribute('cx',gx(st.dx));D.setAttribute('cy',gy(st.t||TMIN));$('fsTr').setAttribute('d',st.on?`M${gx(st.dx)} ${gy(TMIN)}V${gy(st.t)}`:'')}
-function idle(){cancelAnimationFrame(raf);run=null;st={I:c.Ib,T:T0(),t:0,on:false,trip:false,dx:c.Ib};$('fsGo').textContent='צור תקלה';
- const over=st.T>91;msg(over?'bad':'',over?`עוד לפני התקלה: בזרם העבודה הרגיל המוליך מגיע ל־${bd(Math.round(st.T)+'°C')}, מעל 90°C המותרים. הכבל דק מדי למעגל הזה.`:'המעגל עובד בזרם העבודה. לחץ על „צור תקלה” כדי להתחיל. הזמן בסימולציה מואץ.')}
+
+/* ---- trip curve and cable limit (curves.js) */
+const ch=TRIP.chart($('fsG')),chart=()=>{const h0=T0();ch.draw({c,cable:I=>heat(I,h0,S).to(250),Ib:c.Ib,Iz:iz(S),Isc:isc(S),noBreaker:noB})};
+/* ---- picture: rendered layers of one fixed camera, listed in LY. ps = what the breaker shows now */
+const LY={"dir":"img/brk/","box":{"bend":[0.36,0.26074,0.12667,0.47407],"mech":[0.22333,0.0,0.26333,0.70519],"arc":[0.04333,0.0,0.60333,0.97778],"cable":[0.54667,0.27259,0.45333,0.72741]},"layer":{"base":null,"bend00":"bend","bend01":"bend","bend02":"bend","bend03":"bend","bend04":"bend","bend05":"bend","bend06":"bend","bend07":"bend","bend08":"bend","bend09":"bend","openS0":"mech","openS1":"mech","openS2":"mech","openS3":"mech","openS4":"mech","openS5":"mech","openS6":"mech","openS7":"mech","openT0":"mech","openT1":"mech","openT2":"mech","openT3":"mech","openT4":"mech","openT5":"mech","openT6":"mech","openT7":"mech","cool0":"mech","cool1":"mech","cool2":"mech","cool3":"mech","cool4":"mech","reset0":"mech","reset1":"mech","reset2":"mech","reset3":"mech","reset4":"mech","arc0":"arc","arc1":"arc","arc2":"arc","arc3":"arc","arc4":"arc","arc5":"arc","cable90":"cable","cable160":"cable","cable250":"cable","cableM":"cable"}},PO={"part":{"handle":[0.2732,0.1176],"handle_tripped":[0.3687,0.0978],"handle_axle":[0.3298,0.25],"terminal_supply":[0.1216,0.5838],"terminal_load":[0.542,0.5748],"coil":[0.245,0.4414],"plunger":[0.3196,0.4309],"plunger_struck":[0.3449,0.4304],"fixed_contact":[0.3351,0.5591],"moving_contact":[0.3471,0.5593],"moving_contact_open":[0.3876,0.5625],"arm":[0.3641,0.4712],"arm_open":[0.3873,0.4695],"pivot":[0.3728,0.3551],"latch":[0.4047,0.3107],"trip_lever":[0.4356,0.3645],"opening_spring":[0.4076,0.4161],"braid":[0.4097,0.5593],"bimetal":[0.4657,0.5716],"bimetal_tip":[0.4648,0.4173],"bimetal_tip_bent":[0.4405,0.4177],"adjusting_screw":[0.5386,0.7422],"arc_runner_fixed":[0.2734,0.6288],"arc_runner_moving":[0.4212,0.6276],"arc_chute":[0.3362,0.7315],"housing":[0.1493,0.7332],"din_rail":[0.3309,0.9445],"rail_clip":[0.5374,0.8455],"supply_wire":[0.0558,0.5918],"conductor":[0.8488,0.5742],"insulation":[0.652,0.5836],"sheath":[0.6945,0.5876],"insulation_cut":[0.8498,0.513]},"current_path":[[-0.0149,0.5934],[0.1216,0.5838],[0.1761,0.5119],[0.2074,0.4913],[0.245,0.4414],[0.2843,0.4898],[0.3105,0.5302],[0.3311,0.5639],[0.3522,0.5592],[0.3643,0.4987],[0.4097,0.5593],[0.4559,0.4711],[0.4664,0.5934],[0.4685,0.7663],[0.479,0.6908],[0.5003,0.647],[0.5003,0.538],[0.542,0.5748],[0.6068,0.5799],[0.756,0.5762],[1.0024,0.5709]],"current_path_arc":[[-0.0149,0.5934],[0.1216,0.5838],[0.1761,0.5119],[0.2074,0.4913],[0.245,0.4414],[0.2843,0.4898],[0.3105,0.5302],[0.3311,0.5639],[0.3113,0.6126],[0.2545,0.6358],[0.2431,0.7296],[0.3362,0.7315],[0.4316,0.7249],[0.4356,0.7967],[0.4755,0.7945],[0.479,0.6908],[0.5003,0.647],[0.5003,0.538],[0.542,0.5748],[0.6068,0.5799],[0.756,0.5762],[1.0024,0.5709]],"breaker_box":[[0.048,0.0492],[0.6311,0.9017]]},v=$('fsV'),cv=$('fsCv'),cx=cv.getContext('2d',{alpha:false}),PH=!matchMedia('(hover:hover) and (pointer:fine)').matches&&Math.min(screen.width,screen.height)<700,im={};
+const pic=async n=>{for(let k=0;k<2;k++)try{const r=await fetch(LY.dir+(PH?'m-':'d-')+n+'.webp');if(!r.ok)continue;const b=await r.blob();if(self.createImageBitmap)try{return await createImageBitmap(b)}catch(e){}const g=new Image(),u=URL.createObjectURL(b);g.src=u;await g.decode();return g}catch(e){}return null};
+let started=false,ready=false,vis=false,wake=true;
+async function load(){if(started)return;started=true;im.base=await pic('base');if(!im.base){$('fsLoad').textContent='התמונה לא נטענה. החישוב והגרפים פועלים גם בלעדיה.';return}$('fsLoad').hidden=true;ready=true;wake=true;go();
+ const L=Object.keys(LY.layer).filter(n=>n!=='base'),pr=n=>n.startsWith('cable')?0:/^(bend|openT|cool)/.test(n)?1:2;L.sort((a,b)=>pr(a)-pr(b));let i=0;const w=async()=>{while(i<L.length){const n=L[i++];im[n]=await pic(n);wake=true}};await Promise.all([w(),w(),w(),w()])}
+const ps={mech:null,arc:0,cut:false,bend:0};   // mech: name of the breaker layer, arc: 0..1 glow, cut: contacts apart
+const near=n=>{if(!n||im[n])return n;return null};
+/* views as [centre x, centre y, width] of the picture; the height follows the frame */
+const wide=()=>v.clientWidth>620,VW={all:()=>[.5,.5,1],brk:()=>[.335,.49,wide()?.8:.62],cab:()=>[.79,.55,wide()?.6:.44],bim:()=>[.42,.48,wide()?.52:.42],arc:()=>[.335,.56,wide()?.56:.44]};
+const cam={x:.5,y:.5,w:1},to={x:.5,y:.5,w:1};let view='all',auto=true,sz={w:1,h:1,d:1};
+function aim(n){view=n;const a=sz.w/sz.h,V=VW[n]();let w=Math.min(V[2],1,a*9/16);const h=w/a*16/9;to.w=w;to.x=Math.min(1-w/2,Math.max(w/2,V[0]));to.y=Math.min(1-h/2,Math.max(h/2,V[1]));press($('fsCam'),b=>b.dataset.v===n);if(RM)Object.assign(cam,to);wake=true}
+const follow=n=>{if(auto)aim(n)},rest=()=>wide()?'all':noB?'cab':'brk';
+const sc=()=>sz.w/cam.w,X=x=>(x-cam.x)*sc()+sz.w/2,Y=y=>(y-cam.y)*sc()*9/16+sz.h/2;
+const PARTS={handle:['ידית','מחברת ומנתקת ביד. אחרי ניתוק של המא״ז היא נופלת, ואפשר להרים אותה רק אחרי שהמנגנון נתפס שוב.',0,-.05],coil:['סליל מגנטי','כל הזרם עובר בסליל. בקצר השדה שלו מושך את הליבה מיד, והיא פותחת את המגעים.',-.03,-.13],fixed_contact:['מגעים','כאן המעגל נפתח. ברגע הפתיחה נוצרת קשת חשמלית בין המגע הקבוע למגע הנע.',-.03,.045],bimetal:['דו־מתכת','שתי מתכות שמתרחבות אחרת. הזרם מחמם את הרצועה, היא מתכופפת לאט ומשחררת את המנגנון. זו ההגנה מפני עומס יתר.',.045,-.12],arc_chute:['תא כיבוי','לוחיות פלדה שמפצלות את הקשת לקשתות קצרות, מקררות אותה ומכבות אותה.',0,.1],conductor:['מוליך נחושת','הטמפרטורה שלו מחושבת לפי הזרם, הזמן והחתך.',.06,.13],insulation_cut:['בידוד XLPE','מתאים ל־90°C בעבודה רצופה ול־250°C בזמן קצר. מעבר לזה הוא מתפחם.',-.1,-.09]};
+const lb=$('fsLb'),lel=Object.keys(PARTS).map(k=>{const b=document.createElement('button');b.type='button';b.textContent=PARTS[k][0];b.onclick=()=>{const f=$('fsInfo');f.hidden=false;f.innerHTML=`<button type="button" aria-label="סגור">✕</button><b>${PARTS[k][0]}</b>${PARTS[k][1]}`;f.querySelector('button').onclick=()=>{f.hidden=true}};lb.appendChild(b);return[k,b]});
+let showL=true;const lbT=()=>(showL?'הסתר':'הצג')+(wide()?' תוויות':'');$('fsLab').onclick=()=>{showL=!showL;lb.hidden=!showL;$('fsLab').setAttribute('aria-pressed',showL);$('fsLab').textContent=lbT();wake=true};
+$('fsCam').onclick=e=>{const b=e.target.closest('button');if(!b)return;auto=false;aim(b.dataset.v)};
+function size(){const w=v.clientWidth,h=v.clientHeight;if(!w||!h)return;sz={w,h,d:Math.min(PH?2.5:1.5,devicePixelRatio||1)};cv.width=Math.round(w*sz.d);cv.height=Math.round(h*sz.d);aim(auto?rest():view);Object.assign(cam,to);wake=true}
+const put=(n,al)=>{const m=im[n];if(!m||al<=0)return;const r=LY.layer[n],B=r?LY.box[r]:[0,0,1,1];cx.globalAlpha=Math.min(1,al);cx.drawImage(m,B[0],B[1]*9/16,B[2],B[3]*9/16);cx.globalAlpha=1};
+const PT=PO.current_path,PA=PO.current_path_arc,smoke=[];
+function draw(ms){const k=cv.width/cam.w;cx.setTransform(k,0,0,k,cv.width/2-cam.x*k,cv.height/2-cam.y*9/16*k);cx.imageSmoothingQuality='high';if(!im.base){cx.fillStyle='#5d666e';cx.fillRect(0,0,1,1);return}
+ put('base',1);const m=near(ps.mech);if(m)put(m,1);
+ // cable: the picture between two temperatures is a blend of both
+ const T=st.T,ST=[[90,'cable90'],[160,'cable160'],[250,'cable250']];let lo=40;for(const[t,n]of ST){if(T>lo)put(n,(T-lo)/(t-lo));lo=t}if(ps.burn>0)put('cableM',ps.burn);
+ if(noB){const g=cx.createLinearGradient(.56,0,.67,0);g.addColorStop(0,'rgba(20,26,34,.62)');g.addColorStop(1,'rgba(20,26,34,0)');cx.fillStyle=g;cx.fillRect(0,0,.68,9/16)}
+ // current as moving light, only where it really flows
+ if(st.I>0&&!RM){const P=ps.cut?PA:PT,q=Math.min(1,Math.log10(1+st.I/c.Ir*4)/2.2);cx.globalCompositeOperation='lighter';cx.lineCap='round';cx.lineJoin='round';cx.lineWidth=.0034+.0022*q;cx.strokeStyle=st.I>1.5*c.Ir?`rgba(255,170,70,${.55+.35*q})`:'rgba(120,215,255,.7)';cx.setLineDash([.0001,.021]);cx.lineDashOffset=-flow;cx.beginPath();P.forEach((p,i)=>i?cx.lineTo(p[0],p[1]*9/16):cx.moveTo(p[0],p[1]*9/16));cx.stroke();cx.setLineDash([]);cx.globalCompositeOperation='source-over'}
+ if(ps.arc>0){const g=cx.createRadialGradient(.336,.39,0,.336,.39,.24),f=ps.arc*(.75+.25*Math.sin(ms*.09)*Math.sin(ms*.037));cx.globalCompositeOperation='lighter';g.addColorStop(0,`rgba(190,200,255,${.5*f})`);g.addColorStop(.4,`rgba(140,150,255,${.2*f})`);g.addColorStop(1,'rgba(120,130,255,0)');cx.fillStyle=g;cx.fillRect(0,0,.7,9/16);cx.globalCompositeOperation='source-over'}
+ for(const s of smoke){const g=cx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r);g.addColorStop(0,`rgba(70,72,76,${s.a})`);g.addColorStop(1,'rgba(70,72,76,0)');cx.fillStyle=g;cx.fillRect(s.x-s.r,s.y-s.r,2*s.r,2*s.r)}
+ if(showL)labelsAt()}
+// the handle moves between two places, its label moves with it
+function handleAt(){const m=/^(open.|cool|reset)(\d)$/.exec(ps.mech||''),a=PO.part.handle,b=PO.part.handle_tripped;if(!m)return a;const f=m[1]==='cool'?1:m[1]==='reset'?1-(+m[2]+1)/5:m[2]/7;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+function labelsAt(){cx.setTransform(sz.d,0,0,sz.d,0,0);const seen=[];for(const[k,b]of lel){const p=k==='handle'?handleAt():PO.part[k],D=PARTS[k],x=X(p[0]),y=Y(p[1]),w=b.offsetWidth||60,h=b.offsetHeight||24,out=x<8||x>sz.w-8||y<8||y>sz.h-8;let a=X(p[0]+D[2])-w/2,d=Y(p[1]+D[3])-h/2;a=Math.max(4,Math.min(sz.w-w-4,a));d=Math.max(4,Math.min(sz.h-h-60,d));
+  const hide=out||noB&&p[0]<.6||run&&!wide()&&!RM&&k!=='bimetal'&&k!=='arc_chute'&&k!=='conductor'&&k!=='fixed_contact'||seen.some(r=>a<r[0]+r[2]+4&&a+w>r[0]-4&&d<r[1]+r[3]+3&&d+h>r[1]-3);b.style.visibility=hide?'hidden':'';if(hide)continue;seen.push([a,d,w,h]);b.style.transform=`translate(${a.toFixed(1)}px,${d.toFixed(1)}px)`;
+  const ex=Math.max(a,Math.min(a+w,x)),ey=Math.max(d,Math.min(d+h,y));if(Math.hypot(ex-x,ey-y)>6){cx.strokeStyle='rgba(200,232,255,.9)';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(ex,ey);cx.lineTo(x,y);cx.stroke()}cx.fillStyle='#fff';cx.beginPath();cx.arc(x,y,2.8,0,7);cx.fill()}}
+/* ---- second graph: temperature of the conductor (overload) or the short-circuit wave */
+const wv=$('fsWv'),wx=wv.getContext('2d');let wave=null;
+function graph(){const W=wv.clientWidth,H=wv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!W)return;if(wv.width!==Math.round(W*d)){wv.width=Math.round(W*d);wv.height=Math.round(H*d)}const g=wx;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);g.font='600 12px Heebo,Arial,sans-serif';g.textBaseline='middle';g.direction='ltr';const l=44,r=10,t=10,b=24,tx=(s,x,y,col,al='left')=>{g.fillStyle=col;g.textAlign=al;g.fillText(s,x,y)},ln=(x0,y0,x1,y1,col,w=1,ds=[])=>{g.strokeStyle=col;g.lineWidth=w;g.setLineDash(ds);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([])};
+ if(f==='short'){const w=wave,m=1.12*Math.max(w.ipPeak,w.iPeak),gx=q=>l+(W-l-r)*(q+.002)/.022,mid=(H-b+t)/2,gy=q=>mid-q/m*(H-b-t)/2,now=st.on?st.t:-.002;
+  const kA=m>1500?1e3:1,step=[.05,.1,.2,.5,1,2,5,10,20,50,100,200,500,1e3].find(q=>m/kA/q<3.2);for(let q=-3;q<=3;q++){const y=gy(q*step*kA);if(y<t||y>H-b)continue;ln(l,y,W-r,y,q?C.l:'rgba(142,166,194,.6)');tx((q*step).toFixed(step<1?1:0),l-6,y,C.m,'right')}tx(kA>1?'kA':'A',4,t+4,C.m);
+  for(const q of[0,5,10,15,20]){ln(gx(q/1e3),t,gx(q/1e3),H-b,C.l);tx(q+(q===20?'':' ms'),gx(q/1e3),H-10,C.m,q===20?'right':'center')}
+  if(!noB&&w.tOpen!=null&&now>=w.tOpen){g.fillStyle='rgba(255,194,71,.15)';const e=Math.min(now,w.tZero);g.fillRect(gx(w.tOpen),t,gx(e)-gx(w.tOpen),H-b-t);if(e-w.tOpen>.0008){g.direction='rtl';tx('קשת',(gx(w.tOpen)+gx(e))/2,H-b-9,C.S,'center');g.direction='ltr'}}
+  const li=(a,col,wd,ds,end)=>{g.strokeStyle=col;g.lineWidth=wd;g.setLineDash(ds);g.beginPath();for(let j=0;j<w.t.length&&w.t[j]<=end;j+=4)g.lineTo(gx(w.t[j]),gy(a[j]));g.stroke();g.setLineDash([])};li(w.ip,C.R,1.7,[5,4],.02);li(noB?w.ip:w.i,C.T,2.8,[],now);
+  if(st.on){const j=Math.min(w.t.length-1,Math.max(0,Math.round((now+.002)/(w.t[1]-w.t[0])))),y=gy((noB?w.ip:w.i)[j]);ln(gx(now),t,gx(now),H-b,'rgba(255,255,255,.35)');g.fillStyle='#fff';g.beginPath();g.arc(gx(now),y,5,0,7);g.fill()}return}
+ const end=st.on?Math.max(run?run.end:st.t,.1):60,Tm=270,gx=q=>l+(W-l-r)*q/end,gy=q=>H-b-(H-b-t)*Math.min(q,Tm)/Tm;for(const q of[0,90,250]){ln(l,gy(q),W-r,gy(q),q===90?'rgba(255,194,71,.6)':q===250?'rgba(255,82,102,.7)':C.l,1.3,q?[5,4]:[]);tx(q+'°C',l-5,gy(q),q===90?C.S:q===250?C.R:C.m,'right')}
+ const u=end>5400?3600:end>90?60:1,nn=end/u,s=[.02,.05,.1,.2,.5,1,2,5,10,15,20,30].find(q=>nn/q<=5)||60;for(let q=0;q<=nn+1e-9;q+=s)tx(+q.toFixed(2)+(q?'':u===1?' s':u===60?' min':' h'),gx(q*u),H-10,C.m,q?'center':'left');
+ if(st.on&&st.H){g.strokeStyle=hot(st.T);g.lineWidth=2.8;g.beginPath();for(let j=0;j<=80;j++){const q=st.t*j/80;g.lineTo(gx(q),gy(st.H.T(q)))}g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(gx(st.t),gy(st.T),5,0,7);g.fill()}else ln(l,gy(st.T),W-r,gy(st.T),hot(st.T),2.4)}
+function waveText(){$('fsWt').innerHTML=f==='short'?`<b style="color:${C.T}">הזרם במעגל</b>, ובקו מקווקו <span style="color:${C.R}">הזרם שהיה זורם בלי מבטח</span>. הזמן באלפיות שנייה.`:'טמפרטורת המוליך לאורך התקלה, מול 90°C בעבודה רצופה ו־250°C בקצר.'}
+/* ---- readings */
+function paint(){const I=st.I,T=st.T;$('fsI').textContent=amp(st.Is==null?I:st.Is);$('fsT').textContent=st.on?f==='short'&&st.t<.1?(st.t*1e3).toFixed(1)+' ms':tm(st.t):'—';$('fsH').textContent=T>=250?'≥ 250°C':Math.round(T)+'°C';$('fsHb').style.cssText=`width:${Math.min(100,T/2.5)}%;background:${hot(T)}`;
+ const B=$('fsB');B.textContent=noB?'לא במעגל':st.trip?'ניתק':'מחובר';B.style.color=noB||st.trip?C.R:C.G;ch.moveDot(st.dx,st.on?Math.max(st.t,TMIN):TMIN);graph();wake=true}
+const cap=t=>{const e=$('fsCap');e.hidden=!t;if(t&&e.textContent!==t)e.textContent=t};
+const fixB=()=>{const t=st.trip&&!noB;$('fsUp').hidden=!t;$('fsFix').hidden=!t||fixed};
+function idle(){run=null;tail=null;fixed=false;smoke.length=0;Object.assign(ps,{mech:null,arc:0,cut:false,bend:0,burn:0});st={I:c.Ib,T:T0(),t:0,on:false,trip:false,dx:c.Ib};ch.clearTrail();cap('');$('fsGo').textContent='צור תקלה';fixB();follow(rest());
+ const over=st.T>91;msg(over?'bad':'',over?`עוד לפני התקלה: בזרם העבודה הרגיל המוליך מגיע ל־${bd(Math.round(st.T)+'°C')}, מעל 90°C המותרים. הכבל דק מדי למעגל הזה.`:'המעגל עובד בזרם העבודה. לחץ על „צור תקלה” כדי להתחיל.')}
 function msg(k,h){$('fsX').className='smr '+k;$('fsX').innerHTML=h}
 function checks(){const z=iz(S),i=isc(S),e=i*i*TMAG/1e3,k=(143*S)**2/1e3,li=[];const row=(ok,h)=>li.push(`<li class="${ok?'':'x'}"><i>${ok?'✓':'✗'}</i><span>${h}</span></li>`);const n=v=>v.toFixed(v<100?2:1).replace(/\.?0+$/,'');const kn=v=>v<10?v.toFixed(1):Math.round(v).toLocaleString('en-US');
  const o1=c.Ib<=c.Ir&&c.Ir<=z;row(o1,`העמסה, I<sub>b</sub> ≤ I<sub>r</sub> ≤ I′<sub>z</sub>: ${bd(`${n(c.Ib)} ≤ ${n(c.Ir)} ${c.Ir<=z?'≤':'&gt;'} ${n(z)} A`)}${o1?'':'. <b>המבטח לא מגן על הכבל הזה מפני עומס יתר.</b>'}`);
@@ -4799,28 +5024,70 @@ function checks(){const z=iz(S),i=isc(S),e=i*i*TMAG/1e3,k=(143*S)**2/1e3,li=[];c
  row(i>=c.mg[1],`ניתוק מיידי בקצר: ${bd(amp(i))} בסוף הקו, מול סף מגנטי של עד ${bd(amp(c.mg[1]))}`);
  row(e<=k,`עמידות הכבל בקצר, I²t ≤ k²S²: ${bd(`${kn(e)} ${e<=k?'≤':'&gt;'} ${kn(k)} kA²s`.replace(/kA²s/,'×10³ A²s'))}`);$('fsK').innerHTML=li.join('')}
 function labels(){const m=mult();$('fsMo').innerHTML=bd(`${amp(m*c.Ir)} = ${m.toFixed(2)} × Ir`);$('fsM').setAttribute('aria-valuetext',amp(m*c.Ir));$('fsSo').textContent=amp(isc(S));$('fsMw').hidden=f==='short';$('fsSw').hidden=f!=='short'}
-function all(){labels();chart();scene();checks();idle();paint()}
-function finish(r){const I=r.I,m=I/c.Ir,B=band(c),T=r.H.T(r.end),d=r.t250<=r.end;st.t=r.end;st.T=T;st.trip=r.trips;if(r.trips||d)st.I=0;if(d)st.T=250;paint();$('fsGo').textContent='הפעל שוב';
- if(d&&noB)return msg('bad',`בלי מבטח המוליך הגיע ל־${bd('250°C')} אחרי ${tmH(r.t250)}. הבידוד נהרס ויש סכנת שריפה. ${r.tp<r.t250?`מבטח היה מנתק אחרי ${tmH(r.tp)}.`:''}`);
+function all(){wave=TRIP.shortWave({...c,S},isc(S),{cos:TRIP.net(c,S).cos});waveText();labels();chart();checks();idle();paint()}
+/* ---- a run. Overload: logarithmic time, the last part slower. Short circuit: 20 ms shown in about 8 s */
+let tail=null,flow=0;
+const BN=10,bendAt=b=>b<.05?null:'bend'+String(Math.min(BN-1,Math.max(0,Math.round(b*BN)-1))).padStart(2,'0');
+function begin(){idle();const I=fault(),H=heat(I,T0(),S),q=TRIP.trip(c,I),tp=f==='short'&&wave.tZero?wave.tZero:q.kind==='none'?Infinity:q.t,t250=H.to(250),end=Math.max(TMIN,Math.min(noB?t250:tp,TMAX));
+ run={I,H,q,tp,t250,end,trips:!noB&&tp<=TMAX,e:0,sh:f==='short'&&!noB&&!!wave.tZero};Object.assign(st,{on:true,I,dx:I,t:f==='short'?0:TMIN,H});
+ const dec=Math.max(.1,Math.log10(end/20/TMIN));run.d1=run.sh?0:600+dec*520;run.d2=run.sh?8200:f==='short'?4200:3000;
+ msg('',f==='short'?'קצר בסוף הקו. הזרם קופץ מיד, ולכן התמונה בהילוך איטי.':'עומס יתר. הזמן רץ, והמוליך והדו־מתכת מתחממים.');if(RM){st.t=end;return finish(run)}
+ if(f==='short')follow(noB?'cab':'arc');wake=true}
+function stepRun(dt){const r=run;r.e+=dt*1000;const e=r.e,slide=Math.min(1,e/500);
+ if(r.sh){const w=wave,k=Math.min(1,e/r.d2),t=k<.86?w.tZero*k/.86:w.tZero+(k-.86)/.14*.004,j=Math.min(w.t.length-1,Math.max(0,Math.round((t+.002)/(w.t[1]-w.t[0]))));st.t=t;st.dx=c.Ib*Math.pow(r.I/c.Ib,Math.min(1,t/.001));st.Is=Math.abs(w.i[j]);st.T=r.H.T(w.i2t/r.I/r.I*Math.min(1,t/w.tZero));const o=w.tOpen,z=w.tZero;
+  if(t<o*.72){ps.mech=null;cap('הזרם עולה והסליל מתחיל למשוך')}else if(t<o){ps.mech='openS0';cap('הליבה נמשכת ופוגעת בזרוע')}
+  else if(t<z){const u=(t-o)/(z-o);ps.cut=u>=.42;ps.arc=u<.9?1:(1-u)*10;ps.mech=u<.13?'arc0':u<.27?'arc1':u<.42?'arc2':u<.56?'arc3':Math.floor(e/85)%2?'arc4':'arc5';cap(u<.27?'המגעים נפתחים ונוצרת קשת':u<.56?'הקשת נדחפת אל תא הכיבוי':'הקשת מתפצלת בין הלוחיות ומתקררת')}
+  else{ps.arc=0;ps.mech='openS7';st.I=0;st.Is=0;st.trip=true;if(!r.snd){r.snd=1;snap(1)}cap('הקשת כבתה והזרם נפסק')}
+  if(t>=o&&!r.s0){r.s0=1;snap(.6)}
+  if(k>=1){st.t=z;finish(r)}return paint()}
+ const a=Math.min(1,Math.max(0,(e-500)/(r.d1-500))),b=Math.min(1,Math.max(0,(e-r.d1)/r.d2));st.dx=c.Ib*Math.pow(r.I/c.Ib,slide);st.t=b>0?r.end*(.05+.95*b):TMIN*Math.pow(r.end/20/TMIN,a);if(f==='short'){st.t=Math.max(TMIN/100,r.end*Math.min(1,e/r.d2));if(e>=r.d2)r.done=1}st.T=Math.min(250,r.H.T(st.t));
+ if(!noB&&r.q.kind==='magnetic'){ps.mech=null;cap('הזרם חצה את הסף המגנטי')}
+ else if(!noB){const m=r.I/c.Ir,ta=(r.trips?r.end:Math.max(r.end,1))/1.5,g=(1-Math.exp(-st.t/ta))/(1-Math.exp(-1.5)),B=(r.trips?1:Math.max(0,Math.min(.85,(m*m-.5)/1.6)))*g;ps.mech=bendAt(B);if(B>.25&&auto)follow('bim');cap(r.trips?(B<.3?'הזרם מחמם את הדו־מתכת':B<.8?'הדו־מתכת מתכופפת':'הדו־מתכת כמעט משחררת את המנגנון'):B>.2?'הדו־מתכת מתכופפת, אבל לא עד הניתוק':'')}
+ else{if(st.T>70)follow('cab');cap(st.T<90?'אין מי שינתק. המוליך מתחמם':st.T<160?'הבידוד עבר 90°C':'הבידוד משנה צבע ומתחיל להתפחם')}
+ if(st.T>200&&Math.random()<dt*14)puff(.5);if(b>=1||r.done){st.t=r.end;finish(r)}paint()}
+const puff=a=>{if(smoke.length<34)smoke.push({x:.66+Math.random()*.33,y:.27+Math.random()*.02,r:.012+Math.random()*.014,a:.34*a,vx:(Math.random()-.4)*.012,vy:-.035-Math.random()*.03})};
+/* what happens after the result: the breaker finishes its movement, the cable burns */
+function stepTail(dt){const q=tail;q.e+=dt*1000;if(q.k==='open'){const i=Math.floor(q.e/65);const N=q.mag?'openS':'openT';if(i<8)ps.mech=N+i;else if(q.e<1500)ps.mech=N+7;else{const j=q.mag?4:Math.min(4,Math.floor((q.e-1500)/380));ps.mech='cool'+j;if(j===4&&q.e>3400){tail=null;follow(rest())}}ps.arc=q.e<260?.55:0}
+ else if(q.k==='rest'){if(q.e>1100)ps.mech='cool4';if(q.e>2300){tail=null;follow(rest())}}
+ else if(q.k==='burn'){ps.burn=Math.min(1,q.e/1800);if(Math.random()<dt*22)puff(1);if(q.e>6500)tail=null}
+ else if(q.k==='up'){const i=Math.floor(q.e/110);if(i<5)ps.mech='reset'+i;else{ps.mech=null;tail=null;if(q.again){begin();msg('warn','התקלה עדיין קיימת, ולכן המא״ז מנתק שוב. קודם מאתרים ומתקנים את התקלה, ורק אז מרימים את הידית.')}else{idle();msg('ok','התקלה תוקנה והידית הורמה. המעגל חזר לעבוד בזרם הרגיל.')}paint()}}wake=true}
+function finish(r){run=null;const I=r.I,m=I/c.Ir,T=r.sh?st.T:r.H.T(r.end),d=!r.sh&&r.t250<=r.end;st.Is=null;st.T=T;st.trip=r.trips;if(r.trips||d)st.I=0;if(d)st.T=250;$('fsGo').textContent='הפעל שוב';ps.cut=false;ps.arc=0;cap('');
+ if(r.trips){if(r.sh){tail={k:'rest',e:0};ps.mech='openS7'}else{tail={k:'open',e:0,mag:r.q.kind==='magnetic'};snap(1);follow('bim')}if(RM){ps.mech='cool4';tail=null}}
+ if(d&&noB){tail={k:'burn',e:0};follow('cab');if(RM){ps.burn=1;tail=null}}
+ fixB();paint();
+ if(d&&noB)return msg('bad',`בלי מבטח המוליך הגיע ל־${bd('250°C')} אחרי ${tmH(r.t250)}. הבידוד מתפחם, המעטה נמס ויש סכנת שריפה. ${r.tp<r.t250?`מבטח היה מנתק אחרי ${tmH(r.tp)}.`:''}`);
  if(d)return msg('bad',`הכבל הגיע ל־${bd('250°C')} אחרי ${tmH(r.t250)}, לפני שהמבטח ניתק (${tmH(r.tp)}). ${S<c.S?`לכן ייבחר כבל של ${bd(c.S+' mm²')} ולא של ${bd(S+' mm²')}.`:'במצב הזה המבטח לא מספיק להגן על הכבל.'}`);
  if(noB)return msg('warn',`אחרי שעתיים המוליך ב־${bd(Math.round(T)+'°C')}${T>90?', מעל 90°C המותרים בעבודה רצופה. הבידוד מזדקן מהר ובלי מבטח אין מי שיפסיק.':'. הזרם הזה עוד בתחום שהכבל נושא.'}`);
  if(!r.trips)return msg(T>90?'warn':'ok',m<=1?`הזרם לא עובר את I<sub>r</sub>, ולכן המבטח לא מנתק. המוליך מתייצב ב־${bd(Math.round(T)+'°C')}.`:`בעומס יתר קטן כזה המבטח לא חייב לנתק. אחרי שעתיים המוליך ב־${bd(Math.round(T)+'°C')}${T>90?', מעל 90°C המותרים בעבודה רצופה':''}.`);
- const mag=I>=magMid(),sure=mag?I>=c.mg[1]:m>=B.hi[0][0],col=T>90&&S<c.S?'warn':'ok';
- msg(col,`${mag?'ההגנה המגנטית ניתקה':'ההגנה התרמית ניתקה'} אחרי ${tmH(r.tp)}. המוליך הגיע ל־${bd(Math.round(T)+'°C')}${T>90?`, מעל 90°C לזמן קצר ומתחת לגבול של ${bd('250°C')}`:''}.${!sure?(mag?' הזרם נמצא בתוך תחום הסף המגנטי, ולכן מבטח אחר מאותו דגם עשוי לנתק לאט יותר, בהגנה התרמית.':' בזרם הזה התקן עוד לא מחייב ניתוק, ולכן מבטח אחר מאותו דגם עשוי להישאר מחובר.'):''}`)}
-function start(){idle();const I=fault(),H=heat(I,T0(),S),tp=trip(I),t250=H.to(250),end=Math.max(TMIN,Math.min(noB?t250:tp,TMAX));run={I,H,tp,t250,end,trips:!noB&&tp<=TMAX};st.on=true;st.I=I;st.dx=I;st.t=TMIN;
- msg('',f==='short'?'קצר בסוף הקו. הזרם קופץ מיד.':'עומס יתר. הזמן רץ, והמוליך מתחמם.');if(RM)return finish(run);
- const dec=Math.log10(end/TMIN),dur=600+dec*900,t0=performance.now();
- const step=n=>{const e=n-t0,k=Math.min(1,Math.max(0,(e-600)/(dur-600||1)));st.dx=c.Ib*Math.pow(I/c.Ib,Math.min(1,Math.max(0,e/500)));st.t=TMIN*Math.pow(10,dec*k);st.T=Math.min(250,H.T(st.t));$('fsE').style.strokeDashoffset=-e*.12;paint();if(k>=1&&run)finish(run);else raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+ const mag=r.q.kind==='magnetic',col=T>90&&S<c.S?'warn':'ok';
+ msg(col,`${mag?'ההגנה המגנטית ניתקה':'ההגנה התרמית ניתקה'} אחרי ${r.sh?bd((r.tp*1e3).toFixed(1))+' אלפיות שנייה':tmH(r.tp)}. ${r.sh?`המבטח חתך את הזרם ב־${bd(amp(wave.iPeak))}, במקום שיא של ${bd(amp(wave.ipPeak))}. `:''}המוליך הגיע ל־${bd(Math.round(T)+'°C')}${T>90?`, מעל 90°C לזמן קצר ומתחת לגבול של ${bd('250°C')}`:''}.${!r.q.sure?(mag?' הזרם נמצא בתוך תחום הסף המגנטי, ולכן מבטח אחר מאותו דגם עשוי לנתק לאט יותר, בהגנה התרמית.':' בזרם הזה התקן עוד לא מחייב ניתוק, ולכן מבטח אחר מאותו דגם עשוי להישאר מחובר.'):''}`)}
+/* short synthetic sound, only after a touch and only when the site is not muted */
+let ac=null,ges=false;for(const e of['pointerup','keydown','click'])addEventListener(e,()=>{ges=true},{capture:true,once:true});
+function snap(g){let mu=false;try{mu=localStorage.getItem('ronMute')==='1'}catch(e){}if(!ges||mu||!vis)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const L=Math.floor(ac.sampleRate*.08),b=ac.createBuffer(1,L,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/L*9);const s=ac.createBufferSource(),q=ac.createBiquadFilter(),a=ac.createGain();s.buffer=b;q.type='bandpass';q.frequency.value=1700;q.Q.value=.8;a.gain.value=.6*g;s.connect(q).connect(a).connect(ac.destination);s.start()}catch(e){}}
+/* ---- loop: only while the stage is on the screen */
+let rf=0,last=0;
+function loop(n){rf=0;if(!vis||document.hidden){last=0;return}rf=requestAnimationFrame(loop);const dt=last?Math.min(.05,(n-last)/1000):0;last=n;if(run)stepRun(dt);else if(tail)stepTail(dt);
+ const mv=Math.abs(cam.x-to.x)+Math.abs(cam.y-to.y)+Math.abs(cam.w-to.w)>.0006;if(mv){const s=1-Math.exp(-dt*4.2);for(const k in cam)cam[k]+=(to[k]-cam[k])*s;wake=true}else Object.assign(cam,to);
+ for(let i=smoke.length;i--;){const s=smoke[i];s.x+=s.vx*dt;s.y+=s.vy*dt;s.r+=.022*dt;s.a-=.075*dt;if(s.a<=0)smoke.splice(i,1);wake=true}
+ if(st.I>0&&!RM){flow=(flow+dt*(.05+.03*Math.min(6,Math.log2(1+st.I/c.Ir))))%.0211;wake=true}
+ if(!wake)return;wake=false;draw(n)}
+const go=()=>{if(vis&&!document.hidden&&!rf){last=0;wake=true;rf=requestAnimationFrame(loop)}};
 function sizes(){const L=Object.keys(IZ[c.ph]).map(Number).sort((a,b)=>a-b),i=L.indexOf(c.S);$('fsS').innerHTML=L.slice(Math.max(0,i-2),i+2).map(s=>`<button data-s="${s}" aria-pressed="${s===S}">${bd(s+' mm²')}${s===c.S?' · בפרויקט':''}</button>`).join('')}
 $('fsC').innerHTML=CR.map((x,i)=>`<option value="${i}">${x.n}</option>`).join('');
-$('fsC').onchange=e=>{c=CR[e.target.value];S=c.S;sizes();all()};
-$('fsF').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;press($('fsF'),x=>x===b);all()};
+const typ=()=>{$('fsKind').hidden=c.ty==='mcb'};
+$('fsC').onchange=e=>{c=CR[e.target.value];S=c.S;typ();sizes();all()};
+$('fsF').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;press($('fsF'),x=>x===b);auto=true;all()};
 $('fsS').onclick=e=>{const b=e.target.closest('button');if(!b)return;S=+b.dataset.s;press($('fsS'),x=>x===b);all()};
 $('fsM').oninput=()=>{labels();if(st.on){idle();paint()}};
-$('fsN').onclick=()=>{noB=!noB;$('fsN').setAttribute('aria-pressed',noB);all()};
-$('fsGo').onclick=start;
-$('fsR').onclick=()=>{S=c.S;noB=false;f='over';$('fsM').value=35;$('fsN').setAttribute('aria-pressed',false);press($('fsF'),b=>b.dataset.f==='over');sizes();all()};
-sizes();all();let pw=0;new ResizeObserver(()=>{const w=$('fsG').clientWidth;if(w&&w!==pw){pw=w;chart();scene();if(run&&!RM&&st.t<run.end)return;paint()}}).observe($('fsG'));
+$('fsN').onclick=()=>{noB=!noB;$('fsN').setAttribute('aria-pressed',noB);auto=true;all()};
+$('fsGo').onclick=()=>{auto=true;$('fsInfo').hidden=true;begin();if(!wide())v.scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('fsUp').onclick=()=>{if(!st.trip||run)return;auto=true;follow('brk');$('fsUp').hidden=$('fsFix').hidden=true;if(RM){const F=fixed;F?idle():begin();return paint()}tail={k:'up',e:0,again:!fixed};wake=true};
+$('fsFix').onclick=()=>{fixed=true;fixB();msg('ok','התקלה תוקנה. עכשיו אפשר להרים את הידית של המא״ז.')};
+$('fsR').onclick=()=>{S=c.S;noB=false;f='over';$('fsM').value=35;auto=true;$('fsN').setAttribute('aria-pressed',false);press($('fsF'),b=>b.dataset.f==='over');sizes();all()};
+size();$('fsLab').textContent=lbT();$('fsLab').setAttribute('aria-label','תוויות');sizes();typ();all();let pw=0;new ResizeObserver(()=>{const w=$('fsG').clientWidth;if(w&&w!==pw){pw=w;chart();size();paint()}}).observe($('fsG'));
+new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;go()}).observe(v);document.addEventListener('visibilitychange',go);
+const lio=new IntersectionObserver(e=>{if(!e[e.length-1].isIntersecting)return;lio.disconnect();(function w(){if($('intro'))setTimeout(w,400);else load()})()},{rootMargin:'700px'});lio.observe(v);
+$('fsim').sim={get st(){return st},get run(){return run},get tail(){return tail},ps,im,get ready(){return ready},get wave(){return wave},cam,ff(){while(run)stepRun(.05);while(tail)stepTail(.05)}};
 }
 
 })();
