@@ -46,7 +46,7 @@ function build(){
   for(const k in siteLoads)for(const r of siteLoads[k])if(r.t==='row'){const key=k+'|'+r.d+'|'+r.l,g=G.get(key);g?g.c.push(r.c):G.set(key,{k,d:r.d,l:r.l,c:[r.c],P:r.P,I:r.I})}
   G.forEach(g=>add({id:'loads',el:$('#lt'),n:num.loads||'',lv:4,row:g,title:g.d,chap:'טבלאות העומסים',text:[g.l,name(g.k),(g.c.length>1?'מעגלים ':'מעגל ')+(g.c.length>4?g.c.slice(0,3).join(', ')+' ועוד '+(g.c.length-3):g.c.join(', ')),g.c.length>1?'':g.P+' קילו־וואט'].filter(Boolean).join(' · '),more:g.c.map(c=>g.k+'-'+c+' '+g.k+c).join(' ')}))}
  // tools of the top bar
- [['.prs','מצגת','מצב הצגה להגנה','הגנה שקפים הרצאה'],['.qrb','קוד QR','פתיחת האתר בטלפון','ברקוד סריקה שיתוף'],['[href="#book"]','החוברת המלאה','כל הפרקים, החישובים והאיורים','ספר מסמך pdf']].forEach(([q,title,text,more])=>{const a=$(q,tools);if(a)add({act:a,n:'',lv:2,title,chap:'כלים',text,more})})}
+ [['.qrb','קוד QR','פתיחת האתר בטלפון','ברקוד סריקה שיתוף'],['[href="#book"]','החוברת המלאה','כל הפרקים, החישובים והאיורים','ספר מסמך pdf']].forEach(([q,title,text,more])=>{const a=$(q,tools);if(a)add({act:a,n:'',lv:2,title,chap:'כלים',text,more})})}
 
 /* ---------- search ---------- */
 function variants(q){const o=new Set([q]);SAME.forEach(g=>{const n=g.map(norm);if(n.includes(q)||n.includes(stem(q)))n.forEach(x=>!x.includes(' ')&&o.add(x))});return[...o]}

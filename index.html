@@ -623,59 +623,8 @@ footer::before{content:"";position:absolute;inset:-1px 0 auto 0;height:1px;backg
 #warp .wt{opacity:0;z-index:2}
 #warp .wt b{-webkit-text-stroke:2px rgb(var(--wc,60,200,255));text-shadow:0 0 40px rgba(var(--wc,60,200,255),.45)}
 #warp .wt small{color:rgb(var(--wc,60,200,255))}
-/* ===== presentation mode (for the project defense) ===== */
+/* ===== QR button ===== */
 .nav a.prs{border:1px solid rgba(255,194,71,.55);color:#ffc247!important;border-radius:999px;padding-inline:12px}
-#pres{position:fixed;inset:0;z-index:9000;background:#03060b;color:#eaf3ff;display:none;overflow:hidden;font-size:clamp(14px,1.45vw,26px);direction:rtl}
-#pres.on{display:block}
-#pres .x-pbg{position:absolute;inset:0;background:radial-gradient(1200px 700px at 80% -10%,rgba(60,140,255,.18),transparent 60%),radial-gradient(900px 600px at 0% 110%,rgba(255,180,60,.10),transparent 60%),
- repeating-linear-gradient(0deg,rgba(90,150,230,.06) 0 1px,transparent 1px 48px),repeating-linear-gradient(90deg,rgba(90,150,230,.06) 0 1px,transparent 1px 48px)}
-#pres .x-sl{position:absolute;inset:0;padding:5.2em 6% 4.6em;display:grid;grid-template-columns:1.05fr .95fr;gap:4%;align-items:center;opacity:0;pointer-events:none;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);transform:translateX(-4%)}
-#pres .x-sl.x-prev{transform:translateX(4%)}
-#pres .x-sl.x-cur{opacity:1;pointer-events:auto;transform:none}
-#pres .x-sl.x-one{grid-template-columns:1fr}
-#pres .x-k{font:600 .62em/1 ui-monospace,Menlo,monospace;letter-spacing:.28em;color:#6fd3ff;text-transform:uppercase;margin-bottom:.9em;display:flex;gap:.8em;align-items:center}
-#pres .x-k:before{content:"";width:2.2em;height:2px;background:linear-gradient(90deg,#6fd3ff,transparent)}
-#pres h2{font-size:2.35em;line-height:1.08;margin:0 0 .55em;font-weight:800;letter-spacing:-.01em;background:linear-gradient(180deg,#fff,#b9d6f5);-webkit-background-clip:text;background-clip:text;color:transparent}
-#pres h2 small{display:block;font-size:.42em;font-weight:500;color:#8ea6c2;-webkit-text-fill-color:#8ea6c2;margin-top:.5em;letter-spacing:0}
-#pres ul{list-style:none;margin:0;padding:0;display:grid;gap:.62em}
-#pres li{position:relative;padding-inline-start:1.3em;line-height:1.38;color:#d4e3f4}
-#pres li:before{content:"";position:absolute;inset-inline-start:0;top:.55em;width:.5em;height:.5em;border-radius:2px;background:#ffc247;box-shadow:0 0 12px #ffc247}
-#pres li b{color:#fff}
-#pres .x-pi{opacity:0;transform:translateY(18px);transition:opacity .55s,transform .65s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*90ms + 150ms)}
-#pres .x-cur .x-pi{opacity:1;transform:none}
-#pres .x-vis{position:relative;height:100%;max-height:72vh;display:flex;flex-direction:column;justify-content:center;gap:1em}
-#pres .x-vis img{width:100%;max-height:62vh;object-fit:contain;border-radius:14px;border:1px solid rgba(120,180,255,.22);box-shadow:0 30px 80px rgba(0,0,0,.55);background:#0b121c}
-#pres .x-cap{font-size:.62em;color:#8ea6c2;text-align:center}
-#pres .x-big{display:grid;gap:.9em}
-#pres .x-num{border:1px solid rgba(120,180,255,.2);background:linear-gradient(180deg,rgba(20,36,58,.7),rgba(8,14,24,.7));border-radius:16px;padding:.7em 1em;display:flex;align-items:baseline;justify-content:space-between;gap:1em}
-#pres .x-num b{font:800 2.1em/1 ui-monospace,Menlo,monospace;color:#ffc247;text-shadow:0 0 24px rgba(255,194,71,.35);direction:ltr}
-#pres .x-num b.c{color:#6fd3ff;text-shadow:0 0 24px rgba(111,211,255,.35)}
-#pres .x-num b.g{color:#3ddc84;text-shadow:0 0 24px rgba(61,220,132,.35)}
-#pres .x-num span{color:#b8cbe0;font-size:.8em}
-#pres .x-chain{display:flex;flex-direction:column;gap:.45em}
-#pres .x-chain div{display:flex;align-items:center;gap:.8em;border:1px solid rgba(120,180,255,.2);border-radius:12px;padding:.55em .9em;background:rgba(10,20,34,.75)}
-#pres .x-chain div i{font-style:normal;font:700 .95em ui-monospace,monospace;color:#ffc247;min-width:5.2em;direction:ltr;text-align:left}
-#pres .x-chain .x-ar{border:0;background:none;justify-content:center;padding:0;color:#6fd3ff;height:.9em;font-size:.9em}
-#pres .x-grid4{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
-#pres .x-grid4 img{max-height:28vh;object-fit:cover;aspect-ratio:4/3}
-#pres .x-hero{grid-template-columns:1fr;align-content:end;padding-bottom:7em}
-#pres .x-hero .x-bgimg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.42;filter:saturate(.8);mask-image:linear-gradient(0deg,#000 10%,rgba(0,0,0,.4) 70%,transparent)}
-#pres .x-hero h2{font-size:3.4em}
-#pres .x-hero .x-who{font-size:.95em;color:#b8cbe0}
-#pres .x-bar{position:absolute;inset:auto 0 0 0;height:3.2em;display:flex;align-items:center;gap:1em;padding:0 2%;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent);font-size:.6em;color:#8ea6c2;z-index:3}
-#pres .x-bar button{all:unset;cursor:pointer;border:1px solid rgba(120,180,255,.3);border-radius:999px;padding:.45em 1em;color:#dceaff}
-#pres .x-bar button:hover,#pres .x-bar button:focus-visible{border-color:#ffc247;color:#ffc247}
-#pres .x-bar .x-sp{flex:1}
-#pres .x-prog{position:absolute;inset:0 0 auto 0;height:3px;background:rgba(255,255,255,.06);z-index:3}
-#pres .x-prog i{display:block;height:100%;background:linear-gradient(90deg,#ffc247,#6fd3ff);box-shadow:0 0 12px #6fd3ff;transition:width .5s}
-#pres .x-top{position:absolute;inset:0 0 auto 0;padding:1.4em 2%;display:flex;justify-content:space-between;font:600 .5em ui-monospace,monospace;letter-spacing:.25em;color:#5f7a99;z-index:3}
-#pres .x-notes{position:absolute;inset:auto 2% 3.8em auto;width:min(34em,46vw);max-height:40vh;overflow:auto;background:rgba(6,12,20,.94);border:1px solid rgba(255,194,71,.4);border-radius:12px;padding:1em 1.2em;font-size:.62em;line-height:1.55;color:#e6eef8;display:none;z-index:4}
-#pres.notes-on .x-notes{display:block}
-#pres .x-notes b{color:#ffc247;display:block;margin-bottom:.4em}
-#pres .x-go{all:unset;cursor:pointer;margin-top:1.4em;display:inline-flex;gap:.5em;font-size:.62em;border:1px solid rgba(111,211,255,.45);color:#6fd3ff;border-radius:999px;padding:.5em 1.1em}
-#pres .x-go:hover{background:rgba(111,211,255,.12)}
-@media (max-width:820px),(orientation:portrait){#pres{font-size:15px}#pres .x-sl{grid-template-columns:1fr;align-content:start;padding:4em 6% 5em;overflow:auto;gap:1.2em}#pres .x-vis{max-height:none}#pres .x-vis img{max-height:34vh}#pres h2{font-size:1.9em}#pres .x-hero h2{font-size:2.3em}#pres .x-num b{font-size:1.6em}}
-@media (prefers-reduced-motion:reduce){#pres .x-sl,#pres .x-pi{transition:none}}
 /* ===== interactive power plan + calculation card ===== */
 .ipp{position:relative;margin:18px 0}
 .ippw{position:relative;max-width:760px;margin:0 auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
@@ -716,9 +665,6 @@ footer::before{content:"";position:absolute;inset:-1px 0 auto 0;height:1px;backg
 #ccard .cn{margin:6px 0 0;font-size:.8em;color:#8ea6c2;line-height:1.5}
 #ccard .cf{margin:10px 0 0;padding-top:8px;border-top:1px dashed rgba(120,180,255,.18);font-size:.75em;color:#7f93ab;line-height:1.5}
 @media (max-width:640px){#ccard{inset:auto 0 0 0;width:auto;border-radius:16px 16px 0 0;max-height:70vh}}
-#pres .x-qr{position:absolute;inset:auto auto 5.6em 6%;display:flex;flex-direction:column;align-items:center;gap:.5em;padding:.7em;border-radius:18px;background:rgba(8,16,28,.85);border:1px solid rgba(111,211,255,.4);box-shadow:0 0 50px rgba(111,211,255,.18);z-index:2}
-#pres .x-qr .qrsvg{width:min(9.5em,22vh);height:auto;border-radius:10px;display:block}
-#pres .x-qr span{font-size:.55em;color:#9fd8ff;text-align:center;max-width:14em}
 #qrm{position:fixed;inset:0;z-index:9500;background:rgba(2,6,12,.78);backdrop-filter:blur(8px);display:none;place-items:center}
 #qrm.on{display:grid}
 #qrm .qrc{position:relative;background:linear-gradient(180deg,#0c1a2e,#060d18);border:1px solid rgba(111,211,255,.4);border-radius:22px;padding:26px 26px 20px;text-align:center;box-shadow:0 0 80px rgba(111,211,255,.25);color:#e6f0fb;display:flex;flex-direction:column;gap:10px;align-items:center}
@@ -1042,7 +988,7 @@ body.chbg #fxBg{visibility:hidden}
    <div class="hk"><i></i><span>Intel Jerusalem · Dining Hall</span><span>22 kV → 400 V</span><span>Electrical design</span></div>
    <h1>תכנון מערכת החשמל לחדר האוכל של אינטל ירושלים</h1>
    <p class="lede">מההזנה במתח גבוה של 22 ק״ו, דרך שנאי של 1,250 קו״א, ועד המעגל האחרון במטבח. כל שלבי התכנון, החישובים והבחירות של הפרויקט, פרק אחרי פרק.</p>
-   <div class="hcta"><a class="cta" href="#book">פתח את חוברת הפרויקט ←</a><a class="cta ghost" href="#intro">התחל מפרק 1</a><button type="button" class="cta ghost" id="toCtl">הסולם והמדיח בפעולה ↓</button><button id="replay" type="button">▶ צפה שוב בסרט הפתיחה</button></div>
+   <div class="hcta"><a class="cta" href="#book">פתח את חוברת הפרויקט ←</a><a class="cta ghost" href="#intro">התחל מפרק 1</a><button type="button" class="cta ghost noprot">מה קורה בלי הגנה?</button><button type="button" class="cta ghost" id="toCtl">הסולם והמדיח בפעולה ↓</button><button id="replay" type="button">▶ צפה שוב בסרט הפתיחה</button></div>
   </div>
  </div><div class="scrollhint" aria-hidden="true"></div></div>
 <section class="jr" id="jr" aria-label="מהרשת ועד השקע: סרט">
@@ -1065,10 +1011,6 @@ body.chbg #fxBg{visibility:hidden}
 
 
  <div class="band"><div class="wrap">
-  <div class="me" style="margin:0 0 22px">
-    <div class="av"><img loading="lazy" decoding="async" src="img/ron-1.webp" alt="רון קפלן" style="width:100%;height:100%;object-fit:cover;object-position:62% 46%;border-radius:50%"></div>
-    <p><b>שלום, אני רון קפלן.</b><br>אני בן 19 מנשר, ולומד במכללה הטכנולוגית של חיל האוויר בחיפה. זה פרויקט החשמל שלי: תכנון מלא של מערכת אספקת החשמל לחדר אוכל תעשייתי.</p>
-   </div>
   <div class="stats">
    <div><b>≈600</b><span>סועדים ביום, במשמרות</span></div>
    <div><b>44×33 <small>מ׳</small></b><span>מידות מבנה חדר האוכל</span></div>
@@ -1317,7 +1259,7 @@ body.chbg #fxBg{visibility:hidden}
   <p>לחץ על שורה בטבלה כדי לקבל את חישוב הזרם, המפסק, הכבל ומפל המתח של הצרכן. אותו חישוב על גבי תוכנית הכוח נמצא ב<a href="#vdrop">פרק 7</a>.</p>
   <div class="zt" id="bt"></div>
   <div class="tools"><input id="q" type="search" placeholder="חיפוש צרכן או מיקום…" aria-label="חיפוש בטבלה"><span id="cnt" class="note" style="margin:0"></span></div>
-  <div class="tw scroll"><table class="stack" id="lt"><thead><tr><th>מעגל</th><th>תיאור</th><th>מיקום</th><th>U (V)</th><th>P (kW)</th><th>Q (kVAr)</th><th>cosφ</th><th>I (A)</th><th>פאזה</th></tr></thead><tbody></tbody></table></div>
+  <div class="tw scroll"><table class="stack cards1 stack" id="lt"><thead><tr><th>מעגל</th><th>תיאור</th><th>מיקום</th><th>U (V)</th><th>P (kW)</th><th>Q (kVAr)</th><th>cosφ</th><th>I (A)</th><th>פאזה</th></tr></thead><tbody></tbody></table></div>
 
   <h2 id="o-6">תוכנית הכוח</h2>
   <p>תוכנית הכוח משורטטת על רקע תוכנית המטבח של האדריכל (נחשון MNK-01), כך שכל הציוד והריהוט מופיעים במקומם. בתוכנית 100 שקעים: 52 שקעים רגילים ו־48 שקעים מוגני מים בחדרים הרטובים, ו־70 נקודות הזנה לציוד קבוע. בכל חדר לפחות 4 שקעים, וחדר שגדול מ־40 מ״ר מחולק לפחות לשני מעגלי שקעים.</p>
@@ -1325,7 +1267,7 @@ body.chbg #fxBg{visibility:hidden}
   <figure><img loading="lazy" decoding="async" class="zoomable" tabindex="0" title="לחץ להגדלה" data-full="img/plan-power-hd.jpg" srcset="img/plan-power-1280.webp 1280w, img/plan-power.jpg 2846w" sizes="(max-width:760px) 96vw, 760px" src="img/plan-power.jpg" alt="תוכנית כוח" style="max-height:900px"><figcaption>תוכנית הכוח של חדר האוכל: שקעים, מעגלים, לוחות ומגשי כבלים. <a href="files/power-plan.pdf" target="_blank">לפתיחת התוכנית המלאה (PDF)</a> · לחץ על השרטוט כדי להגדיל אותו</figcaption></figure>
   <h3 data-search="משחק הליכה סיור בבניין">תוכנית הכוח בתלת־ממד</h3>
   <p>הבניין האמיתי לפי תוכנית האדריכל. אפשר להסתובב בו, או לשחק בתור החשמלאי שמוצא את התקלה.</p>
-  <button type="button" class="lr-game" style="display:flex;align-items:center;gap:8px;margin:10px 0;padding:10px 16px;border-radius:10px;border:1px solid #3fa7ff;background:#3fa7ff22;color:inherit;font:inherit;font-weight:700;cursor:pointer" onclick="(function(b){if(window.RealGame)return RealGame.open();b.disabled=true;var s=document.createElement('script');s.src='sim/game/real.js?v=13';s.onload=function(){b.disabled=false;RealGame.open()};s.onerror=function(){b.disabled=false;alert('הטעינה נכשלה. נסה שוב.')};document.head.appendChild(s)})(this)"><span aria-hidden="true">🎮</span> משמרת חשמלאי</button>
+  <button type="button" class="lr-game" style="display:flex;align-items:center;gap:8px;margin:10px 0;padding:10px 16px;border-radius:10px;border:1px solid #3fa7ff;background:#3fa7ff22;color:inherit;font:inherit;font-weight:700;cursor:pointer" onclick="(function(b){if(window.RealGame)return RealGame.open();b.disabled=true;var s=document.createElement('script');s.src='sim/game/real.js?v=14';s.onload=function(){b.disabled=false;RealGame.open()};s.onerror=function(){b.disabled=false;alert('הטעינה נכשלה. נסה שוב.')};document.head.appendChild(s)})(this)"><span aria-hidden="true">🎮</span> משמרת חשמלאי</button>
   <div class="m3">
    <div class="m3v" id="p3v"><canvas id="p3c" aria-label="מודל תלת-ממדי של תוכנית הכוח"></canvas><div id="p3l"></div><div id="p3tip"></div><div id="p3info" style="display:none"></div><div id="p3pad" style="display:none"><button data-k="f" aria-label="קדימה">▲</button><button data-k="l" aria-label="פנה שמאלה">◀</button><button data-k="b" aria-label="אחורה">▼</button><button data-k="r" aria-label="פנה ימינה">▶</button><button id="p3door" aria-label="פתח או סגור את הדלת הקרובה">🚪</button></div><p class="m3msg" id="p3msg">טוען את המודל…</p></div>
    <div class="ctl">
@@ -1585,7 +1527,7 @@ body.chbg #fxBg{visibility:hidden}
 
 <!-- ================= PROTECTION ================= -->
 <section class="view" id="v-protection" data-title="הגנות וכבלים">
- <div class="gridbg"><div class="wrap chead"><div class="k"><i></i>פרק 6</div><h1>בחירת הגנות וכבלי הזנה</h1><p>לכל מעגל מתאימים כבל ואמצעי הגנה, כך שיישא את זרם העבודה וינתק תקלה בזמן.</p></div></div>
+ <div class="gridbg"><div class="wrap chead"><div class="k"><i></i>פרק 6</div><h1>בחירת הגנות וכבלי הזנה</h1><p>לכל מעגל מתאימים כבל ואמצעי הגנה, כך שיישא את זרם העבודה וינתק תקלה בזמן.</p><button type="button" class="cta noprot">מה קורה בלי הגנה?</button></div></div>
  <div class="wrap body">
   <div class="toc"></div>
   <h2 id="r-1">הקדמה</h2>
@@ -1622,7 +1564,7 @@ body.chbg #fxBg{visibility:hidden}
   <h2 id="r-6">טבלאות הגנות וכבלים לכל המעגלים</h2>
   <p>תאורה מוגנת במאמ״ת באופיין B, מנועים תלת־מופעיים במפסקי מנוע GV2, ויחידות המיזוג במפסקי ComPacT NSX עם יחידת TM-D. במעגלי התאורה זרם העבודה נמוך מאוד ביחס לזרם הנשיאה של הכבל, ולכן לא הוחלו בהם מקדמי תיקון (מסומן "-"), וזרם הנשיאה הוא הערך שבטבלה 90.7. בחר לוח:</p>
   <div class="zt" id="pt"><button aria-pressed="true" data-k="A">לוח A</button><button aria-pressed="false" data-k="B">לוח B</button><button aria-pressed="false" data-k="C">לוח ראשי C (MDB)</button><button aria-pressed="false" data-k="Dish">מדיח כלים</button><button aria-pressed="false" data-k="Cold">חדר קירור</button></div>
-  <div class="tw scroll"><table class="stack" id="ptt"><thead><tr><th>מעגל</th><th>תיאור העומס</th><th>I<sub>b</sub> [A]</th><th>מבטח שייבחר</th><th>I<sub>n</sub> [A]</th><th>I<sub>3</sub> [A]</th><th>C<sub>1</sub></th><th>C<sub>4</sub></th><th>I′<sub>z</sub> [A]</th><th>כבל N2XY [mm²]</th></tr></thead><tbody></tbody></table></div>
+  <div class="tw scroll"><table class="stack cards1" id="ptt"><thead><tr><th>מעגל</th><th>תיאור העומס</th><th>I<sub>b</sub> [A]</th><th>מבטח שייבחר</th><th>I<sub>n</sub> [A]</th><th>I<sub>3</sub> [A]</th><th>C<sub>1</sub></th><th>C<sub>4</sub></th><th>I′<sub>z</sub> [A]</th><th>כבל N2XY [mm²]</th></tr></thead><tbody></tbody></table></div>
   <h2 id="r-sim">סימולציה: עומס יתר וקצר</h2>
   <p>בחר מעגל מהפרויקט, צור בו תקלה וראה מי מגיב קודם: המבטח או הכבל. אפשר להחליף לכבל דק יותר, או להוציא את המבטח מהמעגל, ולראות מה היה קורה.</p>
   <div class="sm" id="fsim">
@@ -1719,7 +1661,7 @@ body.chbg #fxBg{visibility:hidden}
   <h2 id="v-5">טבלאות סיכום מפלי מתח</h2>
   <p>השורה הראשונה בכל לוח היא קו ההזנה שלו, ואחריה הצרכנים שנבדקו. האחוז הוא מהשנאי ועד הצרכן. בחר לוח:</p>
   <div class="zt" id="vt"><button aria-pressed="true" data-k="F">קווי הזנה</button><button aria-pressed="false" data-k="A">לוח A</button><button aria-pressed="false" data-k="B">לוח B</button><button aria-pressed="false" data-k="C">לוח ראשי C</button><button aria-pressed="false" data-k="Dish">מדיח כלים</button><button aria-pressed="false" data-k="Cold">חדר קירור</button></div>
-  <div class="tw scroll"><table id="vtt"><thead></thead><tbody></tbody></table></div>
+  <div class="tw scroll"><table class="stack cards1" id="vtt"><thead></thead><tbody></tbody></table></div>
   <p class="note">כל הצרכנים שנבדקו עומדים בדרישת 3%. הערך הגבוה ביותר הוא 2.95%, במעגל 51 של לוח B (6 שקעי שירות).</p>
   <p class="note">אורכי המעגלים הסופיים הוערכו מתוכנית הכוח, לאורך מגשי הכבלים.</p>
   <h2 id="v-6">סימולציה: מפל מתח ובחירת כבל על תוכנית הכוח</h2>
@@ -1746,7 +1688,7 @@ body.chbg #fxBg{visibility:hidden}
    <li><b>תקלת מילוי:</b> אם המיכל לא מתמלא תוך 120 שניות (טיימר TIM001), נדלקת נורית התקלה H3 והשטיפה ננעלת. כך מזהים ברז סגור או שסתום תקוע.</li>
    <li><b>שטיפה:</b> לחיצה על S2, כשהווילון סגור (S4) והמסוע לא הגיע לקצה (B5), מפעילה קודם את משאבת השטיפה הראשית M1. אחרי 5 שניות (טיימר TIM002), כשהמים כבר מרססים, מתחיל מנוע המסוע M5.</li>
    <li><b>שטיפה סופית:</b> כשחיישן B6 מזהה כלים, נפתח שסתום השטיפה הסופית Y2 עם מים חמים מהבוסטר.</li>
-   <li><b>ייבוש:</b> מפוחי הייבוש M6, M7 וגוף חימום האוויר E4 פועלים עם המסוע, וממשיכים עוד 60 שניות אחרי שהוא נעצר (טיימר השהיה בניתוק TIM000).</li>
+   <li><b>ייבוש:</b> מפוחי הייבוש M6, M7 וגוף חימום האוויר E4 פועלים עם המסוע, וממשיכים עוד 60 שניות אחרי שהוא נעצר (טיימר השהיה בניתוק TIM000). לחצן חירום או תקלה בהגנת מנוע עוצרים גם אותם מיד.</li>
    <li><b>ספירת סלים:</b> המונה CNT003 סופר כל סל שעובר בשטיפה הסופית. אחרי 30 סלים (ערך לדוגמה, נקבע לפי נפח המיכל ותדירות העבודה) נדלקת נורית H4 שמסמנת שצריך להחליף את מי המיכל, ולחצן S5 מאפס את המונה.</li>
    <li><b>אוורור, סינון וסחרור:</b> מפוח האוורור, מערכת הסינון ומשאבת הסחרור של מערכת הקירור פועלים כל זמן שהמערכת פעילה.</li>
    <li><b>ניקוי:</b> בורר S3 במצב ניקוי מפעיל את משאבת הניקוי, ונועל את השטיפה כדי שלא יופעלו יחד.</li>
@@ -1775,7 +1717,7 @@ body.chbg #fxBg{visibility:hidden}
   <div class="tw scroll"><table><thead><tr><th>כתובת</th><th>סוג</th><th>ערך</th><th>תפקיד</th></tr></thead><tbody>
    <tr><td>W0.00</td><td>ממסר עזר</td><td>–</td><td>מכונה מוכנה (מפלס וטמפרטורות תקינים)</td></tr>
    <tr><td>W0.01</td><td>ממסר עזר</td><td>–</td><td>בקשת שטיפה עם החזקה עצמית</td></tr>
-   <tr><td>TIM000</td><td>TOF, השהיה בניתוק</td><td>60 s</td><td>המשך ייבוש אחרי עצירת המסוע</td></tr>
+   <tr><td>TIM000</td><td>TOF, השהיה בניתוק</td><td>60 s</td><td>המשך ייבוש אחרי עצירת המסוע. מתאפס כשהמערכת מופסקת (K0)</td></tr>
    <tr><td>TIM001</td><td>TON, השהיה בחיבור</td><td>120 s</td><td>זיהוי תקלת מילוי</td></tr>
    <tr><td>TIM002</td><td>TON, השהיה בחיבור</td><td>5 s</td><td>הקדמת המשאבה להפעלת המסוע</td></tr>
    <tr><td>CNT003</td><td>מונה עולה</td><td>30</td><td>ספירת סלים עד החלפת מים, איפוס ב־S5</td></tr>
@@ -1882,7 +1824,7 @@ K3:{n:'בוסטר שטיפה סופית E3',a:'10.03 · K3',r:'שלב 5',c:'מע
 K5:{n:'משאבת שטיפה ראשית M1',a:'10.06 · K5',r:'שלב 8',c:'מעגל 4 · 3.5 kW · GV2ME10 מכוון ל־6.2 A · 5×1.5 N2XY',t:'שואבת מים חמים מהמיכל ומרססת אותם על הכלים מזרועות הריסוס העליונות והתחתונות. היא מופעלת מבקשת השטיפה W0.01, חמש שניות לפני המסוע (TIM002).'},
 K4:{n:'מנוע המסוע M5',a:'10.05 · K4',r:'שלבים 9–10',c:'מעגל 10 · 2.6 kW · GV2ME10',t:'מעביר את הסלים דרך אזור השטיפה, השטיפה הסופית והייבוש. הוא מתחיל רק אחרי ש־TIM002 סופר 5 שניות, כשהמים כבר מרססים, ונעצר אם מפסק הגבול B5 מזהה סל תקוע בסוף המסוע.'},
 Y2:{n:'שסתום שטיפה סופית Y2',a:'10.07 · Y2',r:'שלב 11',c:'מים חמים מהבוסטר E3',t:'נפתח רק כשהמסוע פועל וחיישן B6 מזהה כלים, כך שלא מבזבזים מים חמים כשאין סל. כל סל שעובר כאן נספר במונה CNT003.'},
-K6:{n:'ייבוש: מפוחים M6, M7 וגוף חימום E4',a:'10.08 · K6 · K7',r:'שלבים 12–13',c:'מעגלים 8, 9, 15 · 1.74 + 2.6 + 1.9 kW',t:'המפוחים דוחפים אוויר חם על הכלים. הם פועלים עם המסוע וממשיכים עוד 60 שניות אחרי שהוא נעצר (TIM000, השהיה בניתוק), כדי שהסל האחרון ייצא יבש.'},
+K6:{n:'ייבוש: מפוחים M6, M7 וגוף חימום E4',a:'10.08 · K6 · K7',r:'שלבים 12–13',c:'מעגלים 8, 9, 15 · 1.74 + 2.6 + 1.9 kW',t:'המפוחים דוחפים אוויר חם על הכלים. הם פועלים עם המסוע וממשיכים עוד 60 שניות אחרי שהוא נעצר (TIM000, השהיה בניתוק), כדי שהסל האחרון ייצא יבש. לחצן חירום או תקלה בהגנת מנוע עוצרים אותם מיד.'},
 K8:{n:'אוורור, סינון וסחרור',a:'10.09 · K8',r:'שלב 14',c:'מעגלים 5, 11, 12 · 1.34 + 0.08 + 0.33 kW',t:'מפוח האוורור מוציא את האדים, מערכת הסינון מנקה את מי המיכל, ומשאבת הסחרור מזרימה את מי הקירור. הם פועלים כל זמן שהמערכת פעילה.'},
 K9:{n:'משאבת ניקוי M9',a:'10.10 · K9',r:'שלב 15',c:'מעגל 14 · 0.5 kW · iC60N 1P C10',t:'הבורר S3 במצב ניקוי מפעיל אותה, והיא נועלת את השטיפה (מגע NC של W0.01) כדי ששתי המשאבות לא יעבדו יחד. גם המילוי נעצר בזמן ניקוי.'},
 B1:{n:'חיישן מפלס מזערי B1',a:'0.02 · B1',r:'שלבים 4, 5, 6, 15',t:'מגן מפני חימום יבש: כשאין מים מעל המפלס הזה, גופי החימום ומשאבת הניקוי לא יופעלו.'},
@@ -4398,122 +4340,13 @@ route();if(FX)FX.start();
 }
 </script>
 <script>
-/* ===== presentation mode: one key opens a full-screen deck built from the project, for the defense ===== */
+/* ===== QR code of the site ===== */
 (function(){
- const QRSVG='<img class="qrsvg" src="img/qr-site.svg" alt="קוד QR לאתר הפרויקט">'; /* old code, opens the Claude page; not shown */ const QRSVG_OLD='<svg class="qrsvg" viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="קוד QR לאתר הפרויקט"><rect width="100%" height="100%" fill="#fff"/><path fill="#06121f" d="M4 4h7v1h-7zM13 4h1v1h-1zM15 4h2v1h-2zM18 4h1v1h-1zM21 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM15 5h3v1h-3zM20 5h4v1h-4zM26 5h1v1h-1zM29 5h2v1h-2zM32 5h1v1h-1zM34 5h1v1h-1zM40 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM18 6h4v1h-4zM23 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM36 6h3v1h-3zM40 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM18 7h3v1h-3zM23 7h1v1h-1zM27 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM34 7h1v1h-1zM36 7h3v1h-3zM40 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h3v1h-3zM18 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM25 8h1v1h-1zM29 8h3v1h-3zM34 8h1v1h-1zM36 8h3v1h-3zM40 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM17 9h1v1h-1zM20 9h3v1h-3zM25 9h2v1h-2zM28 9h3v1h-3zM32 9h1v1h-1zM34 9h1v1h-1zM40 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h7v1h-7zM13 11h1v1h-1zM15 11h2v1h-2zM18 11h1v1h-1zM20 11h2v1h-2zM23 11h3v1h-3zM28 11h1v1h-1zM30 11h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h5v1h-5zM18 12h1v1h-1zM21 12h2v1h-2zM25 12h1v1h-1zM28 12h4v1h-4zM33 12h1v1h-1zM35 12h2v1h-2zM38 12h1v1h-1zM4 13h3v1h-3zM8 13h1v1h-1zM11 13h3v1h-3zM15 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM26 13h3v1h-3zM32 13h1v1h-1zM34 13h7v1h-7zM4 14h1v1h-1zM7 14h4v1h-4zM12 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM29 14h2v1h-2zM32 14h2v1h-2zM4 15h1v1h-1zM9 15h1v1h-1zM14 15h2v1h-2zM17 15h1v1h-1zM19 15h1v1h-1zM23 15h6v1h-6zM30 15h1v1h-1zM33 15h1v1h-1zM36 15h1v1h-1zM38 15h3v1h-3zM10 16h1v1h-1zM12 16h1v1h-1zM16 16h4v1h-4zM21 16h1v1h-1zM23 16h4v1h-4zM31 16h4v1h-4zM40 16h1v1h-1zM5 17h1v1h-1zM8 17h2v1h-2zM12 17h7v1h-7zM21 17h2v1h-2zM25 17h3v1h-3zM29 17h3v1h-3zM33 17h1v1h-1zM36 17h1v1h-1zM38 17h1v1h-1zM5 18h4v1h-4zM10 18h1v1h-1zM15 18h1v1h-1zM18 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM27 18h5v1h-5zM33 18h1v1h-1zM37 18h2v1h-2zM5 19h1v1h-1zM8 19h2v1h-2zM14 19h2v1h-2zM18 19h3v1h-3zM22 19h1v1h-1zM26 19h2v1h-2zM31 19h2v1h-2zM36 19h1v1h-1zM38 19h3v1h-3zM5 20h2v1h-2zM8 20h3v1h-3zM14 20h2v1h-2zM19 20h2v1h-2zM23 20h1v1h-1zM26 20h1v1h-1zM28 20h1v1h-1zM33 20h3v1h-3zM37 20h3v1h-3zM4 21h3v1h-3zM8 21h1v1h-1zM12 21h4v1h-4zM19 21h4v1h-4zM24 21h1v1h-1zM30 21h4v1h-4zM36 21h1v1h-1zM4 22h1v1h-1zM6 22h3v1h-3zM10 22h4v1h-4zM15 22h1v1h-1zM18 22h1v1h-1zM21 22h1v1h-1zM23 22h3v1h-3zM29 22h5v1h-5zM35 22h2v1h-2zM38 22h1v1h-1zM4 23h2v1h-2zM7 23h1v1h-1zM18 23h4v1h-4zM23 23h4v1h-4zM28 23h1v1h-1zM31 23h1v1h-1zM34 23h3v1h-3zM38 23h1v1h-1zM4 24h2v1h-2zM7 24h1v1h-1zM9 24h2v1h-2zM12 24h1v1h-1zM15 24h2v1h-2zM18 24h2v1h-2zM21 24h1v1h-1zM23 24h1v1h-1zM25 24h3v1h-3zM29 24h1v1h-1zM33 24h2v1h-2zM38 24h1v1h-1zM40 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h2v1h-2zM13 25h2v1h-2zM19 25h2v1h-2zM22 25h2v1h-2zM27 25h1v1h-1zM30 25h2v1h-2zM33 25h1v1h-1zM36 25h1v1h-1zM38 25h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM17 26h4v1h-4zM22 26h11v1h-11zM34 26h1v1h-1zM37 26h2v1h-2zM6 27h2v1h-2zM9 27h1v1h-1zM12 27h1v1h-1zM15 27h3v1h-3zM20 27h2v1h-2zM25 27h1v1h-1zM28 27h2v1h-2zM32 27h4v1h-4zM38 27h1v1h-1zM4 28h1v1h-1zM9 28h2v1h-2zM12 28h3v1h-3zM17 28h2v1h-2zM21 28h6v1h-6zM29 28h1v1h-1zM31 28h3v1h-3zM35 28h2v1h-2zM39 28h2v1h-2zM4 29h1v1h-1zM8 29h1v1h-1zM11 29h4v1h-4zM19 29h1v1h-1zM27 29h1v1h-1zM29 29h2v1h-2zM34 29h1v1h-1zM36 29h2v1h-2zM8 30h1v1h-1zM10 30h9v1h-9zM20 30h3v1h-3zM26 30h4v1h-4zM31 30h1v1h-1zM33 30h1v1h-1zM35 30h3v1h-3zM9 31h1v1h-1zM11 31h1v1h-1zM14 31h3v1h-3zM20 31h1v1h-1zM23 31h1v1h-1zM25 31h2v1h-2zM30 31h3v1h-3zM34 31h3v1h-3zM38 31h3v1h-3zM4 32h4v1h-4zM10 32h5v1h-5zM17 32h2v1h-2zM21 32h2v1h-2zM25 32h1v1h-1zM28 32h1v1h-1zM32 32h5v1h-5zM38 32h3v1h-3zM12 33h1v1h-1zM15 33h2v1h-2zM18 33h1v1h-1zM20 33h1v1h-1zM23 33h2v1h-2zM26 33h2v1h-2zM29 33h2v1h-2zM32 33h1v1h-1zM36 33h2v1h-2zM4 34h7v1h-7zM14 34h1v1h-1zM19 34h1v1h-1zM21 34h3v1h-3zM25 34h3v1h-3zM32 34h1v1h-1zM34 34h1v1h-1zM36 34h4v1h-4zM4 35h1v1h-1zM10 35h1v1h-1zM13 35h1v1h-1zM15 35h4v1h-4zM20 35h1v1h-1zM24 35h2v1h-2zM27 35h2v1h-2zM30 35h1v1h-1zM32 35h1v1h-1zM36 35h1v1h-1zM38 35h1v1h-1zM4 36h1v1h-1zM6 36h3v1h-3zM10 36h1v1h-1zM12 36h1v1h-1zM18 36h2v1h-2zM21 36h2v1h-2zM24 36h1v1h-1zM27 36h1v1h-1zM32 36h9v1h-9zM4 37h1v1h-1zM6 37h3v1h-3zM10 37h1v1h-1zM13 37h2v1h-2zM16 37h1v1h-1zM23 37h1v1h-1zM26 37h1v1h-1zM28 37h3v1h-3zM34 37h3v1h-3zM38 37h2v1h-2zM4 38h1v1h-1zM6 38h3v1h-3zM10 38h1v1h-1zM13 38h2v1h-2zM16 38h1v1h-1zM19 38h1v1h-1zM22 38h2v1h-2zM27 38h2v1h-2zM30 38h2v1h-2zM34 38h2v1h-2zM38 38h2v1h-2zM4 39h1v1h-1zM10 39h1v1h-1zM12 39h2v1h-2zM15 39h1v1h-1zM17 39h1v1h-1zM20 39h1v1h-1zM23 39h3v1h-3zM27 39h1v1h-1zM33 39h1v1h-1zM35 39h5v1h-5zM4 40h7v1h-7zM13 40h2v1h-2zM16 40h1v1h-1zM19 40h1v1h-1zM21 40h1v1h-1zM25 40h2v1h-2zM28 40h2v1h-2zM31 40h1v1h-1zM35 40h1v1h-1zM38 40h3v1h-3z"/></svg>';
- const SL=[
- {cls:'hero',ch:'home',html:`<div class="x-bgimg" style="background-image:url(img/film-ext.jpg)"></div><div style="position:relative">
-  <div class="x-k x-pi" style="--i:0">Electrical Design Project · 2026</div>
-  <h2 class="x-pi" style="--i:1">תכנון מערכת אספקת החשמל<small>חדר האוכל · אינטל ירושלים</small></h2>
-  <div class="x-who x-pi" style="--i:2">רון קפלן · המכללה הטכנולוגית של חיל האוויר, חיפה</div></div><div class="x-qr x-pi" style="--i:4">${QRSVG}<span>סרקו לפתיחת האתר בטלפון</span></div>`,
-  notes:'פותחים בהצגה עצמית קצרה: מי אני, איפה אני לומד, ושהפרויקט הוא תכנון מלא של אספקת החשמל לחדר אוכל תעשייתי באינטל ירושלים, מההזנה במתח גבוה ועד המעגל האחרון.'},
- {ch:'home',html:`<div><div class="x-k x-pi" style="--i:0">הפרויקט במספרים</div><h2 class="x-pi" style="--i:1">מה תוכנן<small>מבנה של 44×33 מ׳, מטבח תעשייתי ואולמות ישיבה</small></h2>
-  <ul><li class="x-pi" style="--i:2">כ־<b>600 סועדים ביום</b>, והמפעל עובד <b>במשמרות</b>, כי אי אפשר להכיל כמות כזאת בבת אחת</li>
-  <li class="x-pi" style="--i:3">מערכת תלת־מופעית <b>400 V</b> עם מעגלים חד־מופעיים לתאורה ולשקעים</li>
-  <li class="x-pi" style="--i:4">לוח ראשי <b>C</b> שמזין את לוחות <b>A</b>, <b>B</b> ולוחות הקירור <b>CR1</b>, <b>CR2</b></li></ul></div>
-  <div class="x-chain"><div class="x-pi" style="--i:2"><i>22 kV</i>רשת המתח הגבוה</div><div class="x-ar x-pi" style="--i:3">▼</div>
-  <div class="x-pi" style="--i:4"><i>1,250 kVA</i>שנאי יבש במרתף</div><div class="x-ar x-pi" style="--i:5">▼</div>
-  <div class="x-pi" style="--i:6"><i>400 V</i>לוח ראשי C</div><div class="x-ar x-pi" style="--i:7">▼</div>
-  <div class="x-pi" style="--i:8"><i>A · B · CR</i>לוחות משנה ומעגלים</div></div>`,
-  notes:'להראות את שרשרת ההזנה מלמעלה למטה. להדגיש: השנאי נמצא במרתף מתחת ללוח הראשי, וההזנה עולה ממנו ישר ללוח C. 600 סועדים ביום מתחלקים למשמרות.'},
- {ch:'intro',html:`<div><div class="x-k x-pi" style="--i:0">פרק 1 · מבוא</div><h2 class="x-pi" style="--i:1">המתקן ותהליך העבודה</h2>
-  <ul><li class="x-pi" style="--i:2">אזורי ישיבה והגשה, מטבח חם, חדרי הכנה, קירור, מחסנים ושטיפת כלים</li>
-  <li class="x-pi" style="--i:3">לכל אזור דרישות שונות של תאורה, כוח, קירור ואוורור</li>
-  <li class="x-pi" style="--i:4">התכנון לפי חוק החשמל ותקנותיו, דרישות חברת החשמל והתקנים, ובהם <b>EN 12464</b></li></ul></div>
-  <div class="x-vis"><div class="x-grid4"><img loading="lazy" decoding="async" class="x-pi" style="--i:2" src="img/building.jpg" alt=""><img loading="lazy" decoding="async" class="x-pi" style="--i:3" src="img/photo2.jpg" alt=""><img loading="lazy" decoding="async" class="x-pi" style="--i:4" src="img/photo3.jpg" alt=""><img loading="lazy" decoding="async" class="x-pi" style="--i:5" src="img/photo4.jpg" alt=""></div><div class="x-cap x-pi" style="--i:6">חדר האוכל במפעל</div></div>`,
-  notes:'לתאר בקצרה את זרימת העבודה: קבלה, אחסון וקירור, הכנה, בישול, הגשה ושטיפה. כל שלב צורך חשמל אחרת.'},
- {ch:'lighting',html:`<div><div class="x-k x-pi" style="--i:0">פרק 2 · תאורה</div><h2 class="x-pi" style="--i:1">תאורת פנים לפי התקן</h2>
-  <ul><li class="x-pi" style="--i:2">חלוקת המבנה לאזורים לפי סוג הפעילות ורמת ההארה הנדרשת</li>
-  <li class="x-pi" style="--i:3">חישוב ידני בשיטת השטף, ובדיקה ותכנון בתוכנת <b>Relux</b></li>
-  <li class="x-pi" style="--i:4">גופי <b>LED</b>: נצילות גבוהה, אורך חיים של 25,000 עד 50,000 שעות</li></ul>
-  <div class="x-big" style="margin-top:1.2em"><div class="x-num x-pi" style="--i:5"><span>גופי תאורה באזורים העיקריים</span><b data-n="238">238</b></div><div class="x-num x-pi" style="--i:6"><span>גופים באזור הגשת האוכל</span><b class="c" data-n="81">81</b></div></div></div>
-  <div class="x-vis"><img loading="lazy" decoding="async" class="x-pi" style="--i:3" src="img/plan-light.jpg" alt="תוכנית התאורה"><div class="x-cap x-pi" style="--i:4">תוכנית התאורה</div></div>`,
-  notes:'להסביר את שיטת החישוב: שטף כולל = עוצמת הארה × שטח חלקי נצילות ומקדם הפחתה (0.8), ומשם מספר הגופים. להראות שהתוצאה אומתה ב־Relux.'},
- {ch:'lighting',html:`<div><div class="x-k x-pi" style="--i:0">פרק 2 · תאורה</div><h2 class="x-pi" style="--i:1">תאורת חירום וחוץ</h2>
-  <ul><li class="x-pi" style="--i:2">לפחות <b>1 לוקס</b> לאורך כל נתיבי המילוט, בגובה הרצפה</li>
-  <li class="x-pi" style="--i:3">שלטי יציאה מעל פתחי החירום ובהסתעפויות, מוארים תמיד</li>
-  <li class="x-pi" style="--i:4">תאורת החניה תוכננה וחושבה בתוכנת Relux</li></ul></div>
-  <div class="x-vis"><img loading="lazy" decoding="async" class="x-pi" style="--i:3" src="img/parking-3d.jpg" alt="הדמיית תאורת החניה"><div class="x-cap x-pi" style="--i:4">הדמיית תאורת החניה</div></div>`,
-  notes:'להסביר שתאורת החירום מבטיחה פינוי בטוח בזמן הפסקת חשמל: נתיבי מילוט מוארים ושלטי יציאה. אם ישאלו על מקור הגיבוי: הגנרטור עוד לא נבחר בשלב הזה של הפרויקט.'},
- {ch:'loads',html:`<div><div class="x-k x-pi" style="--i:0">פרק 3 · עומסים</div><h2 class="x-pi" style="--i:1">חישוב העומסים וחלוקה ללוחות</h2>
-  <ul><li class="x-pi" style="--i:2">לכל צרכן: הספק, מתח ומקדם הספק, ומהם הזרם והפאזה</li>
-  <li class="x-pi" style="--i:3"><b>100 שקעים</b>: 52 רגילים ו־48 מוגני מים, ועוד <b>70 נקודות הזנה</b> לציוד קבוע</li>
-  <li class="x-pi" style="--i:4">מיזוג אוויר ייבחר במחשבון של טורנדו, ומערכות VRF של תדיראן</li></ul>
-  <div class="x-big" style="margin-top:1.2em"><div class="x-num x-pi" style="--i:5"><span>הספק פעיל מחובר P</span><b data-n="812.424" data-d="1">812.4 kW</b></div><div class="x-num x-pi" style="--i:6"><span>הספק היגבי Q</span><b class="c" data-n="163.709" data-d="1">163.7 kVAr</b></div></div></div>
-  <div class="x-vis"><img loading="lazy" decoding="async" class="x-pi" style="--i:3" src="img/plan-power.jpg" alt="תוכנית הכוח"><div class="x-cap x-pi" style="--i:4">תוכנית הכוח: שקעים, מעגלים, לוחות ומגשי כבלים</div></div>`,
-  notes:'להסביר את שורות הבו־זמניות: הן מחליפות את ההספק של קבוצת יחידות ולא מתווספות. סימון מעגל כמו A-2S הוא לוח, מספר מעגל ופאזה.'},
- {ch:'pf',html:`<div><div class="x-k x-pi" style="--i:0">פרק 4 · מקדם הספק</div><h2 class="x-pi" style="--i:1">ביום תקין, בלילה צריך קבלים</h2>
-  <ul><li class="x-pi" style="--i:2">ביום: cosφ = <b>0.9803</b>, מעל יעד התכנון 0.92, ולכן אין צורך בקיזוז</li>
-  <li class="x-pi" style="--i:3">בלילה עובדים רק הקירור ו־28 מעגלי מקררים: cosφ יורד ל־<b>0.8457</b></li>
-  <li class="x-pi" style="--i:4">נדרש Q<sub>C</sub> = 7.403 kVAr, ולכן תיבחר סוללה של <b>3 × 2.5 kVAr</b> עם בקר VL6</li></ul></div>
-  <div class="x-big"><div class="x-num x-pi" style="--i:3"><span>cosφ ביום</span><b class="g">0.980</b></div><div class="x-num x-pi" style="--i:4"><span>cosφ בלילה, בלי קבלים</span><b>0.846</b></div><div class="x-num x-pi" style="--i:5"><span>cosφ בלילה, עם 7.5 kVAr</span><b class="g">0.921</b></div><img loading="lazy" decoding="async" class="x-pi" style="--i:6;max-height:26vh" src="img/power-triangle.jpg" alt="משולש ההספקים"></div>`,
-  notes:'החישוב: Q יעד = P × tan(arccos 0.92) = 15.375 kVAr. Q קבלים = 22.778 − 15.375 = 7.403 kVAr. עם 7.5 kVAr מקבלים 0.921. הסוללה מדורגת כדי להתאים את הקיזוז לעומס.'},
- {ch:'transformer',html:`<div><div class="x-k x-pi" style="--i:0">פרק 5 · שנאי</div><h2 class="x-pi" style="--i:1">בחירת השנאי</h2>
-  <ul><li class="x-pi" style="--i:2">S = √(812.424² + 163.709²) = <b>828.754 kVA</b></li>
-  <li class="x-pi" style="--i:3">עם עתודה של 30%: <b>1,077.38 kVA</b>, ולכן הגודל הבא: <b>1,250 kVA</b></li>
-  <li class="x-pi" style="--i:4">שנאי יבש מבודד בשרף <b>NISKO ARDAN FDF11250KPLB</b>, 22/0.4 ק״ו, קירור טבעי</li>
-  <li class="x-pi" style="--i:5">ממוקם <b>במרתף מתחת ללוח הראשי C</b>, עם אוורור, ניקוז והגנה מהצפה</li></ul></div>
-  <div class="x-big"><div class="x-num x-pi" style="--i:3"><span>מחושב</span><b class="c" data-n="828.754" data-d="0">829 kVA</b></div><div class="x-num x-pi" style="--i:4"><span>עם עתודה 30%</span><b class="c" data-n="1077.38" data-d="0">1,077 kVA</b></div><div class="x-num x-pi" style="--i:5"><span>השנאי שייבחר</span><b data-n="1250" data-d="0">1,250 kVA</b></div><div class="x-num x-pi" style="--i:6"><span>העמסה בשעת השיא</span><b class="g">66%</b></div></div>`,
-  notes:'למה יבש ולא שמן: התקנה פנימית בתוך מבנה, בלי סכנת דליפת שמן ושריפה, ופחות דרישות למאצרה. החיסרון: מחיר ורגישות לסביבה. ההעמסה 66% בשיא משאירה מרווח.'},
- {ch:'protection',html:`<div><div class="x-k x-pi" style="--i:0">פרק 6 · הגנות וכבלים</div><h2 class="x-pi" style="--i:1">כבל ומבטח לכל מעגל<small>דוגמה: ההזנה למדיח הכלים</small></h2>
-  <ul><li class="x-pi" style="--i:2">P = 60.41 kW, Q = 11.70 kVAr, ולכן I<sub>b</sub> = <b>88.8 A</b></li>
-  <li class="x-pi" style="--i:3">מפסק <b>NSX100F TM100D</b>, כיוונון <b>90 A</b></li>
-  <li class="x-pi" style="--i:4">מקדמי תיקון: 0.95 × 0.75 = <b>0.7125</b>, ולכן I<sub>z</sub> ≥ <b>126.3 A</b></li>
-  <li class="x-pi" style="--i:5">כבל <b><bdi dir="ltr">4×35+1×16 N2XY</bdi></b>. מפסק ראשי: <b>NS2000N</b>, 2000 A</li></ul></div>
-  <div class="x-vis"><div class="x-grid4"><img loading="lazy" decoding="async" class="x-pi" style="--i:3" src="img/mcb.jpg" alt=""><img loading="lazy" decoding="async" class="x-pi" style="--i:4" src="img/motor-breaker.jpg" alt=""><img loading="lazy" decoding="async" class="x-pi" style="--i:5" src="img/cable.jpg" alt=""><img loading="lazy" decoding="async" class="x-pi" style="--i:6" src="img/fuse.jpg" alt=""></div><div class="x-cap x-pi" style="--i:7">מאמ״תים, מבטח מנוע, כבל ונתיך</div></div>`,
-  notes:'הכלל: I_b ≤ I_r ≤ I′_z. הכבל צריך לשאת את זרם המבטח אחרי מקדמי התיקון, ובקצר המבטח צריך לנתק לפני שהכבל נפגע.'},
- {ch:'vdrop',html:`<div><div class="x-k x-pi" style="--i:0">פרק 7 · מפלי מתח</div><h2 class="x-pi" style="--i:1">מתחת ל־3% עד הצרכן</h2>
-  <ul><li class="x-pi" style="--i:2">המתקן מוזן משנאי פרטי, ולכן בודקים <b>מהשנאי ועד הצרכן</b></li>
-  <li class="x-pi" style="--i:3">שני רכיבים בכל קטע: אקטיבי מההתנגדות וראקטיבי מההיגב</li>
-  <li class="x-pi" style="--i:4">הערך הגבוה ביותר: מעגל 51 בלוח B, <b>2.95%</b></li></ul></div>
-  <div class="x-big"><div class="x-num x-pi" style="--i:3"><span>עד הלוח הראשי C</span><b class="g">0.09%</b></div><div class="x-num x-pi" style="--i:4"><span>עד לוח משנה A</span><b class="g">1.10%</b></div><div class="x-num x-pi" style="--i:5"><span>קומביסטימר A-52</span><b class="g">1.94%</b></div><div class="x-num x-pi" style="--i:6"><span>המותר בתקנות</span><b>3%</b></div></div>`,
-  notes:'להסביר שמפל המתח מצטבר: שנאי ללוח C, לוח C ללוח המשנה, ומשם לצרכן. בצרכן חד־מופעי ממירים את המפל המצטבר לפאזי, כלומר מחלקים בשורש 3, ומשווים ל־230 V.'},
- {ch:'control',html:`<div><div class="x-k x-pi" style="--i:0">פרק 8 · פיקוד</div><h2 class="x-pi" style="--i:1">דיאגרמת סולם למדיח הכלים</h2>
-  <ul><li class="x-pi" style="--i:2">18 שלבים בסולם: מילוי, חימום, שטיפה, ייבוש, ניקוי ותקלות</li>
-  <li class="x-pi" style="--i:3">החימום נכנס רק מעל המפלס המזערי <b>B1</b>, הגנה מפני חימום יבש</li>
-  <li class="x-pi" style="--i:4">המשאבה מקדימה את המסוע ב־<b>5 שניות</b> (TIM002)</li></ul></div>
-  <div class="x-big"><div class="x-num x-pi" style="--i:3"><span>מיכל השטיפה</span><b>60°C</b></div><div class="x-num x-pi" style="--i:4"><span>שטיפה סופית</span><b>85°C</b></div><div class="x-num x-pi" style="--i:5"><span>סלים עד החלפת מים</span><b class="c">30</b></div></div>`,
-  notes:'לפתוח את הפרק באתר, ללחוץ על הדגמה אוטומטית ולהראות איך כל סליל שנדלק בסולם מפעיל את החלק שלו במדיח.'},
- {cls:'one',ch:'home',html:`<div style="max-width:60em"><div class="x-k x-pi" style="--i:0">סיכום</div><h2 class="x-pi" style="--i:1">מערכת שלמה, מ־22 ק״ו ועד השקע</h2>
-  <ul><li class="x-pi" style="--i:2">תאורה לפי התקן, מאומתת ב־Relux, כולל חירום וחוץ</li>
-  <li class="x-pi" style="--i:3">812.4 kW מחולקים ללוחות A, B, C, CR1 ו־CR2</li>
-  <li class="x-pi" style="--i:4">מקדם הספק מעל 0.92 גם בלילה, עם סוללת קבלים מדורגת</li>
-  <li class="x-pi" style="--i:5">שנאי יבש 1,250 kVA במרתף, עם עתודה של 30%</li>
-  <li class="x-pi" style="--i:6">כבל ומבטח מתאימים לכל מעגל, ומפל מתח מתחת ל־3%</li></ul>
-  <h2 class="x-pi" style="--i:8;margin-top:1.2em;font-size:2em">תודה! שאלות?</h2></div><div class="x-qr x-pi" style="--i:9">${QRSVG}<span>האתר המלא: סימולציות, חישובים והחוברת</span></div>`,
-  notes:'לסיים בתודה ולהזמין שאלות. אם יש זמן: לפתוח את האתר ולהראות את התאום הדיגיטלי ואת המשחק.'}];
- const N=SL.length;let cur=0,el=null,open=false,tx=0;
- const H=s=>s;
- function build(){el=document.createElement('div');el.id='pres';el.setAttribute('role','dialog');el.setAttribute('aria-label','מצב הצגה');
-  el.innerHTML='<div class="x-pbg"></div><div class="x-prog"><i></i></div><div class="x-top"><span>INTEL JERUSALEM // DINING HALL</span><span id="prT"></span></div>'+
-   SL.map((s,i)=>`<section class="x-sl ${s.cls?'x-'+s.cls:''}" data-i="${i}" aria-hidden="true">${s.html}${s.ch&&s.ch!=='home'?'':''}</section>`).join('')+
-   '<div class="x-notes" id="prN"></div><div class="x-bar"><button id="prX" aria-label="יציאה ממצב הצגה">✕ יציאה</button><button id="prNb" aria-label="הערות דובר">📝 הערות (N)</button><button id="prGo">↗ פתח את הפרק באתר</button><span class="x-sp"></span><span id="prC"></span><button id="prP" aria-label="הקודם">→</button><button id="prF" aria-label="הבא">←</button></div>';
-  document.body.appendChild(el);
-  el.querySelector('#prX').onclick=close;el.querySelector('#prP').onclick=()=>go(cur-1);el.querySelector('#prF').onclick=()=>go(cur+1);
-  el.querySelector('#prNb').onclick=()=>el.classList.toggle('notes-on');
-  el.querySelector('#prGo').onclick=()=>{const c=SL[cur].ch;close();location.hash=c};
-  el.addEventListener('click',e=>{if(e.target.closest('button,a,.notes'))return;const r=el.getBoundingClientRect();go(e.clientX<r.width/2?cur+1:cur-1)});
-  el.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
-  el.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(d>0?cur+1:cur-1)},{passive:true})}
- function count(sec){sec.querySelectorAll('[data-n]').forEach(b=>{const tgt=+b.dataset.n,d=+(b.dataset.d||0),unit=b.textContent.replace(/[\d.,\s]/g,'').trim(),t0=performance.now();
-  const f=now=>{const k=Math.min(1,(now-t0)/1100),e=1-Math.pow(1-k,3),v=tgt*e;b.textContent=v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})+(unit?' '+unit:'');if(k<1&&open)requestAnimationFrame(f)};requestAnimationFrame(f)})}
- function go(i){if(i<0||i>=N)return;const ss=el.querySelectorAll('.x-sl');ss.forEach((s,j)=>{s.classList.toggle('x-cur',j===i);s.classList.toggle('x-prev',j<i);s.setAttribute('aria-hidden',j!==i)});
-  cur=i;el.querySelector('.x-prog i').style.width=((i+1)/N*100)+'%';el.querySelector('#prC').textContent=(i+1)+' / '+N;el.querySelector('#prT').textContent=String(i+1).padStart(2,'0')+' // '+String(N).padStart(2,'0');
-  el.querySelector('#prN').innerHTML='<b>הערות דובר</b>'+SL[i].notes;el.querySelector('#prGo').style.visibility=SL[i].ch==='home'?'hidden':'';count(ss[i]);try{sessionStorage.setItem('ronPres',i)}catch(e){}}
- function openP(at){if(!el)build();open=true;el.classList.add('on');document.body.style.overflow='hidden';let s=0;try{s=+sessionStorage.getItem('ronPres')||0}catch(e){}go(at!=null?at:s);
-  try{if(el.requestFullscreen&&!document.fullscreenElement&&!/gtest/.test(location.search))el.requestFullscreen().catch(()=>{})}catch(e){}el.focus&&el.setAttribute('tabindex','-1');el.focus()}
- function close(){if(!el)return;open=false;el.classList.remove('on','notes-on');document.body.style.overflow='';try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
- addEventListener('keydown',e=>{const tg=e.target;if(tg&&(/INPUT|TEXTAREA|SELECT/.test(tg.tagName)||tg.isContentEditable))return;
-  if(!open){if((e.key==='p'||e.key==='P'||e.key==='פ')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!document.getElementById('intro')){e.preventDefault();openP()}return}
-  const k=e.key;if(k==='Escape'){close();return}
-  if(['ArrowLeft','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(cur+1)}else if(['ArrowRight','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}
-  else if(k==='Home')go(0);else if(k==='End')go(N-1);else if(k==='n'||k==='N'||k==='מ')el.classList.toggle('notes-on');else if(k==='f'||k==='F'||k==='כ'){try{document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()}catch(err){}}},true);
- document.addEventListener('fullscreenchange',()=>{});
- const nav=document.getElementById('nav');if(nav){const a=document.createElement('a');a.href='#';a.className='prs';a.textContent='🎤 מצב הצגה';a.title='מצב הצגה להגנה (מקש P)';a.onclick=e=>{e.preventDefault();openP()};nav.appendChild(a)}
+ const QRSVG='<img class="qrsvg" src="img/qr-site.svg" alt="קוד QR לאתר הפרויקט">';
+ const nav=document.getElementById('nav');
  if(nav){const b=document.createElement('a');b.href='#';b.className='prs qrb';b.textContent='📱 QR';b.title='פתח את האתר בטלפון';nav.appendChild(b);
   const m=document.createElement('div');m.id='qrm';m.setAttribute('role','dialog');m.setAttribute('aria-label','קוד QR לאתר');m.innerHTML=`<div class="qrc"><button aria-label="סגור">✕</button>${QRSVG}<b>סרקו כדי לפתוח את האתר בטלפון</b><small dir="ltr">ron05082007-glitch.github.io/intel-dining</small></div>`;document.body.appendChild(m);
   const cl=()=>m.classList.remove('on');b.onclick=e=>{e.preventDefault();m.classList.add('on')};m.onclick=e=>{if(e.target===m||e.target.closest('button'))cl()};addEventListener('keydown',e=>{if(e.key==='Escape')cl()})}
- window.__pres={open:openP,close,go:i=>go(i),get i(){return cur},N};
 })();
 </script>
 <script>
@@ -4545,45 +4378,47 @@ const NO=(v,n)=>({c:'NO',v,n}),NC=(v,n)=>({c:'NC',v,n}),P=(...b)=>({p:b});
 const R=[
  {d:'הפעלת המערכת עם החזקה עצמית',e:[NO('S0','חירום'),NO('F','הגנות'),P([NO('S1','הפעלה')],[NO('K0','K0')])],o:{v:'K0',n:'מערכת פעילה'}},
  {d:'מילוי מים עד מפלס מלא',e:[NO('K0','K0'),NC('B2','מלא'),NC('S3','ניקוי')],o:{v:'Y1',n:'מילוי + משאבות'}},
- {d:'טיימר תקלת מילוי: 120 s בלי להגיע למפלס',e:[NO('Y1','Y1')],o:{v:'T1',n:'TON 120 s'}},
+ {d:'טיימר תקלת מילוי: 120 שניות בלי להגיע למפלס',e:[NO('Y1','Y1')],o:{v:'T1',n:'TON 120 s'}},
  {d:'חימום מיכל, רק מעל מפלס מזערי',e:[NO('K0','K0'),NO('B1','מפלס'),NC('B3','60°C')],o:{v:'K2',n:'חימום E1,E2'}},
  {d:'חימום בוסטר לשטיפה סופית',e:[NO('K0','K0'),NO('B1','מפלס'),NC('B4','85°C')],o:{v:'K3',n:'בוסטר E3'}},
  {d:'מוכן לעבודה, עם החזקה עצמית',e:[NO('K0','K0'),NO('B1','מפלס'),P([NO('B3','60°C'),NO('B4','85°C')],[NO('M0','מוכן')])],o:{v:'H2',n:'נורית מוכן',m:'M0'}},
  {d:'בקשת שטיפה עם החזקה עצמית ונעילת ניקוי',e:[NO('M0','מוכן'),NO('S4','וילון'),NO('B5','גבול'),NC('S3','ניקוי'),NC('T1','תקלה'),P([NO('S2','מסוע')],[NO('M1','שטיפה')])],o:{v:'M1',n:'בקשת שטיפה'}},
  {d:'משאבת שטיפה ראשית',e:[NO('M1','שטיפה')],o:{v:'K5',n:'שטיפה M1'}},
- {d:'השהיית מסוע: המשאבה מקדימה ב־5 s',e:[NO('M1','שטיפה')],o:{v:'T2',n:'TON 5 s'}},
+ {d:'השהיית מסוע: המשאבה מקדימה ב־5 שניות',e:[NO('M1','שטיפה')],o:{v:'T2',n:'TON 5 s'}},
  {d:'מנוע המסוע',e:[NO('T2','השהיה')],o:{v:'K4',n:'מסוע M5'}},
  {d:'שטיפה סופית בזיהוי כלים',e:[NO('K4','K4'),NO('B6','כלים')],o:{v:'Y2',n:'שטיפה סופית'}},
- {d:'השהיית ייבוש 60 s אחרי עצירה',e:[NO('K4','K4')],o:{v:'T0',n:'TOF 60 s'}},
- {d:'ייבוש',e:[P([NO('K4','K4')],[NO('T0','ייבוש')])],o:{v:'K6',n:'ייבוש M6,M7,E4'}},
+ {d:'השהיית ייבוש: 60 שניות אחרי עצירה',e:[NO('K4','K4')],o:{v:'T0',n:'TOF 60 s'},rst:[NC('K0','K0')]},
+ {d:'ייבוש, רק כשהמערכת פעילה',e:[NO('K0','K0'),P([NO('K4','K4')],[NO('T0','ייבוש')])],o:{v:'K6',n:'ייבוש M6,M7,E4'}},
  {d:'אוורור, סינון וסחרור',e:[NO('K0','K0')],o:{v:'K8',n:'אוורור וסינון'}},
  {d:'מחזור ניקוי',e:[NO('K0','K0'),NO('S3','ניקוי'),NC('M1','שטיפה'),NO('B1','מפלס')],o:{v:'K9',n:'משאבת ניקוי'}},
  {d:'מונה סלים: 30 סלים להחלפת מים',e:[NO('K4','K4'),NO('B6','כלים')],o:{v:'C3',n:'CNT 30'},rst:[NO('S5','איפוס')]},
  {d:'נורית החלפת מים',e:[NO('C3','מונה')],o:{v:'H4',n:'החלפת מים'}},
  {d:'תקלה: הגנת מנוע או תקלת מילוי',e:[P([NC('F','הגנות')],[NO('T1','מילוי')])],o:{v:'H3',n:'נורית תקלה'}}];
 const get=v=>v in IN?IN[v]:Q[v];
-const CW=96,RH=74,BH=70,X0=40,XC=870,W=1010;
+const RH=74,BH=70;let CW,X0,XC,W,NW=null;
 function wid(e){return e.p?Math.max(...e.p.map(b=>b.reduce((s,x)=>s+wid(x),0)))+30:CW}
 function hgt(e){return e.p?e.p.reduce((s,b)=>s+Math.max(1,...b.map(hgt)),0):1}
-let html='',y=62,sid=0;
+let html,y,sid;
 function line(x1,y1,x2,y2,id){html+=`<path class="w" data-s="${id}" d="M${x1} ${y1}H${x2}${y2!==y1?'V'+y2:''}"/>`}
 function draw(el,x,yy,r){if(el.p){const w=wid(el);let by=yy;el.p.forEach(b=>{let cx=x+15;const st=sid++;line(x,yy,x+15,by,`${r}-${st}`);b.forEach(e=>{cx=draw(e,cx,by,r)});const en=sid++;line(cx,by,x+w,by,`${r}-${en}`);if(by!==yy)html+=`<path class="w" data-s="${r}-${en}v" d="M${x+w} ${by}V${yy}"/>`;by+=Math.max(1,...b.map(hgt))*BH});return x+w}
  const id=sid++;el.id=`${r}-${id}`;const m=x+CW/2;html+=`<path class="w" data-s="${el.id}a" d="M${x} ${yy}H${m-10}"/><path class="w" data-s="${el.id}b" d="M${m+10} ${yy}H${x+CW}"/>`;
  html+=`<g data-c="${el.id}"><path class="ct" d="M${m-10} ${yy-13}V${yy+13}M${m+10} ${yy-13}V${yy+13}${el.c==='NC'?`M${m-14} ${yy+14}L${m+14} ${yy-14}`:''}"/></g>`;
  html+=`<text class="ad" x="${m}" y="${yy-19}" text-anchor="middle">${ADR[el.v]}</text><text class="nm" x="${m}" y="${yy+28}" text-anchor="middle">${el.n===el.v||/^[MTC]\d$/.test(el.v)?el.n:el.v+' '+el.n}</text>`;return x+CW}
-R.forEach((r,i)=>{r.y=y;sid=0;html+=`<text class="rn" x="8" y="${y+4}">${String(i+1).padStart(2,'0')}</text>`;
- let x=X0;r.e.forEach(e=>{x=draw(e,x,y,i)});line(x,y,XC-30,y,`${i}-end`);const oc=XC,tm=TM[r.o.v];
- let h=Math.max(...r.e.map(hgt));
+function drawAll(nw){NW=nw;[CW,X0,XC,W]=nw?[72,26,322,372]:[96,40,870,1010];html='';y=62;
+R.forEach((r,i)=>{r.y=y;sid=0;r.wr=[];const y0=y,cx=nw?W-28:XC-60;html+=`<text class="rn" x="8" y="${y+4}">${String(i+1).padStart(2,'0')}</text>`;
+ let x=X0,rowH=1;r.e.forEach((e,n)=>{if(nw&&n&&x+wid(e)>286){const y2=y+rowH*BH+8,ym=y2-BH/2+4;html+=`<path class="w" data-s="${i}-w${n}" d="M${x} ${y}H292V${ym}H${X0+6}V${y2}"/>`;r.wr.push(n);y=y2;x=X0+6;rowH=1}x=draw(e,x,y,i);rowH=Math.max(rowH,hgt(e))});line(x,y,XC-30,y,`${i}-end`);const oc=XC,tm=TM[r.o.v];
+ let h=nw?rowH:Math.max(...r.e.map(hgt));
  if(r.rst){let rx=X0;r.rst.forEach(e=>{rx=draw(e,rx,y+BH,i+'r')});line(rx,y+BH,XC-30,y+BH,`${i}r-end`);h=2}
  if(tm){const bh=r.rst?BH+32:32;html+=`<g data-o="${i}"><rect class="bx" x="${oc-30}" y="${y-16}" width="60" height="${bh}" rx="5"/></g><text class="nm" x="${oc}" y="${y+5}" text-anchor="middle" style="font-weight:700">${tm.k.toUpperCase()}</text>`;
   html+=`<text class="ad" id="ldAcc${i}" x="${oc-38}" y="${y-4}" text-anchor="end">0</text>`;if(r.rst)html+=`<text class="nm" x="${oc-22}" y="${y+BH+5}">R</text>`}
  else html+=`<g data-o="${i}"><circle class="coil" cx="${oc}" cy="${y}" r="16"/></g>`;
  html+=`<path class="w" data-s="${i}-out" d="M${oc+(tm?30:16)} ${y}H${W-20}"/><text class="ad" x="${oc}" y="${y-22}" text-anchor="middle">${ADR[r.o.v]}</text>`;
- if(!tm)html+=`<text class="nm" x="${oc}" y="${y+33}" text-anchor="middle">${r.o.v} ${r.o.n}</text>`;else html+=`<text class="nm" x="${oc}" y="${y+(r.rst?BH+36:34)}" text-anchor="middle">${r.o.n}</text>`;
- html+=`<text class="cm" x="${XC-60}" y="${y-38}" text-anchor="end">${r.d}</text>`;
- y+=h*BH+RH-BH+18+(r.rst?12:0)});
-const H=y-10;S.setAttribute('viewBox',`0 0 ${W} ${H}`);
-S.innerHTML=`<path class="rail" d="M${X0} 8V${H-8}"/><path class="rail" d="M${W-20} 8V${H-8}"/>`+html;
+ const ox=nw?W-25:oc,oa=nw?'end':'middle';if(!tm&&nw)html+=`<text class="nm" x="${ox}" y="${y+33}" text-anchor="end">${r.o.v}</text><text class="nm" x="${ox}" y="${y+48}" text-anchor="end">${r.o.n}</text>`;else if(!tm)html+=`<text class="nm" x="${ox}" y="${y+33}" text-anchor="${oa}">${r.o.v} ${r.o.n}</text>`;else html+=`<text class="nm" x="${ox}" y="${y+(r.rst?BH+36:34)}" text-anchor="${oa}">${r.o.n}</text>`;
+ html+=`<text class="cm" x="${cx}" y="${y0-(nw?42:38)}" direction="rtl" style="direction:rtl" text-anchor="start">${r.d}</text>`;
+ y+=h*BH+RH-BH+(nw?36:18)+(r.rst?12:0)});
+const H=y-10;S.classList.toggle('nw',nw);S.setAttribute('viewBox',`0 0 ${W} ${H}`);
+S.innerHTML=`<path class="rail" d="M${X0} 8V${H-8}"/><path class="rail" d="M${W-20} 8V${H-8}"/>`+html}
+drawAll(false);
 function ev(el,pin,paint){if(el.p){let out=0;el.p.forEach(b=>{let p=pin;b.forEach(e=>{p=ev(e,p,paint)});out=out||p});return out}
  const st=el.c==='NO'?!!get(el.v):!get(el.v);const out=pin&&st;
  if(paint){S.querySelector(`[data-s="${el.id}a"]`).classList.toggle('on',!!pin);S.querySelector(`[data-s="${el.id}b"]`).classList.toggle('on',!!out);S.querySelector(`[data-c="${el.id}"] .ct`).classList.toggle('cl',st)}return out}
@@ -4592,10 +4427,10 @@ function pw(L,pre,inP){L.forEach((el,k)=>{if(!el.p)return;const ip=run(L.slice(0
  const s=S.querySelector(`[data-s="${pre}-${n0}"]`);if(s)s.classList.toggle('on',!!ip);S.querySelectorAll(`[data-s="${pre}-${n1}"],[data-s="${pre}-${n1}v"]`).forEach(z=>z.classList.toggle('on',!!bo))})})}
 function scan(dt,paint){R.forEach((r,i)=>{const p=run(r.e,false),tm=TM[r.o.v];
  if(tm){if(tm.k==='ton'){tm.acc=p?Math.min(tm.pre,tm.acc+dt):0;Q[r.o.v]=tm.acc>=tm.pre?1:0}
-  else if(tm.k==='tof'){if(p)tm.acc=tm.pre;else tm.acc=Math.max(0,tm.acc-dt);Q[r.o.v]=(p||tm.acc>0)?1:0}
+  else if(tm.k==='tof'){if(run(r.rst,false))tm.acc=0;else if(p)tm.acc=tm.pre;else tm.acc=Math.max(0,tm.acc-dt);Q[r.o.v]=tm.acc>0?1:0}
   else{const rs=run(r.rst,false);if(rs)tm.acc=0;else if(p&&!tm.last)tm.acc=Math.min(tm.pre,tm.acc+1);tm.last=p;Q[r.o.v]=tm.acc>=tm.pre?1:0}}
  else{Q[r.o.v]=p?1:0;if(r.o.m)Q[r.o.m]=Q[r.o.v]}
- if(paint){run(r.e,true);pw(r.e,i);S.querySelector(`[data-s="${i}-end"]`).classList.toggle('on',!!p);
+ if(paint){run(r.e,true);pw(r.e,i);r.wr.forEach(n=>S.querySelector(`[data-s="${i}-w${n}"]`).classList.toggle('on',!!run(r.e.slice(0,n),false)));S.querySelector(`[data-s="${i}-end"]`).classList.toggle('on',!!p);
   if(r.rst){const rs=run(r.rst,true);pw(r.rst,i+'r');S.querySelector(`[data-s="${i}r-end"]`).classList.toggle('on',!!rs)}
   S.querySelector(`[data-s="${i}-out"]`).classList.toggle('on',!!Q[r.o.v]);S.querySelector(`[data-o="${i}"] .coil,[data-o="${i}"] .bx`).classList.toggle('on',!!Q[r.o.v]);
   if(tm){const a=document.getElementById('ldAcc'+i);a.textContent=tm.k==='cnt'?`${tm.acc}/${tm.pre}`:`${Math.ceil(tm.k==='tof'?tm.acc:tm.acc)}/${tm.pre} s`}}})}
@@ -4605,9 +4440,9 @@ function phys(dt){lv+=(Q.Y1?14:0)*dt-(Q.K5?0.4:0)*dt-(Q.K9?1.2:0)*dt+(Q.Y2?0.6:0
  IN.B1=lv>25?1:0;IN.B2=lv>=95?1:(lv<90?0:IN.B2);IN.B3=t1>=60?1:(t1<57?0:IN.B3);IN.B4=t2>=85?1:(t2<82?0:IN.B4);
  if(Q.K4){dish+=dt;IN.B6=(dish%3)<1.5?1:0}else IN.B6=0}
 function msg(){let m;if(!IN.F)m='תקלה בהגנת מנוע: המערכת מופסקת ונורית התקלה דולקת.';else if(!IN.S0)m='לחצן חירום לחוץ: המערכת מופסקת.';else if(!Q.K0)m='המערכת כבויה. לחץ S1 להפעלה.';
- else if(Q.T1)m='תקלת מילוי: המיכל לא התמלא תוך 120 s. השטיפה נעולה ונורית התקלה דולקת.';else if(Q.K9)m='מחזור ניקוי: משאבת הניקוי פועלת והשטיפה נעולה.';
+ else if(Q.T1)m='תקלת מילוי: המיכל לא התמלא תוך 120 שניות. השטיפה נעולה ונורית התקלה דולקת.';else if(Q.K9)m='מחזור ניקוי: משאבת הניקוי פועלת והשטיפה נעולה.';
  else if(Q.Y1&&!IN.B1)m='ממלא מים. החימום ממתין למפלס המזערי B1, וטיימר תקלת המילוי TIM001 סופר.';else if(!Q.M0)m='ממלא ומחמם: המיכל ל־60°C והבוסטר ל־85°C.';
- else if(Q.M1&&!Q.K4)m='המשאבה הראשית התחילה. המסוע יופעל בעוד '+Math.ceil(5-TM.T2.acc)+' s (TIM002).';
+ else if(Q.M1&&!Q.K4)m='המשאבה הראשית התחילה. המסוע יופעל בעוד '+Math.ceil(5-TM.T2.acc)+' שניות (TIM002).';
  else if(!Q.K4)m=Q.T0?'המסוע נעצר. המפוחים ממשיכים לייבש עד סוף TIM000.':'המכונה מוכנה (H2). לחץ S2 להפעלת השטיפה.';
  else m=(Q.Y2?'שטיפה סופית: כלים בשטיפה, שסתום Y2 פתוח.':'שטיפה: המסוע והמשאבה הראשית פועלים.')+' נספרו '+TM.C3.acc+' סלים.';
  if(Q.H4)m+=' נורית H4: הגיע הזמן להחליף מים (לחץ S5 לאיפוס המונה).';$('ldMsg').textContent=m}
@@ -4628,6 +4463,7 @@ let last=performance.now(),vis=false;new IntersectionObserver(es=>{vis=es[0].isI
 function loop(t){const real=Math.min(.1,(t-last)/1000),dt=real*(auto?(Q.K4?2:4):1);last=t;
  for(const k in pulse){IN[k]=k==='S0'?0:1;pulse[k]-=real;if(pulse[k]<=0){delete pulse[k];IN[k]=k==='S0'?1:0;const b=document.querySelector(`#ldw [data-pb="${k}"]`);if(b)b.classList.remove('on')}}
  if(auto){at+=dt;autostep()}phys(dt);scan(dt,false);pt+=dt;const pn=vis&&pt>.08;scan(0,pn);if(pn){pt=0;ui()}requestAnimationFrame(loop)}
+const fitL=()=>{const w=S.parentNode.clientWidth;if(w&&(w<620)!==NW){drawAll(w<620);scan(0,true)}};if('ResizeObserver'in window)new ResizeObserver(fitL).observe(S.parentNode);fitL();
 scan(0,true);ui();requestAnimationFrame(loop);window.__ld={IN,Q,TM,ui,get lv(){return lv},get t1(){return t1},get t2(){return t2},get dish(){return dish}}})();
 </script>
 <script>
@@ -5169,7 +5005,7 @@ $('fsim').sim={get st(){return st},get run(){return run},get tail(){return tail}
  function openReal(mode){
   if(window.RealGame)return RealGame.open(mode);
   if(openReal.busy)return;openReal.busy=1;
-  var s=document.createElement('script');s.src='sim/game/real.js?v=13';
+  var s=document.createElement('script');s.src='sim/game/real.js?v=14';
   s.onload=function(){openReal.busy=0;RealGame.open(mode)};
   s.onerror=function(){openReal.busy=0;alert('הטעינה נכשלה. נסה שוב.')};
   document.head.appendChild(s);
@@ -5182,7 +5018,7 @@ $('fsim').sim={get st(){return st},get run(){return run},get tail(){return tail}
   var go=function(){var p=v.querySelector('.rpost');if(p)p.style.display='none';RealGame.close.onInline=function(h){var q=h.querySelector('.rpost');if(q)q.style.display=''};RealGame.open(mode,v)};
   if(window.RealGame)return go();
   if(inline.busy)return;inline.busy=1;var b=v.querySelector('.rpost-b');if(b)b.classList.add('wait');
-  var s=document.createElement('script');s.src='sim/game/real.js?v=13';
+  var s=document.createElement('script');s.src='sim/game/real.js?v=14';
   s.onload=function(){inline.busy=0;if(b)b.classList.remove('wait');go()};
   s.onerror=function(){inline.busy=0;if(b)b.classList.remove('wait');alert('הטעינה נכשלה. נסה שוב.')};
   document.head.appendChild(s);
@@ -5200,10 +5036,64 @@ $('fsim').sim={get st(){return st},get run(){return run},get tail(){return tail}
  },true);
 })();
 </script>
+<style id="council-fixes">
+/* landing page: a smaller ladder */
+@media(min-width:761px){#hLd{max-width:820px;margin-inline:auto}#hLd #ldS{min-width:0}#hLd #ldS .ad,#hLd #ldS .nm,#hLd #ldS .rn,#hLd #ldS .cm{font-size:14px}#home-control:not(.all) #hLd .ldsvg{max-height:min(46vh,380px)}}
+#ldS.nw{min-width:0}#ldS.nw .nm{paint-order:stroke;stroke:#060b14;stroke-width:4px}#ldS.nw .ad,#ldS.nw .nm,#ldS.nw .rn{font-size:13px}#ldS.nw .cm{font-size:14px}
+@media(max-width:760px){#home-control:not(.all) #hLd .ldsvg{max-height:300px}
+ .ldw{padding:10px}.ldmeters{grid-template-columns:repeat(3,1fr);gap:6px}.ldmeters>div{padding:5px 8px}.ldmeters span{font-size:11.5px;line-height:1.25}.ldmeters b{font-size:15px}.ldmeters i{margin-top:3px;height:4px}}
+.noprot{border:0;cursor:pointer;font-family:inherit}
+.chead .noprot{position:relative}
+.cmore{display:none}
+@media(max-width:600px){
+ /* long circuit tables: one card per circuit */
+ table.cards1{display:block;width:100%!important;min-width:0!important}
+ table.cards1 thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ table.cards1 tbody{display:block}
+ table.cards1 tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:12px;border-bottom:1px solid var(--line)}
+ table.cards1.few:not(.open) tbody tr:nth-child(n+11):not(.tot){display:none}
+ table.cards1 td,table.cards1 td.lng{display:block;position:static!important;background:none!important;border:0!important;padding:0!important;min-width:0!important;max-width:none!important;white-space:normal!important;text-align:right!important;font-size:15px;overflow-wrap:anywhere}
+ table.cards1 td::before{content:attr(data-l);display:block;font-size:12px;line-height:1.3;color:var(--mut);font-weight:400}
+ table.cards1 td:empty{display:none}
+ table.cards1 td:nth-child(1):not(:empty)::before{display:inline;margin:0 0 0 6px}
+ table.cards1 td:nth-child(1){font-weight:700;color:var(--T)}
+ table.cards1 td:nth-child(2){grid-column:span 2;font-weight:700}
+ table.cards1 td:nth-child(2)::before{display:none}
+ table.cards1 td:nth-child(1){direction:rtl}table.cards1 td span[dir=ltr]{white-space:normal}
+ #vtt td:nth-child(4){grid-column:span 2}
+ @media(max-width:350px){#ptt td:nth-child(10){font-size:13px}}
+ #lt tr:not(.sim):not(.tot) td:nth-child(3){grid-column:1/-1;color:var(--mut)}#lt td:nth-child(3)::before{display:none}
+ #ptt td:nth-child(4){order:1}#ptt td:nth-child(10){order:2}#ptt td:nth-child(3){order:3}#ptt td:nth-child(n+5):nth-child(-n+9){order:4}
+ #ptt td:nth-child(4),#ptt td:nth-child(10){color:#fff;font-weight:700}
+ .cmore.on{display:block;width:100%;min-height:48px;margin:-6px 0 18px;border-radius:12px;border:1px solid var(--line);background:rgba(120,180,255,.08);color:var(--ink);font:600 16px Heebo,sans-serif;cursor:pointer}
+}
+</style>
+<script id="council-js">
+(()=>{
+/* "what happens without protection?": opens the ch.6 simulation with a short circuit and no breaker, and runs it */
+let turn=0;const $=i=>document.getElementById(i);
+document.addEventListener('click',e=>{if(!e.target.closest('.noprot'))return;const me=++turn,view=$('v-protection'),t0=performance.now();if(!view.classList.contains('on'))location.hash='protection';
+ let at=0,ran=false,stop=false;const user=()=>{stop=true};
+ (function step(){if(me!==turn)return;const now=performance.now();
+  if(!at){if(!view.classList.contains('on')||document.querySelector('#warp.on')){if(now-t0<6000)setTimeout(step,60);return}
+   at=now;['wheel','touchstart','keydown'].forEach(k=>addEventListener(k,user,{once:true,passive:true}));$('fsR').click();document.querySelector('#fsF [data-f=short]').click();$('fsN').click()}
+  // pictures above may still load and push the simulation down, so keep it in place until it starts
+  if(!stop&&!ran){const el=innerWidth<900?$('fsV'):$('fsim'),pad=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||120,d=el.getBoundingClientRect().top-pad;if(Math.abs(d)>3)scrollBy({top:d,behavior:'instant'})}
+  if(!ran&&!stop&&now-at>1200&&($('fsLoad').hidden||now-at>9000)){ran=true;$('fsGo').click()}
+  if(!ran&&!stop)setTimeout(step,120)})()});
+/* phones: ten circuits first, the rest on a button */
+document.querySelectorAll('table.cards1').forEach(t=>{const b=document.createElement('button');b.type='button';b.className='cmore';const box=t.closest('.tw,.scroll')||t;
+ const q=t.id==='lt'&&$('q'),upd=()=>{const n=t.tBodies[0].rows.length,few=n>12&&!(q&&q.value.trim());t.classList.toggle('few',few);b.classList.toggle('on',few);b.textContent=t.classList.contains('open')?'הצג פחות':'הצג את כל השורות ('+n+')'};
+ b.onclick=()=>{const o=t.classList.toggle('open');upd();if(!o)box.scrollIntoView({block:'start'})};box.after(b);new MutationObserver(upd).observe(t.tBodies[0],{childList:true});if(q)q.addEventListener('input',()=>setTimeout(upd));upd()});
+/* phones: a formula slightly wider than the screen is made smaller, so its result is not cut off */
+if('ResizeObserver'in window){const fit=e=>{e.style.fontSize='';if(innerWidth>600||!e.clientWidth)return;const s=parseFloat(getComputedStyle(e).fontSize);for(let k=0,z=s;k<8&&e.scrollWidth>e.clientWidth+1&&z>s*.66;k++){z=Math.max(s*.66,z*Math.min(.97,e.clientWidth/e.scrollWidth));e.style.fontSize=z+'px'}};
+ const ro=new ResizeObserver(es=>es.forEach(({target:e})=>{if(e._w!==e.clientWidth){e._w=e.clientWidth;fit(e)}}));document.querySelectorAll('.view .eq').forEach(e=>ro.observe(e));document.fonts&&document.fonts.ready.then(()=>document.querySelectorAll('.view.on .eq').forEach(fit))}
+})();
+</script>
 <script src="chapter-bg.js"></script>
-<script src="home-line.js"></script>
+<script src="home-line.js?v=2"></script>
 <script src="nav.js"></script>
-<script src="search.js"></script>
+<script src="search.js?v=2"></script>
 <script src="ron-chapters.js?v=2"></script>
 <script>if(location.hash==="#perf"){const s=document.createElement("script");s.src="perf.js";document.body.appendChild(s)}</script>
 <style id="txfilm">

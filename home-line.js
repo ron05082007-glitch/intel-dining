@@ -21,7 +21,7 @@ function off(pts,k){// parallel copy of an axis-aligned polyline
 function mk(pts,col,from,gap){const P={pts,from,col,on:0,wires:[-1,0,1].map(k=>off(pts,k*gap))};P.L=[0];for(let i=1;i<pts.length;i++)P.L.push(P.L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));P.len=P.L[P.L.length-1];return P}
 function layout(){// layout boxes, not painted ones: the page's reveal animation moves elements while they fade in
  const R=e=>{const w=e.offsetWidth,h=e.offsetHeight;let X=0,y=0,o=e;while(o&&o!==band){X+=o.offsetLeft;y+=o.offsetTop;o=o.offsetParent}return{x:X,y,w,h,b:y+h}},q=s=>R(home.querySelector(s));
- W=band.offsetWidth;HB=band.offsetHeight;mob=W<760;VH=innerHeight;const me=q('.me'),sts=q('.stats'),hc=q('#home-control'),ld=q('#hLd'),d3=q('#hD3'),cta=q('#home-control>.cta'),ron=q('.ron-profile'),ph=q('#photos'),h2=[...wrap.children].filter(e=>e.tagName==='H2').map(R),cel=[...home.querySelectorAll('#cards .card')],cards=cel.map(R);
+ W=band.offsetWidth;HB=band.offsetHeight;mob=W<760;VH=innerHeight;const sts=q('.stats'),hc=q('#home-control'),lb=q('#hLd'),d3=q('#hD3'),ld={...lb,x:d3.x,w:d3.w},cta=q('#home-control>.cta'),ron=q('.ron-profile'),ph=q('#photos'),h2=[...wrap.children].filter(e=>e.tagName==='H2').map(R),cel=[...home.querySelectorAll('#cards .card')],cards=cel.map(R);
  const g=mob?3:5,xl=ld.x-(mob?7:Math.min(30,ld.x*.55)),xr=ld.x+ld.w+(mob?7:Math.min(30,ld.x*.55));
  const k=mob?.62:1;TX={x:ld.x+(mob?58:Math.min(250,W*.17)),y:mix(hc.y,ld.y,mob?.42:.5),s:k*Math.min(1,(ld.y-hc.y)/150)};BO={x:ld.x+(mob?70:ld.w*.33),y:cta.y+cta.h/2,s:k};
  {const p=q('#home-control>p');TX.lab=p.x-(TX.x+76*TX.s)>112;BO.lab=cta.x-(BO.x+74*BO.s)>100}
@@ -38,7 +38,7 @@ function layout(){// layout boxes, not painted ones: the page's reveal animation
   const side=free>150,yb=side?last.b+14:SO.y;SO.p=add(side?[[HA.x-HA.w,HA.y+12],[xl,HA.y+12],[xl,SO.y],[SO.x-SO.R*1.25,SO.y]]:[[HA.x-HA.w,HA.y+12],[xl,HA.y+12],[xl,yb],[SO.x-SO.R*1.25,yb]],'lv',a2);
   add(side?[[xr,rows[0].y-14],[xr,yb],[SO.x,yb],[SO.x,SO.y+SO.R*1.25]]:[[xr,rows[0].y-14],[xr,yb],[SO.x+SO.R*1.25,yb]],'lv',a3);
   rows.forEach((r,i)=>{if(!mob)add([[xr,r.y-9],[i===rows.length-1&&free>150?ld.x+free+4:xl,r.y-9]],'lv',a3)})}
- BOX=[[me,16,a0],[sts,16,a0],[ld,16,a1],[d3,16,a1],[ron,24,a2],...cards.map(c=>[c,16,a3])].map(([r,rad,p],i)=>{const card=i>4,ty=r.y+Math.min(40,r.h/2);return{r,rad,p,on:0,el:cel[i-5],tap:card&&!mob?[r.x+r.w/2,r.y-9,r.x+r.w/2,r.y]:card||i===4&&0?[xr,ty,r.x+r.w,ty]:[xl,ty,r.x,ty]}});
+ BOX=[[sts,16,a0],[lb,16,a1],[d3,16,a1],[ron,24,a2],...cards.map(c=>[c,16,a3])].map(([r,rad,p],i)=>{const card=i>3,ty=r.y+Math.min(40,r.h/2);return{r,rad,p,on:0,el:cel[i-4],tap:card&&!mob?[r.x+r.w/2,r.y-9,r.x+r.w/2,r.y]:card||i===3&&0?[xr,ty,r.x+r.w,ty]:[xl,ty,r.x,ty]}});
  PA.forEach(P=>{P.pts=P.pts.map(p=>p.map(Math.round));Object.assign(P,mk(P.pts,P.col,P.from,g))});D=Math.min(devicePixelRatio||1,2);O=mob?.66:.8;PRE();build()}
 const vTop=()=>-band.getBoundingClientRect().top;
 const at=(P,w,s)=>{let i=1;while(i<P.L.length-1&&P.L[i]<s)i++;const k=clamp((s-P.L[i-1])/(P.L[i]-P.L[i-1]||1));return[mix(w[i-1][0],w[i][0],k),mix(w[i-1][1],w[i][1],k),i]};
