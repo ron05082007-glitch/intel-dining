@@ -315,12 +315,12 @@ const QN = {auto: 'אוטומטי', high: 'גבוהה', mid: 'בינונית', l
 function setQuality(q, say) { QSET = q; QUAL = q === 'high' ? 2 : q === 'mid' ? 1 : q === 'low' ? 0 : PH ? 0 : 2; DYN.rs = 1; DYN.low = DYN.up = DYN.acc = DYN.n = DYN.gacc = DYN.gn = 0; DYN.cap = 2; const b = root && $('.rg-bar [data-k=q]'); if (b) b.textContent = '🎨 איכות: ' + QN[q]; if (gl && ren) size(); if (say) { store.set('ronGameQ', q); store.set('ronGameQA', 2) } }
 function freeFB() { if (!FB) return; for (const k of FB.t) gl.deleteTexture(k); for (const k of FB.f) gl.deleteFramebuffer(k); for (const k of FB.r) gl.deleteRenderbuffer(k); FB = null }
 function makeFB() {
-  if (tex.an && tex.mn) for (const k of ['ma', 'mn']) { gl.bindTexture(gl.TEXTURE_2D_ARRAY, tex[k]); gl.texParameterf(gl.TEXTURE_2D_ARRAY, tex.an.TEXTURE_MAX_ANISOTROPY_EXT, X.aniso || (QUAL > 1 ? 8 : 4)) }
+  if (tex.an && tex.mn) for (const k of ['ma', 'mn']) { gl.bindTexture(gl.TEXTURE_2D_ARRAY, tex[k]); gl.texParameterf(gl.TEXTURE_2D_ARRAY, tex.an.TEXTURE_MAX_ANISOTROPY_EXT, X.aniso || (QUAL > 1 ? 8 : weakGpu() ? 2 : 4)) }
   freeFB(); if (!QUAL) return; const w = cv.width, h = cv.height, F = FB = {w, h, t: [], f: [], r: []}, T2 = gl.TEXTURE_2D, G = gl.FRAMEBUFFER;
   const T0 = (W_, H_, fmt, lv, near) => { const t = gl.createTexture(); gl.bindTexture(T2, t); gl.texStorage2D(T2, lv || 1, fmt, W_, H_); mip(T2); if (!lv) gl.texParameteri(T2, gl.TEXTURE_MIN_FILTER, near ? gl.NEAREST : gl.LINEAR); if (near) gl.texParameteri(T2, gl.TEXTURE_MAG_FILTER, gl.NEAREST); F.t.push(t); return t };
   const FF = (c, d) => { const f = gl.createFramebuffer(); gl.bindFramebuffer(G, f); if (c) gl.framebufferTexture2D(G, gl.COLOR_ATTACHMENT0, T2, c, 0); if (d) gl.framebufferTexture2D(G, gl.DEPTH_ATTACHMENT, T2, d, 0); F.f.push(f); return f };
   const RB = (fmt, W_, H_, s) => { const r = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, r); if (s) gl.renderbufferStorageMultisample(gl.RENDERBUFFER, s, fmt, W_, H_); else gl.renderbufferStorage(gl.RENDERBUFFER, fmt, W_, H_); F.r.push(r); return r };
-  const s = Math.min(X.ms || (QUAL > 1 || devicePixelRatio < 1.2 ? 4 : 2), gl.getParameter(gl.MAX_SAMPLES));
+  const s = Math.min(X.ms || (QUAL > 1 || devicePixelRatio < 1.2 && !weakGpu() ? 4 : 2), gl.getParameter(gl.MAX_SAMPLES));
   F.ms = gl.createFramebuffer(); F.f.push(F.ms); const c = RB(gl.RGBA8, w, h, s), d = RB(gl.DEPTH_COMPONENT24, w, h, s); gl.bindFramebuffer(G, F.ms); gl.framebufferRenderbuffer(G, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, c); gl.framebufferRenderbuffer(G, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, d);
   F.col = T0(w, h, gl.RGBA8); F.z = T0(w, h, gl.DEPTH_COMPONENT24, 0, true); F.res = FF(F.col, F.z);
   F.aw = Math.max(1, w >> 1); F.ah = Math.max(1, h >> 1); F.ao = T0(F.aw, F.ah, gl.RGBA8, 0, true); F.aoF = FF(F.ao); F.a1 = T0(F.aw, F.ah, gl.RGBA8, 0, true); F.a1F = FF(F.a1);
@@ -1643,8 +1643,10 @@ function gpuPoll() {
   const bad = gl.getParameter(DYN.ext.GPU_DISJOINT_EXT), ns = gl.getQueryParameter(q, gl.QUERY_RESULT);
   gl.deleteQuery(q); DYN.q = null; if (!bad) { DYN.gpu = ns / 1e6; DYN.gacc += DYN.gpu; DYN.gn++; const p = window.__rgProf; if (p) { p.gpu = (p.gpu || 0) + DYN.gpu; p.gn = (p.gn || 0) + 1 } }
 }
-function weakGpu() {      // graphics inside the processor: start on the middle level, the measurement may still raise it
-  const g = document.createElement('canvas').getContext('webgl'), x = g && g.getExtension('WEBGL_debug_renderer_info'), n = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '', l = g && g.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); return /Intel/i.test(n) && !/Arc/i.test(n) || /Radeon\(TM\) (Vega \d+ )?Graphics/i.test(n);
+let WEAK = null;
+function weakGpu() {      // graphics inside the processor: start on the middle level, one drawn pixel per page pixel there; the measurement may still raise it
+  if (WEAK != null) return WEAK;
+  const g = document.createElement('canvas').getContext('webgl'), x = g && g.getExtension('WEBGL_debug_renderer_info'), n = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '', l = g && g.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); return WEAK = /Intel/i.test(n) && !/Arc/i.test(n) || /Radeon\(TM\) (Vega \d+ )?Graphics/i.test(n);
 }
 function dynRes(ms, now) {
   if (document.hidden || ms > 1500) return; ms = Math.min(ms, 250);
@@ -1661,7 +1663,7 @@ function dynRes(ms, now) {
   if (Math.abs(rs - DYN.rs) > 0.01) { DYN.rs = rs; size() }
 }
 function size() {
-  const dpr = Math.min(devicePixelRatio || 1, PH ? 1.25 : 1.5) * DYN.rs;
+  const dpr = Math.min(devicePixelRatio || 1, PH ? 1.25 : QUAL === 1 && weakGpu() ? 1 : 1.5) * DYN.rs;
   cv.width = Math.max(2, Math.round(cv.clientWidth * dpr)); cv.height = Math.max(2, Math.round(cv.clientHeight * dpr));
   if (ren) { ren.setPixelRatio(dpr); ren.setSize(cv.clientWidth, cv.clientHeight, false); makeFB(); ren.resetState() }
   miniBase = null;
