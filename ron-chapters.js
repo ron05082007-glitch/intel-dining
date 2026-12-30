@@ -158,16 +158,19 @@ video.hgv{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointe
   box[id]={hd,say:r.querySelector('.hgs'),snd:r.querySelector('.hga')};
   box[id].snd.onclick=()=>{sound(!on);RS.set(on);if(!on)return;if(!heard){heard=true;clip.currentTime=0}clip.play().catch(()=>{})};   // first press: from the beginning, so no word is missed
   r.querySelector('.hgp').onclick=()=>start(id,true)}
- const cv=document.createElement('canvas');cv.className='hgc';cv.setAttribute('aria-hidden','true');
+ let cv;const canvas=()=>{cv?.remove();cv=document.createElement('canvas');cv.className='hgc';cv.setAttribute('aria-hidden','true');
+  // the graphics card dropped the picture: a new canvas, and the figure goes on
+  cv.addEventListener('webglcontextlost',()=>{h=null;canvas();if(ph==='off'||lost++>3)return stop();try{h=new Holo(cv,480,640)}catch(e){return stop()}box[cur].hd.append(cv);layout()},{once:true})};
  // one video for all chapters: once a press has let it speak, an iPhone lets it speak in the next chapters too
  const clip=RS.take('chapters');clip.className='hgv';clip.muted=true;clip.playsInline=true;clip.preload='auto';for(const a of['muted','playsinline','webkit-playsinline','disablepictureinpicture','disableremoteplayback'])clip.setAttribute(a,'');clip.setAttribute('aria-hidden','true');clip.tabIndex=-1;
- let h=null,cur='',ph='off',t=0,out=0,last=0,raf=0,on=false,heard=false,vis=false,wait=0,tried=0,slow=0,W=0,H=0,file='',blob='',txt='';
+ let h=null,lost=0,bad=0,cur='',ph='off',t=0,out=0,last=0,raf=0,on=false,heard=false,vis=false,wait=0,tried=0,slow=0,W=0,H=0,file='',blob='',txt='';
  function sound(v){on=v;clip.muted=!v;for(const k in box){const b=box[k].snd;b.setAttribute('aria-pressed',v);b.querySelector('span').textContent=v?'השתק':'הפעל קול'}}
  function layout(){const hd=box[cur].hd;W=hd.clientWidth;H=hd.clientHeight;const wide=innerWidth>=900,hw=parseFloat(getComputedStyle(hd).getPropertyValue('--hw')),row=wide?0:hd.querySelector('.hgr').offsetHeight+6;
   hd.style.setProperty('--hb',row+'px');
   const w=hw+(wide?50:22),bh=H-row+(wide?0:4),fh=Math.min(bh-14,(hw-(wide?10:4))/.66,340);
   cv.style.width=w+'px';cv.style.height=bh+'px';h.size({w,h:bh,px:w/2-(wide?0:4),py:fh*.085,fh})}
- function start(id,pressed){stop();cur=id;try{h=h||new Holo(cv,480,640)}catch(e){fail();return}
+ canvas();
+ function start(id,pressed){stop();cur=id;try{h=h||new Holo(cv,480,640)}catch(e){if(++bad>2)fail();else canvas();return}
   box[id].hd.append(cv);if(!clip.isConnected)document.body.append(clip);
   file='img/ch'+(IDS.indexOf(id)+1)+'.mp4';drop();sound(RS.on);clip.src=file;ph='wait';t=out=slow=tried=0;vis=true;io.observe(box[id].hd);
   if(pressed)begin();else{clearTimeout(wait);wait=setTimeout(ready,250)}}
@@ -179,7 +182,10 @@ video.hgv{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointe
  function drop(){if(blob){URL.revokeObjectURL(blob);blob=''}}
  function stop(){clearTimeout(wait);RS.forget();cancelAnimationFrame(raf);clip.pause();if(cur){io.unobserve(box[cur].hd);box[cur].hd.classList.remove('hc-on');box[cur].say.textContent=''}ph='off'}
  function fail(){stop();for(const k in box){box[k].hd.classList.remove('hc');box[k].hd.querySelector('.hgr').remove()}cv.remove();mo.disconnect()}
- const io=new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(!vis)clip.pause();else if(ph==='play'||ph==='out'){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}});
+ const io=new IntersectionObserver(es=>{const e=es[es.length-1],old=vis,begun=clip.currentTime>1||ph==='out';
+  // to begin, half of the header has to be on screen; once begun, any part of it is enough
+  vis=e.isIntersecting&&(begun||e.intersectionRect.height>=Math.min(e.boundingClientRect.height*.5,innerHeight*.4));
+  if(!vis){clip.pause();if(!begun&&clip.currentTime)clip.currentTime=0}else if(!old&&(ph==='play'||ph==='out')){last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}},{threshold:[0,.1,.2,.3,.4,.5,.6,.8,1]});
  function frame(now){if(!vis||document.hidden){clip.pause();return}
   raf=requestAnimationFrame(frame);if(now-last<30)return;const dt=last?Math.min(.1,(now-last)/1000):.03;last=now;t+=dt;
   if(document.querySelector('#pres.on')){stop();return}
@@ -187,7 +193,7 @@ video.hgv{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointe
   const s={pw:1,beam:1,rv:1,ds:0,gl:t%5.7<.2?.6:0};
   if(ph==='play'){const T=clip.currentTime,ok=clip.readyState>1,q=clamp(T/G_IN);
    if(clip.paused&&!clip.ended&&now-tried>700)play();
-   if(ok&&!clip.paused)slow=0;else if((slow+=dt)>12){stop();return}              // the phone or the network refused: the button stays
+   if(ok&&!clip.paused)slow=0;else if((slow+=dt)>12){if(blob)stop();else viaBlob();return}              // the phone or the network refused: the button stays
    s.pw=ok?1:.5+.1*Math.sin(t*9);s.rv=ok?ease(q):0;if(q<1)s.gl=.35*(1-q);
    let c='';for(const a of SAY[cur])if(T>=a[0])c=a[1];if(c!==txt)box[cur].say.textContent=txt=c;
    if(clip.ended||clip.duration&&T>clip.duration-.08){ph='out';clip.pause()}}
@@ -195,7 +201,7 @@ video.hgv{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointe
   try{h.draw(t+3,s,clip)}catch(e){viaBlob()}}
  // only where WebGL may not read the pictures of the file itself
  function viaBlob(){if(blob){fail();return}const f=file;cancelAnimationFrame(raf);clip.pause();
-  fetch(f).then(r=>r.ok?r.blob():Promise.reject(r.status)).then(b=>{if(f!==file||ph==='off')return;clip.src=blob=URL.createObjectURL(b);begin()}).catch(()=>{if(f===file)stop()})}
+  fetch(f).then(r=>r.ok?r.blob():Promise.reject(r.status)).then(b=>{if(f!==file||ph==='off')return;slow=0;clip.src=blob=URL.createObjectURL(b);begin()}).catch(()=>{if(f===file)stop()})}
  clip.onerror=()=>{if(ph!=='off'&&!blob)viaBlob();else stop()};
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vis&&(ph==='play'||ph==='out')){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}});
  // a chapter opens when its section gets the class "on"
