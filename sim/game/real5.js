@@ -131,7 +131,7 @@ function build() {
      void main(){ivec3 k=ivec3(m.yzw);k-=ivec3(greaterThan(k,ivec3(127)))*256;nn=vec3(k)/127.;c=pow(al.rgb,vec3(2.2));e=le.rgb*EV+vec3(.0006);wp=Q.xyz+p*Q.w;mm=m.x;gl_Position=place();}`,
     SURF + `in vec3 c;in vec3 e;in vec3 wp;in vec3 nn;flat in uint mm;void main(){o=vec4(tone(surf(c,e,wp,normalize(nn),mm,false)),1.);}`, ['p', 'm', 'al', 'le']);
   prog.glass = mk(VHEAD + `out vec3 wp;void main(){wp=Q.xyz+p*Q.w;gl_Position=place();}`, `uniform vec4 G;uniform vec3 CP;uniform vec3 EG;in vec3 wp;void main(){vec3 N=normalize(cross(dFdx(wp),dFdy(wp)));float f=pow(1.-abs(dot(N,normalize(CP-wp))),4.);o=vec4(tone(mix(G.rgb,EG,.35+.65*f)),mix(G.a,.75,f));}`, ['p']);
-  const EMC = `vec3 emc(uint q){uint i=q%100u;if(i>=40u){i-=40u;return T[i]*Wt[i]*2.6;}float w=Wt[i];return q>=100u?vec3(.12,1.,.35)*w*1.5:T[i]*w*(i==14u?9.:20.);}`;
+  const EMC = `vec3 emc(uint q){uint i=q%100u;if(i>=40u){i-=40u;if(i==34u)return vec3(.20,.19,.14)+T[14]*Wt[14]*9.;return T[i]*Wt[i]*2.6;}float w=Wt[i];return q>=100u?vec3(.12,1.,.35)*w*1.5:T[i]*w*(i==14u?9.:20.);}`;
   prog.emit = mk(VHEAD + `in uint g;flat out uint q;void main(){q=g;gl_Position=place();}`,
     `uniform float Wt[${NL}];uniform vec3 T[${NL}];uniform float AMB2;flat in uint q;${EMC}
      void main(){if(q==255u){o=vec4(tone(vec3(AMB2*.5)),1.);return;}vec3 c=emc(q);o=vec4(tone(max(c,vec3(AMB2*.8))),1.);}`, ['p', 'g']);
@@ -237,7 +237,7 @@ function probeTex() {
   ptex.needsUpdate = true;
 }
 const mip = (t, lv) => { gl.texParameteri(t, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(t, gl.TEXTURE_MAG_FILTER, gl.LINEAR); if (lv != null) gl.texParameteri(t, gl.TEXTURE_MAX_LEVEL, lv); gl.texParameteri(t, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(t, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE) };
-const HD = DIR + 'hq/', HV = '?b=3';
+const HD = DIR + 'hq/', HV = '?b=4';
 const PICS = ['l0.jpg', 'l1.jpg', 'l2.jpg', 'l3.jpg', 'l4.jpg', 'l5.jpg', 'mat_a.jpg', 'mat_n.jpg'], pic = f => (/^l\d/.test(f) ? DIR + 'hq5/' : HD) + (LITE ? 'm_' : '') + f + HV;
 let LITE = PH;     // small pictures: phones and weak computers
 async function textures(progress) {
