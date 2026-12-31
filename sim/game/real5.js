@@ -237,7 +237,7 @@ function probeTex() {
   ptex.needsUpdate = true;
 }
 const mip = (t, lv) => { gl.texParameteri(t, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(t, gl.TEXTURE_MAG_FILTER, gl.LINEAR); if (lv != null) gl.texParameteri(t, gl.TEXTURE_MAX_LEVEL, lv); gl.texParameteri(t, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(t, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE) };
-const HD = DIR + 'hq/', HV = '?b=2';
+const HD = DIR + 'hq/', HV = '?b=3';
 const PICS = ['l0.jpg', 'l1.jpg', 'l2.jpg', 'l3.jpg', 'l4.jpg', 'l5.jpg', 'mat_a.jpg', 'mat_n.jpg'], pic = f => (/^l\d/.test(f) ? DIR + 'hq5/' : HD) + (LITE ? 'm_' : '') + f + HV;
 let LITE = PH;     // small pictures: phones and weak computers
 async function textures(progress) {
@@ -461,8 +461,8 @@ varying vec3 vO;varying vec3 vL;varying vec3 vW;varying vec3 vN;varying vec2 vU;
  vec4 w=M*vec4(position,1.);vW=w.xyz;vN=mat3(M)*normal;vO=position;vL=normal;gl_Position=projectionMatrix*viewMatrix*w;}`;
 // lamps on the ceiling mirrored in a glossy surface, and the shadow one moving thing throws on another
 const GLO = `uniform sampler2D SM;uniform float LO;uniform highp sampler2D LMAP;uniform highp sampler2D SD;uniform mat4 SV;uniform float SHON;uniform sampler2D NZ;
-vec3 lamps(vec3 p,vec3 R,float r,vec3 E){if(p.z<-5.||R.z<.03)return vec3(0.);float d=(3.19-p.z)/R.z;vec2 h=(p.xy+R.xy*d-vec2(${LB[0]}.,${LB[1]}.))/vec2(${LB[2]}.,${LB[3]}.);
- vec2 fw=fwidth(h)*vec2(1024.,1280.);return min(textureLod(LMAP,h,clamp(log2(max(max(d*r*r*1.6*18.3,max(fw.x,fw.y)),1.)),0.,8.)).rgb*24.,E*7.+.01)*exp(-d*.13)*smoothstep(.03,.12,R.z);}
+vec3 lamps(vec3 p,vec3 R,float r,vec3 E){if(p.z<-5.||R.z<.03)return vec3(0.);float d=(3.19-p.z)/R.z,hd=1.;if(p.z<2.1&&p.x<-12.9&&p.y<-22.3){vec2 q=p.xy+R.xy*(2.15-p.z)/R.z;vec2 a=abs(q-vec2(-18.055,-27.36))-vec2(5.05,.65),b=abs(q-vec2(-18.055,-23.5))-vec2(5.05,1.1),c=abs(q-vec2(-16.175,-41.355))-vec2(2.6,.55);hd=smoothstep(-.06,.06,min(max(a.x,a.y),min(max(b.x,b.y),max(c.x,c.y))));}vec2 h=(p.xy+R.xy*d-vec2(${LB[0]}.,${LB[1]}.))/vec2(${LB[2]}.,${LB[3]}.);
+ vec2 fw=fwidth(h)*vec2(1024.,1280.);float gs=smoothstep(.3,.2,r);vec3 lv=textureLod(LMAP,h,clamp(log2(max(max(d*r*r*1.6*18.3,max(fw.x,fw.y)),1.))+gs*1.6,0.,8.)).rgb*24.,lm=E*7.+.01;return mix(min(lv,lm),lv*lm/(lv+lm*1.6),gs)*exp(-d*.13)*smoothstep(.03,.12,R.z)*hd;}
 float shade(vec3 wp,vec3 N){if(SHON<.5)return 1.;vec3 q=(SV*vec4(wp+N*.035,1.)).xyz*.5+.5;vec2 e=abs(q.xy-.5);if(max(e.x,e.y)>.47||texture2D(SM,q.xy).r<.5)return 1.;
  float h=6.2831853*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),s=0.;int ns=LO>.5?6:10;
  for(int i=0;i<ns;i++){float t=h+float(i)*2.3999632;float k=q.z-.002-textureLod(SD,q.xy+vec2(cos(t),sin(t))*sqrt((float(i)+.5)/float(ns))*.0028,0.).r;s+=smoothstep(0.,.002,k)*exp(-k*6.);}
