@@ -237,7 +237,7 @@ function probeTex() {
   ptex.needsUpdate = true;
 }
 const mip = (t, lv) => { gl.texParameteri(t, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(t, gl.TEXTURE_MAG_FILTER, gl.LINEAR); if (lv != null) gl.texParameteri(t, gl.TEXTURE_MAX_LEVEL, lv); gl.texParameteri(t, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(t, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE) };
-const HD = DIR + 'hq/', HV = '?b=1';
+const HD = DIR + 'hq/', HV = '?b=2';
 const PICS = ['l0.jpg', 'l1.jpg', 'l2.jpg', 'l3.jpg', 'l4.jpg', 'l5.jpg', 'mat_a.jpg', 'mat_n.jpg'], pic = f => (/^l\d/.test(f) ? DIR + 'hq5/' : HD) + (LITE ? 'm_' : '') + f + HV;
 let LITE = PH;     // small pictures: phones and weak computers
 async function textures(progress) {
@@ -496,7 +496,7 @@ void main(){vec3 a=color;float op=opacity,rough_=rough,metal_=metal,occ=1.;
  // fine relief and uneven gloss, fixed to the object: mic = relief, tiles per metre, unevenness of the gloss, brushed
  vec3 al=abs(vL);vec2 uv=al.z>max(al.x,al.y)?vO.xy:al.x>al.y?vO.yz:vO.xz;vec4 z1=texture2D(NZ,uv*mic.y);float w=texture2D(NZ,uv*.9+.21).b,w2=texture2D(NZ,uv*3.3).b;
  vec3 Tx=normalize(cross(abs(N.z)>.9?vec3(0.,1.,0.):vec3(0.,0.,1.),N)),Ty=cross(N,Tx);
- N=normalize(N+(Tx*(z1.r*2.-1.)+Ty*(z1.g*2.-1.))*mic.x+Ty*(texture2D(NZ,vec2(uv.x*.6,uv.y*8.)).a-.5)*mic.w);
+ N=normalize(N+(Tx*(z1.r*2.-1.)+Ty*(z1.g*2.-1.))*mic.x*clamp(rough_*4.,.12,1.)+Ty*(texture2D(NZ,vec2(uv.x*.6,uv.y*8.)).a-.5)*mic.w);
  float r=clamp(rough_*(1.+mic.z*((w-.5)*1.1+(w2-.5)*.6)),.04,1.);a*=1.-mic.z*.1*(1.-w);
 #ifdef MAP
  r=clamp(r*(1.18-.36*dot(t.rgb,vec3(.33))),.04,1.);

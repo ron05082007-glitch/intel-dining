@@ -4,7 +4,7 @@
 (() => {
 'use strict';
 const SRC = (document.currentScript && document.currentScript.src) || 'sim/walk/walk.js';
-const DIR = SRC.replace(/walk5\.js(\?.*)?$/, ''), GAME = DIR + '../game/real5.js?v=1';
+const DIR = SRC.replace(/walk5\.js(\?.*)?$/, ''), GAME = DIR + '../game/real5.js?v=2';
 const PH = !matchMedia('(hover:hover) and (pointer:fine)').matches && (matchMedia('(pointer:coarse)').matches || Math.min(screen.width, screen.height) < 700);
 const NAMES = {H1:'אולם · שורות 1–3', H2:'אולם · שורות 4–6', H3:'אולם · שורה 7', S1:'אולם קטן · 1–3', S2:'אולם קטן · 4–5', V1:'הגשה · 1', V2:'הגשה · 2', V3:'הגשה · 3', K1:'מטבח · 1', K2:'מטבח · 2', K3:'מטבח · 3', B16:'מסדרון B-16R', A13:'מסדרון A-13R', A14:'מסדרון A-14S', REST:'מחסנים וחדרי הכנה', EM:'תאורת חירום', EX:'שלטי יציאה', DAY:'אור יום'};
 const ROOMLIGHTS = ['B16', 'A13', 'A14', 'REST'];
