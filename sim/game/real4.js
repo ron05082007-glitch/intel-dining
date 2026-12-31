@@ -169,15 +169,16 @@ function buf(kind, data, dyn) { const b = gl.createBuffer(); gl.bindBuffer(kind,
 let H = null;      // header of hq/geo.bin
 const CL = {};     // the building in 8 m cells: {o: first index, n, b: box, d: distance}, so what is out of sight is not drawn
 function cells(k, idx, pos, nf, m) {     // sorts the triangles by cell; the last nf indices are floor (cells of their own), what lies under the floor goes
-  const Q = H.q, C = 8 / Q[3], n = idx.length, id = new Uint8Array(n / 3), M = new Map(), out = new Uint32Array(n), low = (-.003 - Q[2]) / Q[3];
+  const Q = H.q, C = 8 / Q[3], n = idx.length, id = new Uint16Array(n / 3), M = new Map(), out = new Uint32Array(n), low = (-.003 - Q[2]) / Q[3];
   for (let t = 0; t < n; t += 3) {
-    const a = idx[t] * 3, b = idx[t + 1] * 3, c = idx[t + 2] * 3, f = t >= n - nf; if (!f && pos[a + 2] < low && pos[b + 2] < low && pos[c + 2] < low) { id[t / 3] = 255; continue }
-    const q = id[t / 3] = Math.floor((pos[a] + pos[b] + pos[c]) / 3 / C) + 9 * Math.floor((pos[a + 1] + pos[b + 1] + pos[c + 1]) / 3 / C) + (f ? 100 : 0);
-    let e = M.get(q); if (!e) M.set(q, e = {o: 0, n: 0, f, p: false, b: [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]}); e.n += 3; if (f && (m[idx[t] * 4] === 3 || m[idx[t] * 4] === 4)) e.p = true;
+    const a = idx[t] * 3, b = idx[t + 1] * 3, c = idx[t + 2] * 3, f = t >= n - nf; if (!f && pos[a + 2] < low && pos[b + 2] < low && pos[c + 2] < low) { id[t / 3] = 65535; continue }
+    const gx = Math.floor((pos[a] + pos[b] + pos[c]) / 3 / C), gy = Math.floor((pos[a + 1] + pos[b + 1] + pos[c + 1]) / 3 / C), u = k === 'small' ? m[idx[t] * 4] >> 6 : 0, q = id[t / 3] = gx + 9 * gy + (f ? 100 : 0) + 200 * u;      // u: 1 = seen from close by only, 2 = its simple version for afar
+    let e = M.get(q); if (!e) M.set(q, e = {o: 0, n: 0, f, u, x: (gx + .5) * C * Q[3] + Q[0], y: (gy + .5) * C * Q[3] + Q[1], p: false, b: [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]}); e.n += 3; if (f && (m[idx[t] * 4] === 3 || m[idx[t] * 4] === 4)) e.p = true;
     for (const v of [a, b, c]) for (let i = 0; i < 3; i++) { const x = Q[i] + pos[v + i] * Q[3]; if (x < e.b[i]) e.b[i] = x; if (x > e.b[i + 3]) e.b[i + 3] = x }
   }
   let o = 0; const at = {}; for (const [q, e] of M) { at[q] = e.o = o; o += e.n }
-  for (let t = 0; t < n; t += 3) { const q = id[t / 3]; if (q === 255) continue; const j = at[q]; out[j] = idx[t]; out[j + 1] = idx[t + 1]; out[j + 2] = idx[t + 2]; at[q] = j + 3 }
+  for (let t = 0; t < n; t += 3) { const q = id[t / 3]; if (q === 65535) continue; const j = at[q]; out[j] = idx[t]; out[j + 1] = idx[t + 1]; out[j + 2] = idx[t + 2]; at[q] = j + 3 }
+  if (k === 'small') for (let i = 0; i < m.length; i += 4) m[i] &= 63;
   CL[k] = [...M.values()]; return out.subarray(0, o);
 }
 function seen(b, e) {     // box against the side and near planes of a view matrix
@@ -186,7 +187,7 @@ function seen(b, e) {     // box against the side and near planes of a view matr
   return true;
 }
 function drawCells(k, VP, mir) {     // nearest first, so that the depth test saves work
-  const x = cam.position.x, y = cam.position.y, V = CL[k].filter(c => !(mir && c.f) && seen(c.b, VP));
+  const x = cam.position.x, y = cam.position.y, V = CL[k].filter(c => !(mir && c.f) && (!c.u || (c.u === 1) === (!mir && Math.hypot(c.x - x, c.y - y) < (QUAL > 1 ? 16 : 11))) && seen(c.b, VP));
   for (const c of V) c.d = Math.hypot(Math.max(c.b[0] - x, 0, x - c.b[3]), Math.max(c.b[1] - y, 0, y - c.b[4])) + (c.f ? 99 : 0);
   V.sort((a, b) => a.d - b.d); for (const c of V) if (!(mir && k === 'small' && c.d > 20)) gl.drawElements(gl.TRIANGLES, c.n, gl.UNSIGNED_INT, c.o * 4);
 }
@@ -199,14 +200,14 @@ function geo(bin) {
   buf(A, view('big_pos', Uint16Array)); at(0, 3, US); buf(A, view('big_uv', Uint16Array)); at(1, 2, US);
   buf(A, view('big_m', Uint8Array)); at(2, 4, UB, 0, 1); buf(A, view('big_slot', Uint8Array)); at(3, 4, UB, 0, 1); buf(A, view('big_alb', Uint8Array)); at(4, 4, UB, 1);
   buf(gl.ELEMENT_ARRAY_BUFFER, cells('big', view('big_idx', Uint32Array), view('big_pos', Uint16Array), H.nfloor, view('big_m', Uint8Array)));
-  vao.small = gl.createVertexArray(); gl.bindVertexArray(vao.small);
+  const si = cells('small', view('small_idx', Uint32Array), view('small_pos', Uint16Array), 0, view('small_m', Uint8Array)); vao.small = gl.createVertexArray(); gl.bindVertexArray(vao.small);
   buf(A, view('small_pos', Uint16Array)); at(0, 3, US); buf(A, view('small_m', Uint8Array)); at(1, 4, UB, 0, 1); buf(A, view('small_alb', Uint8Array)); at(2, 4, UB, 1);
   SM.slot = view('small_slot', Uint8Array); SM.l = view('small_l', Uint8Array); SM.n = SM.slot.length / 4; SM.out = new Uint16Array(SM.n * 4); SM.b = buf(A, SM.out, true); at(3, 4, US, 1);
-  buf(gl.ELEMENT_ARRAY_BUFFER, cells('small', view('small_idx', Uint32Array), view('small_pos', Uint16Array), 0));
+  buf(gl.ELEMENT_ARRAY_BUFFER, si);
   vao.glass = gl.createVertexArray(); gl.bindVertexArray(vao.glass);
   const gp = view('glass_pos', Uint16Array); buf(A, gp); at(0, 3, US); cnt.glass = gp.length / 3;
   vao.emit = gl.createVertexArray(); gl.bindVertexArray(vao.emit);
-  const ep = view('emit_pos', Uint16Array); buf(A, ep); at(0, 3, US); cnt.emit = ep.length / 3; buf(A, view('emit_g', Uint8Array)); at(1, 1, UB, 0, 1);
+  const ep = view('emit_pos', Uint16Array); buf(A, ep); at(0, 3, US); cnt.emit = H.ec.filter(c => c[2] < 2).reduce((a, c) => a + c[1], 0); buf(A, view('emit_g', Uint8Array)); at(1, 1, UB, 0, 1);
   gl.bindVertexArray(null); vao.none = gl.createVertexArray();
   PR.d = view('probe', Uint8Array);
 }
@@ -236,7 +237,7 @@ function probeTex() {
   ptex.needsUpdate = true;
 }
 const mip = (t, lv) => { gl.texParameteri(t, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(t, gl.TEXTURE_MAG_FILTER, gl.LINEAR); if (lv != null) gl.texParameteri(t, gl.TEXTURE_MAX_LEVEL, lv); gl.texParameteri(t, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(t, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE) };
-const HD = DIR + 'hq/', HV = '?b=1';
+const HD = DIR + 'hq/', HV = '?b=2';
 const PICS = ['l0.jpg', 'l1.jpg', 'l2.jpg', 'l3.jpg', 'l4.jpg', 'l5.jpg', 'mat_a.jpg', 'mat_n.jpg'], pic = f => (/^l\d/.test(f) ? DIR + 'hq4/' : HD) + (LITE ? 'm_' : '') + f + HV;
 let LITE = PH;     // small pictures: phones and weak computers
 async function textures(progress) {
@@ -489,6 +490,9 @@ void main(){vec3 a=color;float op=opacity,rough_=rough,metal_=metal,occ=1.;
  vec4 t=texture2D(map,vU);a*=pow(t.rgb,vec3(2.2))*rel;op*=t.a;
 #endif
  vec3 N=normalize(vN),V=normalize(cameraPosition-vW);if(dot(N,V)<0.)N=-N;vec3 Ng=N;
+#ifdef CHEAP
+ float r=rough_;
+#else
  // fine relief and uneven gloss, fixed to the object: mic = relief, tiles per metre, unevenness of the gloss, brushed
  vec3 al=abs(vL);vec2 uv=al.z>max(al.x,al.y)?vO.xy:al.x>al.y?vO.yz:vO.xz;vec4 z1=texture2D(NZ,uv*mic.y);float w=texture2D(NZ,uv*.9+.21).b,w2=texture2D(NZ,uv*3.3).b;
  vec3 Tx=normalize(cross(abs(N.z)>.9?vec3(0.,1.,0.):vec3(0.,0.,1.),N)),Ty=cross(N,Tx);
@@ -497,9 +501,19 @@ void main(){vec3 a=color;float op=opacity,rough_=rough,metal_=metal,occ=1.;
 #ifdef MAP
  r=clamp(r*(1.18-.36*dot(t.rgb,vec3(.33))),.04,1.);
 #endif
+#endif
  float nv=max(dot(N,V),.02);
- vec3 E=cube(vW+Ng*.55,N);float so=shade(vW,Ng);E*=so*occ;vec3 F0=mix(vec3(.04),a,metal_),F=F0+(max(vec3((1.-r)*(.4+.6*metal_)),F0)-F0)*pow(1.-nv,5.);
+#ifdef CHEAP
+ vec3 E=cube(vW+Ng*.55,normalize(mix(N,reflect(-V,N),.45+.5*metal_)));
+#else
+ vec3 E=cube(vW+Ng*.55,N);
+#endif
+float so=shade(vW,Ng);E*=so*occ;vec3 F0=mix(vec3(.04),a,metal_),F=F0+(max(vec3((1.-r)*(.4+.6*metal_)),F0)-F0)*pow(1.-nv,5.);
+#ifdef CHEAP
+ vec3 env=E;
+#else
  vec3 R=reflect(-V,N);vec3 env=(cube(vW+Ng*.55,R)*(1.-.35*(1.-r)*step(.03,R.z))+lamps(vW,R,r,E))*so*mix(occ,1.,.25);
+#endif
  gl_FragColor=vec4(a*E*(1.-metal_)*(1.-F)+env*F,op+(1.-op)*F.g*step(op,.95));
  #include <tonemapping_fragment>
  #include <encodings_fragment>
@@ -507,7 +521,7 @@ void main(){vec3 a=color;float op=opacity,rough_=rough,metal_=metal,occ=1.;
 const ID3 = new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 1]);
 function lit(o) {      // {color (as seen on screen), map, rough, metal, opacity}
   const c = new T.Color(o.color == null ? 0xffffff : o.color).convertSRGBToLinear();
-  const m = new T.ShaderMaterial({vertexShader: LVS, fragmentShader: LFS, defines: {...(o.map ? {MAP: 1} : {}), ...(o.vc ? {VC: 1} : {})}, transparent: !!o.transparent, side: o.side || T.FrontSide, polygonOffset: !!o.off, polygonOffsetFactor: o.off || 0,
+  const m = new T.ShaderMaterial({vertexShader: LVS, fragmentShader: LFS, defines: {...(o.map ? {MAP: 1} : {}), ...(o.vc ? {VC: 1} : {}), ...(o.cheap ? {CHEAP: 1} : {})}, transparent: !!o.transparent, side: o.side || T.FrontSide, polygonOffset: !!o.off, polygonOffsetFactor: o.off || 0,
     uniforms: {...U, mic: {value: new T.Vector4(...(o.mic || [.05, 7, .5, 0]))}, color: {value: c}, opacity: {value: o.opacity == null ? 1 : o.opacity}, rough: {value: o.rough == null ? .5 : o.rough}, metal: {value: o.metal || 0}, rel: {value: o.rel || 1}, map: {value: o.map || null}, uvT: {value: new T.Matrix3()}}});
   if (o.map) { o.map.updateMatrix(); m.uniforms.uvT.value = o.map.matrix } if (o.transparent) m.depthWrite = false; return m;
 }
@@ -836,10 +850,10 @@ function model(n) {
   g.computeBoundingSphere(); return g;
 }
 function buildFurniture() {
-  const m = lit({vc: 1, mic: [.03, 11, .16, 0]}); furn = [];
+  const m = lit({vc: 1, mic: [.03, 11, .16, 0]}), mc = lit({vc: 1, cheap: 1}); furn = [];
   for (const [n, list, r, h, lod] of [['chair', MDL.h.chairs, .45, .8, [0, 1, 2]], ['table', MDL.h.tables, 1, .75, [0, 1, 2]], ['combi', MDL.h.combis, .7, 1.9, [0, 0, 1]]]) {
     const at = list.map(([x, y, a]) => ({x, y, r, h, M: new T.Matrix4().makeRotationZ(a).setPosition(x, y, 0).elements})), g = lod.map(k => model(n + k));
-    const L = [0, 1, 2, 2].map((k, i) => { const o = new T.InstancedMesh(g[k], m, list.length); o.frustumCulled = false; o.count = 0; o.visible = i < 3; scene.add(o); return o });      // the last one is for the mirror in the floor
+    const L = [0, 1, 2, 2].map((k, i) => { const o = new T.InstancedMesh(g[k], i ? mc : m, list.length); o.frustumCulled = false; o.count = 0; o.visible = i < 3; scene.add(o); return o });      // the last one is for the mirror in the floor
     furn.push({at, L});
     if (n === 'combi') { const q = MDL.h.combi_g, pn = lit({color: 0x5a6468, transparent: true, opacity: .22, rough: .04}); for (const p of at) { const o = new T.Mesh(new T.BoxGeometry(q[3] - q[0], q[4] - q[1], q[5] - q[2]).translate((q[0] + q[3]) / 2, (q[1] + q[4]) / 2, (q[2] + q[5]) / 2), pn); o.applyMatrix4(new T.Matrix4().fromArray(p.M)); o.renderOrder = 5; scene.add(o) } }
   }
@@ -847,7 +861,8 @@ function buildFurniture() {
 function placeFurniture(VP) {      // which chairs and tables are in the picture, and how close
   const x = cam.position.x, y = cam.position.y, n0 = QUAL > 1 ? 4.5 : 3, n1 = QUAL > 1 ? 13 : QUAL ? 9 : 6;
   for (const f of furn) { const n = [0, 0, 0, 0], put = (k, q) => { f.L[k].instanceMatrix.array.set(q.M, 16 * n[k]++) };
-    if (lvl === 0) for (const q of f.at) { const d = Math.hypot(q.x - x, q.y - y) - q.r; if (seen([q.x - q.r, q.y - q.r, 0, q.x + q.r, q.y + q.r, q.h], VP)) put(d < n0 ? 0 : d < n1 ? 1 : 2, q); if (d < 14 && seen([q.x - q.r, q.y - q.r, -q.h, q.x + q.r, q.y + q.r, 0], VP)) put(3, q) }
+    if (lvl === 0) { for (const q of f.at) q.d = Math.hypot(q.x - x, q.y - y) - q.r; f.at.sort((a, b) => a.d - b.d) }      // nearest first: the depth test saves work
+    if (lvl === 0) for (const q of f.at) { const d = q.d; if (seen([q.x - q.r, q.y - q.r, 0, q.x + q.r, q.y + q.r, q.h], VP)) put(d < n0 ? 0 : d < n1 ? 1 : 2, q); if (d < 14 && seen([q.x - q.r, q.y - q.r, -q.h, q.x + q.r, q.y + q.r, 0], VP)) put(3, q) }
     f.L.forEach((o, k) => { o.count = n[k]; o.instanceMatrix.needsUpdate = n[k] > 0; o.visible = k < 3 && n[k] > 0 }) }
 }
 function mirrorFurniture(on) { for (const f of furn) f.L.forEach((o, k) => { o.visible = (k === 3) === on && o.count > 0 }) }
@@ -1475,7 +1490,7 @@ function world(VP, F, w, h, mir, Wt, Tt, fl) {
       gl.bindVertexArray(vao[k]); drawCells(k, VP, mir);
     }
     const p = prog.emit; gl.useProgram(p.p); gl.uniformMatrix4fv(p.VP, false, VP); gl.uniform4f(p.Q, Q[0], Q[1], Q[2], Q[3]); gl.uniform1fv(p['Wt[0]'], Wt); gl.uniform3fv(p['T[0]'], Tt); gl.uniform1f(p.EXP, EXP); gl.uniform1f(p.XR, xr);
-    gl.uniform1f(p.AMB2, .02 + .5 * fl); gl.bindVertexArray(vao.emit); gl.drawArrays(gl.TRIANGLES, 0, cnt.emit); gl.bindVertexArray(null);
+    gl.uniform1f(p.AMB2, .02 + .5 * fl); gl.bindVertexArray(vao.emit); for (const [o, n, u, x, y, b] of H.ec) if ((!u || (u === 1) === (!mir && Math.hypot(x - cam.position.x, y - cam.position.y) < (QUAL > 1 ? 16 : 11))) && seen(b, VP)) gl.drawArrays(gl.TRIANGLES, o, n); gl.bindVertexArray(null);
   }
   gl.bindSampler(10, null);
   // three.js on top, sharing the depth buffer
