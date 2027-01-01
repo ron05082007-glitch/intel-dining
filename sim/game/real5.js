@@ -82,7 +82,11 @@ float shade(vec3 wp,vec3 N){if(SHON<.5||N.z<-.25)return 1.;vec3 q=(SV*vec4(wp+N*
 `;
 const PGN = `uniform sampler2D PT;
 vec3 pt(float a,vec2 g,float k){vec2 s=vec2(330.,142.),q=vec2(g.x+a*55.,g.y);vec3 u=mix(textureLod(PT,q/s,0.).rgb,textureLod(PT,(q+vec2(0.,71.))/s,0.).rgb,k);return u*u*u*6.;}
-vec3 cube(vec3 p,vec3 n){vec2 g=clamp(p.xy-vec2(-31.,-55.)+.5,vec2(.5),vec2(54.5,70.5));float k=clamp(p.z-.7,0.,1.);vec3 w=n*n;
+vec3 cube(vec3 p,vec3 n){
+#ifdef TOPL
+ p.z+=.9;      // the lower probes of an island lie inside its cabinets and are dark
+#endif
+ vec2 g=clamp(p.xy-vec2(-31.,-55.)+.5,vec2(.5),vec2(54.5,70.5));float k=clamp(p.z-.7,0.,1.);vec3 w=n*n;
  return w.x*pt(n.x>0.?0.:1.,g,k)+w.y*pt(n.y>0.?2.:3.,g,k)+w.z*pt(n.z>0.?4.:5.,g,k)+vec3(.0006);}
 `;
 const SURF = 'uniform float LO;' + SHD + PGN + `uniform sampler2D NZ;uniform highp sampler2DArray MA;uniform highp sampler2DArray MN;uniform sampler2D LMAP;uniform sampler2D RF;uniform float RFON;uniform vec2 VS;uniform vec4 MT[15];uniform vec4 MU[15];uniform vec3 CP;uniform float LS;uniform float DTX;
@@ -237,7 +241,7 @@ function probeTex() {
   ptex.needsUpdate = true;
 }
 const mip = (t, lv) => { gl.texParameteri(t, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(t, gl.TEXTURE_MAG_FILTER, gl.LINEAR); if (lv != null) gl.texParameteri(t, gl.TEXTURE_MAX_LEVEL, lv); gl.texParameteri(t, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(t, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE) };
-const HD = DIR + 'hq/', HV = '?b=4';
+const HD = DIR + 'hq/', HV = '?b=5';
 const PICS = ['l0.jpg', 'l1.jpg', 'l2.jpg', 'l3.jpg', 'l4.jpg', 'l5.jpg', 'mat_a.jpg', 'mat_n.jpg'], pic = f => (/^l\d/.test(f) ? DIR + 'hq5/' : HD) + (LITE ? 'm_' : '') + f + HV;
 let LITE = PH;     // small pictures: phones and weak computers
 async function textures(progress) {
@@ -441,7 +445,11 @@ const nsort = a => a.sort((p, q) => parseInt(p.split('-')[1]) - parseInt(q.split
 let amb, sunL, bsmLights = [];
 const PG = `uniform sampler2D PT;
 vec3 pt(float a,vec2 g,float k){vec2 s=vec2(330.,142.),q=vec2(g.x+a*55.,g.y);vec3 u=mix(texture2D(PT,q/s).rgb,texture2D(PT,(q+vec2(0.,71.))/s).rgb,k);return u*u*u*6.;}
-vec3 cube(vec3 p,vec3 n){if(p.z<-5.)return vec3(1.05,1.03,.98)*(.62+.4*n.z+.12*dot(n,vec3(.5,.6,0.)));
+vec3 cube(vec3 p,vec3 n){
+#ifdef TOPL
+ p.z+=.9;      // the lower probes of an island lie inside its cabinets and are dark
+#endif
+ if(p.z<-5.)return vec3(1.05,1.03,.98)*(.62+.4*n.z+.12*dot(n,vec3(.5,.6,0.)));
  vec2 g=clamp(p.xy-vec2(-31.,-55.)+.5,vec2(.5),vec2(54.5,70.5));float k=clamp(p.z-.7,0.,1.);vec3 w=n*n;
  return w.x*pt(n.x>0.?0.:1.,g,k)+w.y*pt(n.y>0.?2.:3.,g,k)+w.z*pt(n.z>0.?4.:5.,g,k)+vec3(.0006);}
 vec3 updn(vec3 p){if(p.z<-5.)return cube(p,vec3(0.,0.,1.))+cube(p,vec3(0.,0.,-1.));vec2 g=clamp(p.xy-vec2(-31.,-55.)+.5,vec2(.5),vec2(54.5,70.5));float k=clamp(p.z-.7,0.,1.);return pt(4.,g,k)+pt(5.,g,k)+vec3(.0012);}
@@ -508,11 +516,22 @@ void main(){vec3 a=color;float op=opacity,rough_=rough,metal_=metal,occ=1.;
 #else
  vec3 E=cube(vW+Ng*.55,N);
 #endif
+
+#ifdef TOPL
+ vec3 tpl=cube(vW+Ng*.55,vec3(0.,0.,1.))*.6;
+#ifdef CHEAP
+ E=mix(E,tpl,.6*smoothstep(.12,-.3,reflect(-V,N).z));
+#endif
+#endif
 float so=shade(vW,Ng);E*=so*occ;vec3 F0=mix(vec3(.04),a,metal_),F=F0+(max(vec3((1.-r)*(.4+.6*metal_)),F0)-F0)*pow(1.-nv,5.);
 #ifdef CHEAP
  vec3 env=E;
 #else
- vec3 R=reflect(-V,N);vec3 env=(cube(vW+Ng*.55,R)*(1.-.35*(1.-r)*step(.03,R.z))+lamps(vW,R,r,E))*so*mix(occ,1.,.25);
+ vec3 R=reflect(-V,N),rm=cube(vW+Ng*.55,R);
+#ifdef TOPL
+ rm=mix(rm,tpl,.6*smoothstep(.12,-.3,R.z));
+#endif
+ vec3 env=(rm*(1.-.35*(1.-r)*step(.03,R.z))+lamps(vW,R,r,E))*so*mix(occ,1.,.25);
 #endif
  gl_FragColor=vec4(a*E*(1.-metal_)*(1.-F)+env*F,op+(1.-op)*F.g*step(op,.95));
  #include <tonemapping_fragment>
@@ -521,7 +540,7 @@ float so=shade(vW,Ng);E*=so*occ;vec3 F0=mix(vec3(.04),a,metal_),F=F0+(max(vec3((
 const ID3 = new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 1]);
 function lit(o) {      // {color (as seen on screen), map, rough, metal, opacity}
   const c = new T.Color(o.color == null ? 0xffffff : o.color).convertSRGBToLinear();
-  const m = new T.ShaderMaterial({vertexShader: LVS, fragmentShader: LFS, defines: {...(o.map ? {MAP: 1} : {}), ...(o.vc ? {VC: 1} : {}), ...(o.cheap ? {CHEAP: 1} : {})}, transparent: !!o.transparent, side: o.side || T.FrontSide, polygonOffset: !!o.off, polygonOffsetFactor: o.off || 0,
+  const m = new T.ShaderMaterial({vertexShader: LVS, fragmentShader: LFS, defines: {...(o.map ? {MAP: 1} : {}), ...(o.vc ? {VC: 1} : {}), ...(o.cheap ? {CHEAP: 1} : {}), ...(o.top ? {TOPL: 1} : {})}, transparent: !!o.transparent, side: o.side || T.FrontSide, polygonOffset: !!o.off, polygonOffsetFactor: o.off || 0,
     uniforms: {...U, mic: {value: new T.Vector4(...(o.mic || [.05, 7, .5, 0]))}, color: {value: c}, opacity: {value: o.opacity == null ? 1 : o.opacity}, rough: {value: o.rough == null ? .5 : o.rough}, metal: {value: o.metal || 0}, rel: {value: o.rel || 1}, map: {value: o.map || null}, uvT: {value: new T.Matrix3()}}});
   if (o.map) { o.map.updateMatrix(); m.uniforms.uvT.value = o.map.matrix } if (o.transparent) m.depthWrite = false; return m;
 }
@@ -653,7 +672,7 @@ function tickPeople(dt, now) {
 let sockets = [], sHit = [], boards = [], doors = [], labels = [], trays = [], flows = [], feeds = [], halos = [], ticks = [], holos = [];
 const BC = {};
 function buildSockets() {
-  const S0 = model('socket0'), S1 = model('socket1'), hole = new T.CircleGeometry(.0032, 12).rotateX(-Math.PI / 2), faceG = new T.CylinderGeometry(.026, .026, .006, 24), pinG = new T.CylinderGeometry(.0045, .0045, .012, 8),
+  const S0 = model('socket0'), S1 = model('socket1'), W0 = model('sockw0'), W1 = model('sockw1'), WL = model('sockwl'), lidM = lit({color: 0xdfe6e8, transparent: true, opacity: .2, rough: .06}), hole = new T.CircleGeometry(.0032, 12).rotateX(-Math.PI / 2), faceG = new T.CylinderGeometry(.026, .026, .006, 24), pinG = new T.CylinderGeometry(.0045, .0045, .012, 8),
     ipG = rbox(.1, .045, .11, .006), lidG = rbox(.094, .012, .085, .003);
   const stickT = {}, sticker = (lb, b) => stickT[lb] || (stickT[lb] = ctex(128, 40, (x, w, h) => {
     x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.fillStyle = '#' + COL[b].toString(16).padStart(6, '0'); x.fillRect(0, 0, 10, h);
@@ -664,15 +683,14 @@ function buildSockets() {
     if (post) { const c = new T.Mesh(new T.BoxGeometry(.12, .1, 1.45), M3.ip); c.position.set(0, -.06, -.62); u.add(c) }
     let hit;
     if (wet) {
-      hit = new T.Mesh(ipG, M3.ip); hit.position.y = .022; u.add(hit);
-      const f = new T.Mesh(faceG, M3.face); f.position.y = .047; u.add(f);
-      const lid = new T.Mesh(lidG, M3.lid); lid.position.set(0, .07, .045); lid.rotation.x = .9; u.add(lid);
+      hit = new T.Mesh(W0, partsM()); hit.userData.near = 1; u.add(hit); u.far = new T.Mesh(W1, partsM()); u.add(u.far);
+      const lid = new T.Mesh(WL, lidM); lid.userData.near = 1; lid.renderOrder = 5; u.add(lid);
     } else {
       hit = new T.Mesh(S0, partsM()); hit.userData.near = 1; u.add(hit); u.far = new T.Mesh(S1, partsM()); u.add(u.far);
       const f = new T.Mesh(hole, M3.pin); f.position.set(0, .0008, -.0094); u.add(f);
     }
-    if (wet) for (const [qx, qz] of [[-.011, .007], [.011, .007], [0, -.012]]) { const p = new T.Mesh(pinG, M3.pin); p.position.set(qx, .05, qz); u.add(p) }
-    const st = new T.Mesh(facePlane(.09, .028), new T.MeshLambertMaterial({map: sticker(lb, b)})); st.position.set(0, wet ? .046 : .002, -.075); u.add(st);
+    if (0) for (const [qx, qz] of [[-.011, .007], [.011, .007], [0, -.012]]) { const p = new T.Mesh(pinG, M3.pin); p.position.set(qx, wet ? .05 : .016, qz); u.add(p) }
+    const st = new T.Mesh(facePlane(.09, .028), new T.MeshLambertMaterial({map: sticker(lb, b)})); st.position.set(0, .002, -.075); u.add(st);
     const o = {lb, b, t, x: x + nx * .3, y: y + ny * .3, sx: x, sy: y, sz, nx, ny, done: false, i: sockets.length, u, hit};
     hit.userData.sock = o; sockets.push(o); sHit.push(hit);
     labels.push({t: lb, b, p: new T.Vector3(x, y, sz + .25), k: 's'}); u.traverse(m => m.layers.set(1));
@@ -850,10 +868,10 @@ function model(n) {
   g.computeBoundingSphere(); return g;
 }
 function buildFurniture() {
-  const m = lit({vc: 1, mic: [.03, 11, .16, 0]}), mc = lit({vc: 1, cheap: 1}); furn = [];
+  const m = lit({vc: 1, mic: [.03, 11, .16, 0]}), mc = lit({vc: 1, cheap: 1}), mp = lit({vc: 1, top: 1, mic: [.012, 9, .3, .01]}), mq = lit({vc: 1, top: 1, cheap: 1}); furn = [];
   for (const [n, list, r, h, lod] of [['chair', MDL.h.chairs, .45, .8, [0, 1, 2]], ['table', MDL.h.tables, 1, .75, [0, 1, 2]], ['combi', MDL.h.combis, .7, 1.9, [0, 0, 1]], ...Object.entries(MDL.h.items).map(([k, l]) => [k, l, ...(k[0] === 'f' ? [.6, 2.05, [0, 1, 1]] : k === 'hob' ? [.6, .9, [0, 1, 1]] : /^hood/.test(k) ? [1.7, 3.2, [0, 0, 1]] : /^hend/.test(k) ? [1.2, 3.2, [0, 0, 1]] : [.25, 2.8, [0, 1, 1]])])]) {
     const at = list.map(([x, y, a, z]) => ({x, y, r, h, M: new T.Matrix4().makeRotationZ(a).setPosition(x, y, z || 0).elements})), g = lod.map(k => model(n + k));
-    const L = [0, 1, 2, 2].map((k, i) => { const o = new T.InstancedMesh(g[k], i ? mc : m, list.length); o.frustumCulled = false; o.count = 0; o.visible = i < 3; scene.add(o); return o });      // the last one is for the mirror in the floor
+    const L = [0, 1, 2, 2].map((k, i) => { const o = new T.InstancedMesh(g[k], /^(pot|pan)/.test(n) ? i ? mq : mp : i ? mc : m, list.length); o.frustumCulled = false; o.count = 0; o.visible = i < 3; scene.add(o); return o });      // the last one is for the mirror in the floor
     furn.push({at, L});
     if (/^fridge/.test(n)) for (const p of at) { const e = Math.abs(p.M[0]) > .5 ? [.36, .42] : [.42, .36]; extra.push([p.x - e[0], p.y - e[1], p.x + e[0], p.y + e[1]]) }
     if (n === 'fridgeF' || n === 'fridgeD') { const q = MDL.h.fridge_g, o = new T.InstancedMesh(new T.BoxGeometry(q[3] - q[0], q[4] - q[1], q[5] - q[2]).translate((q[0] + q[3]) / 2, (q[1] + q[4]) / 2, (q[2] + q[5]) / 2), lit({color: 0xdfe9e4, transparent: true, opacity: .07, rough: .04}), at.length); at.forEach((p, i) => o.setMatrixAt(i, new T.Matrix4().fromArray(p.M))); o.frustumCulled = false; o.renderOrder = 5; scene.add(o) }
